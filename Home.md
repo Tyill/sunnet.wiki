@@ -2,7 +2,7 @@ CONTENTS
 
 ***
 
-1. Function 
+1. [Functions](https://github.com/Tyill/skynet/wiki/Functions) 
 
 2. Description of the user interface
 
