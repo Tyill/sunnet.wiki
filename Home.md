@@ -16,6 +16,8 @@ CONTENTS
    * [Lock](#Lock-layer) 
    * [Summator](#Summator-layer) 
    * [Concatenate](#Concatenate-layer) 
+   * [Resize](#Resize-layer) 
+
 
 3. Examples of use
 
