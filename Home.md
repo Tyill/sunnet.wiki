@@ -15,8 +15,9 @@ CONTENTS
    * [LossFunction](#LossFunction-layer) 
    * [Lock](#Lock-layer) 
    * [Summator](#Summator-layer) 
-   * [Concatenate](#Concatenate-layer) 
+   * [Switch](#Switch-layer) 
    * [Resize](#Resize-layer) 
+   * [UserLayer](#User-layer) 
 
 
 3. Examples of use
