@@ -6,8 +6,9 @@ CONTENTS
    
 2. [Description of the user interface](#Description-of-the-user-interface)
    * [CreateNet](#CreateNet)
-   * [Load weight](#Load-weight)
-   * [Save weight](#Save-weight)
+   * [Training net](#Training-net)
+   * [Save and load weight](#Save-and-load-weight)
+   * [Set and get params](#Set-and-get-params)
    * [Evaluation of result](#Evaluation-of-result)
    * [Monitoring data](#Monitoring-data)
 
@@ -158,7 +159,67 @@ Each node has the same set of fields:
 At the end, after the list of layers, there should be a node 'EndNet'.<br/>
 It has only one 'PrevNode' field - the name of the previous single node.
 
-#### Load-weight
+#### Training net
+
+You can train a network in two ways:
+* by calling one function 'snTraining'
+* and by the standard way: forwarding the function 'snForward', calculating your own error, passing back the function 'snBackward'.
 
 
-   
+
+#### Save and load weight
+
+```cpp
+        /// get weight of node
+        /// @param[in] skyNet - object net
+        /// @param[in] nodeName - name node
+        /// @param[out] wsz - output size
+        /// @param[out] wData - output data. First pass NULL, then pass it to the same 
+        /// @return true - ok
+        SKYNET_API bool snGetWeightNode(skyNet,
+                                        const char* nodeName,
+                                        snLSize* wsz,
+                                        snFloat** wData);
+```
+After training, you want to save the weights, for this use the 'snGetWeightNode' function. It returns an array of weights for the selected node.
+
+```cpp
+        /// set weight of node
+        /// @param[in] skyNet - object net
+        /// @param[in] nodeName - name node
+        /// @param[in] wsz - size
+        /// @param[in] wData - weight        
+        /// @return true - ok
+        SKYNET_API bool snSetWeightNode(skyNet,
+                                        const char* nodeName,
+                                        snLSize wsz,
+                                        const snFloat* wData);
+```
+Before work, you can load the trained weights, use the 'snSetWeightNode' function. It takes an array of weights for the selected node.
+
+#### Set and get params
+
+```cpp
+        /// set params of node
+        /// @param[in] skyNet - object net
+        /// @param[in] nodeName - name node
+        /// @param[in] jnParam - params of node in JSON. 
+        /// @return true - ok
+        SKYNET_API bool snSetParamNode(skyNet,
+                                       const char* nodeName,
+                                       const char* jnParam);
+```
+You can specify some parameters of the nodes after creating the network. To do this, call the 'snSetParamNode' function.
+
+```cpp
+       /// get params of node
+        /// @param[in] skyNet - object net
+        /// @param[in] nodeName - name node
+        /// @param[out] jnParam - params of node in JSON. The memory is allocated by the user 
+        /// @return true - ok
+        SKYNET_API bool snGetParamNode(skyNet,
+                                       const char* nodeName,
+                                       char* jnParam /*minsz 256*/);
+```
+You can get the current node parameters using the 'snGetParamNode' function.
+
