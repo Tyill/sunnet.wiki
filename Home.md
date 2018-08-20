@@ -44,14 +44,88 @@ The library has a C interface. Input-output are serialized in JSON.
 
 Creating a Network Architecture
 
-`       /// create net \\
-        /// @param[in] jnNet - network architecture in JSON \\
-        /// @param[out] out_err - parse error jnNet. "" - ok. The memory is allocated by the user \\
-        /// @param[in] statusCBack - callback state. Not necessary
-        /// @param[in] udata - user data. Not necessary
-        SKYNET_API skyNet snCreateNet(const char* jnNet,
-                                      char* out_err /*sz 256*/, 
-                                      snStatusCBack = nullptr, 
-                                      snUData = nullptr);
-`
+```cpp
+ /// create net
+ /// @param[in] jnNet - network architecture in JSON
+ /// @param[out] out_err - parse error jnNet. "" - ok. The memory is allocated by the user  
+ /// @param[in] statusCBack - callback state. Not necessary  
+ /// @param[in] udata - user data. Not necessary
+ /// @return object net
+ SKYNET_API skyNet snCreateNet(const char* jnNet,
+                               char* out_err /*sz 256*/,
+                               snStatusCBack = nullptr,  
+                               snUData = nullptr);
+```
+
+Example: 
+```cpp
+    stringstream ss;
+    ss << "{"
+
+        "\"BeginNet\":"
+        "{"
+        "\"NextNodes\":\"C1\""
+        "},"
+
+        "\"Nodes\":"
+        "["
+
+        "{"
+        "\"NodeName\":\"C1\","
+        "\"NextNodes\":\"P1\","
+        "\"OperatorName\":\"Convolution\","
+        "\"OperatorParams\":{\"kernel\":\"32\"}"
+        "},"
+
+        "{"
+        "\"NodeName\":\"P1\","
+        "\"NextNodes\":\"F1\","
+        "\"OperatorName\":\"Pooling\""
+        "},"
+
+        "{"
+        "\"NodeName\":\"F1\","
+        "\"NextNodes\":\"F3\","
+        "\"OperatorName\":\"FullyConnected\","
+        "\"OperatorParams\":{\"kernel\":\"128\","
+                            "\"batchNormType\":\"beforeActive\"}"
+        "},"
+
+        "{"
+        "\"NodeName\":\"F3\","
+        "\"NextNodes\":\"LS\","
+        "\"OperatorName\":\"FullyConnected\","
+        "\"OperatorParams\":{\"kernel\":\"10\","
+                            "\"weightInitType\":\"uniform\","
+                            "\"activeType\":\"none\"}"
+        "},"
+
+        "{"
+        "\"NodeName\":\"LS\","
+        "\"NextNodes\":\"EndNet\","
+        "\"OperatorName\":\"LossFunction\","
+        "\"OperatorParams\":{\"lossType\":\"softMaxToCrossEntropy\"}"
+        "}"
+
+        "],"
+
+        "\"EndNet\":"                      
+        "{"
+        "\"PrevNode\":\"LS\""              
+        "}"
+        "}";
+
+    char err[256]; err[0] = '\0';
+    auto snet = SN_API::snCreateNet(ss.str().c_str(), err);
+```
+Let's examine the JSON example schema. 
+ "\"BeginNet\":"
+        "{"
+        "\"NextNodes\":\"C1\""
+        "},"
+First comes the node beginning of the network. Has a strictly defined name "BeginNet". There must be only one in the scheme. По
+
+
+
+
    
