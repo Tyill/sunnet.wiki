@@ -123,7 +123,7 @@ Let's examine the JSON example schema.
  "\"BeginNet\":"
         "{"
         "\"NextNodes\":\"C1\""
-        "},"
+        "}"
 ```
 First comes the node beginning of the network. Has a strictly defined name "BeginNet". There must be only one in the scheme.<br/>The 'NextNodes' field sets the following network nodes through a space.  No other field has a node.
 ```json
@@ -143,9 +143,20 @@ Next is a list of network hosts.
                             "\"batchNormType\":\"beforeActive\"}"
  "}"
 ```
+Each node has the same set of fields:
+* 'NodeName' - name of the current node. Can be arbitrary
+* 'NextNodes' - the names of the following nodes through a space
+* 'OperatorName' - the name of the operator of the node. Specific value
+* 'OperatorParams' - parameters of the operator of the node. Specific values
 
-
-
+```json
+  "\"EndNet\":"                      
+        "{"
+        "\"PrevNode\":\"LS\""              
+        "}"        
+```
+At the end, after the list of layers, there should be a node 'EndNet'.
+It has only one 'PrevNode' field - the name of the previous single node.
 
 
 
