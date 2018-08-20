@@ -44,5 +44,14 @@ The library has a C interface. Input-output are serialized in JSON.
 
 Creating a Network Architecture
 
-
+`       /// create net
+        /// @param[in] jnNet - network architecture in JSON
+        /// @param[out] out_err - parse error jnNet. "" - ok. The memory is allocated by the user
+        /// @param[in] statusCBack - callback state. Not necessary
+        /// @param[in] udata - user data. Not necessary
+        SKYNET_API skyNet snCreateNet(const char* jnNet,
+                                      char* out_err /*sz 256*/, 
+                                      snStatusCBack = nullptr, 
+                                      snUData = nullptr);
+`
    
