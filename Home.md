@@ -155,9 +155,10 @@ Each node has the same set of fields:
         "\"PrevNode\":\"LS\""              
         "}"        
 ```
-At the end, after the list of layers, there should be a node 'EndNet'.
+At the end, after the list of layers, there should be a node 'EndNet'.<br/>
 It has only one 'PrevNode' field - the name of the previous single node.
 
+#### Load-weight
 
 
    
