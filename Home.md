@@ -15,10 +15,10 @@ CONTENTS
 3. Operators
    * [Input](#input-layer) 
    * [Output](#output-layer) 
-   * [FullyConnected](#fullyConnected-layer) 
+   * [FullyConnected](#fullyconnected-layer) 
    * [Convolution](#convolution-layer) 
    * [Pooling](#pooling-layer) 
-   * [LossFunction](#lossFunction-layer) 
+   * [LossFunction](#lossfunction-layer) 
    * [Lock](#lock-layer) 
    * [Summator](#summator-layer) 
    * [Switch](#switch-layer) 
