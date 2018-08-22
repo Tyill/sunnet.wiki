@@ -8,7 +8,7 @@ Basic tasks that the network can solve: tasks classification (multiclass and bin
 The calculation can be carried out on the CPU and GPU.
    
 2. Description of the user interface
-   * [CreateNet](#createnet)
+   * [CreateNet](Description-of-the-user-interface#createnet)
    * [Training net](#training-net)
    * [Save and load weight](#save-and-load-weight)
    * [Set and get params](#set-and-get-params)
