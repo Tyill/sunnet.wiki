@@ -2,7 +2,7 @@ CONTENTS
 
 ***
 
-1. [Functions](#functions) 
+1. [Functions](#Functions) 
    
 2. [Description of the user interface](#Description-of-the-user-interface)
    * [CreateNet](#CreateNet)
