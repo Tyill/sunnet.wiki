@@ -1,5 +1,11 @@
 The library has a C interface. Input-output are serialized in JSON.
 
+ * [CreateNet](#createnet)
+ * [Training net](#training-net)
+ * [Save and load weight](#save-and-load-weight)
+ * [Set and get params](#set-and-get-params)
+ * [Evaluation of result](#evaluation-of-result)
+ * [Monitoring data](#monitoring-data)
 
 #### CreateNet
 
