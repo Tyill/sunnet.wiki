@@ -2,8 +2,8 @@ The library has a C interface. Input-output are serialized in JSON.
 
  * [CreateNet](#createnet)
  * [Training net](#training-net)
- * [Save and load weight](#save-and-load-weight)
- * [Set and get params](#set-and-get-params)
+ * [Save and load weight of layer](#save-and-load-weight-of-layer)
+ * [Set and get params of layer](#set-and-get-params-of-layer)
  * [Monitoring gradients and weights](#monitoring-gradients-and-weights)
 
 #### CreateNet
@@ -154,7 +154,7 @@ Let's see the first option.
 The function takes a batch of input data and the target result.<br/>
 Returns the result and the evaluation by a batch.
 
-#### Save and load weight
+#### Save and load weight of layer
 
 ```cpp
         /// get weight of node
@@ -198,7 +198,7 @@ Before work, you can load the trained weights, use the 'snSetWeightNode' functio
 ```
 Also you can save \ load all weights to disk. The functions 'snSaveAllWeightToFile' and 'snLoadAllWeightToFile'
 
-#### Set and get params
+#### Set and get params of layer
 
 ```cpp
         /// set params of node
