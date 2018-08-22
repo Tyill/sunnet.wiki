@@ -9,11 +9,11 @@ The calculation can be carried out on the CPU and GPU.
    
 2. Description of the user interface
    * [CreateNet](Description-of-the-user-interface#createnet)
-   * [Training net](#training-net)
-   * [Save and load weight](#save-and-load-weight)
-   * [Set and get params](#set-and-get-params)
-   * [Evaluation of result](#evaluation-of-result)
-   * [Monitoring data](#monitoring-data)
+   * [Training net](Description-of-the-user-interface#training-net)
+   * [Save and load weight](Description-of-the-user-interface#save-and-load-weight)
+   * [Set and get params](Description-of-the-user-interface#set-and-get-params)
+   * [Evaluation of result](Description-of-the-user-interface#evaluation-of-result)
+   * [Monitoring data](Description-of-the-user-interface#monitoring-data)
 
 3. Operators
    * [Input](#input-layer) 
