@@ -165,7 +165,29 @@ You can train a network in two ways:
 * by calling one function 'snTraining'
 * and by the standard way: forwarding the function 'snForward', calculating your own error, passing back the function 'snBackward'.
 
-
+Let's see the first option.
+```cpp
+        /// training - a cycle forward-back with auto-correction of weights
+        /// @param[in] skyNet - object net
+        /// @param[in] lr - learning rate
+        /// @param[in] isz - input layer size
+        /// @param[in] iLayer - input layer        
+        /// @param[in] osz - size of target and result. Sets for verification
+        /// @param[out] outData - result, the size must match the markup. The memory is allocated by the user
+        /// @param[in] targetData - target, the size must match the markup. The memory is allocated by the user
+        /// @param[out] outAccurate - current accuracy
+        /// @return true - ok
+        SKYNET_API bool snTraining(skyNet, 
+                                   snFloat lr,
+                                   snLSize isz,
+                                   const snFloat* iLayer,  
+                                   snLSize osz,
+                                   snFloat* outData,                                   
+                                   const snFloat* targetData,
+                                   snFloat* outAccurate);
+```
+The function takes a batch of input data and the target result.<br/>
+Returns the result and the evaluation by a batch.<br/>
 
 #### Save and load weight
 
@@ -196,6 +218,21 @@ After training, you want to save the weights, for this use the 'snGetWeightNode'
                                         const snFloat* wData);
 ```
 Before work, you can load the trained weights, use the 'snSetWeightNode' function. It takes an array of weights for the selected node.
+
+```cpp
+        /// save all weight's (and bnorm if exist) to file
+        /// @param[in] skyNet - object net
+        /// @param[in] filePath - path to file
+        /// @return true - ok
+        SKYNET_API bool snSaveAllWeightToFile(skyNet, const char* filePath);
+
+        /// load all weight's (and bnorm if exist) from file
+        /// @param[in] skyNet - object net
+        /// @param[in] filePath - path to file
+        /// @return true - ok
+        SKYNET_API bool snLoadAllWeightFromFile(skyNet, const char* filePath);
+```
+Also you can save \ load all weights to disk. The functions 'snSaveAllWeightToFile' and 'snLoadAllWeightToFile'
 
 #### Set and get params
 
