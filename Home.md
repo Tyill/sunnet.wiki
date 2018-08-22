@@ -2,7 +2,7 @@ CONTENTS
 
 ***
 
-1. [Functions](#Functions) 
+1. [Functions](#functions) 
    
 2. [Description of the user interface](#Description-of-the-user-interface)
    * [CreateNet](#CreateNet)
@@ -29,7 +29,7 @@ CONTENTS
 3. Examples of use
 
 
-### Functions
+## Functions
 
 Basic tasks that the network can solve: tasks classification (multiclass and binary) and tasks regression.
 
