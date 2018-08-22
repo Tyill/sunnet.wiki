@@ -1,1 +1,220 @@
-s
+The library has a C interface. Input-output are serialized in JSON.
+
+
+#### CreateNet
+
+Creating a Network Architecture
+
+```cpp
+ /// create net
+ /// @param[in] jnNet - network architecture in JSON
+ /// @param[out] out_err - parse error jnNet. "" - ok. The memory is allocated by the user  
+ /// @param[in] statusCBack - callback state. Not necessary  
+ /// @param[in] udata - user data. Not necessary
+ /// @return object net
+ SKYNET_API skyNet snCreateNet(const char* jnNet,
+                               char* out_err /*sz 256*/,
+                               snStatusCBack = nullptr,  
+                               snUData = nullptr);
+```
+
+Example: 
+```cpp
+    stringstream ss;
+    ss << "{"
+
+        "\"BeginNet\":"
+        "{"
+        "\"NextNodes\":\"C1\""
+        "},"
+
+        "\"Nodes\":"
+        "["
+
+        "{"
+        "\"NodeName\":\"C1\","
+        "\"NextNodes\":\"P1\","
+        "\"OperatorName\":\"Convolution\","
+        "\"OperatorParams\":{\"kernel\":\"32\"}"
+        "},"
+
+        "{"
+        "\"NodeName\":\"P1\","
+        "\"NextNodes\":\"F1\","
+        "\"OperatorName\":\"Pooling\""
+        "},"
+
+        "{"
+        "\"NodeName\":\"F1\","
+        "\"NextNodes\":\"F3\","
+        "\"OperatorName\":\"FullyConnected\","
+        "\"OperatorParams\":{\"kernel\":\"128\","
+                            "\"batchNorm\":\"beforeActive\"}"
+        "},"
+
+        "{"
+        "\"NodeName\":\"F3\","
+        "\"NextNodes\":\"LS\","
+        "\"OperatorName\":\"FullyConnected\","
+        "\"OperatorParams\":{\"kernel\":\"10\","
+                            "\"weightInit\":\"uniform\","
+                            "\"active\":\"none\"}"
+        "},"
+
+        "{"
+        "\"NodeName\":\"LS\","
+        "\"NextNodes\":\"EndNet\","
+        "\"OperatorName\":\"LossFunction\","
+        "\"OperatorParams\":{\"loss\":\"softMaxToCrossEntropy\"}"
+        "}"
+
+        "],"
+
+        "\"EndNet\":"                      
+        "{"
+        "\"PrevNode\":\"LS\""              
+        "}"
+        "}";
+
+    char err[256]; err[0] = '\0';
+    auto snet = SN_API::snCreateNet(ss.str().c_str(), err);
+```
+Let's examine the JSON example schema. 
+```json
+ "\"BeginNet\":"
+        "{"
+        "\"NextNodes\":\"C1\""
+        "}"
+```
+First comes the node beginning of the network. Has a strictly defined name "BeginNet". There must be only one in the scheme.<br/>The 'NextNodes' field sets the following network nodes through a space.  No other field has a node.
+```json
+ "\"Nodes\":"
+        "["
+         .
+         .
+        "]"  
+```
+Next is a list of network hosts. 
+```json
+ "{"
+        "\"NodeName\":\"F1\","
+        "\"NextNodes\":\"F3\","
+        "\"OperatorName\":\"FullyConnected\","
+        "\"OperatorParams\":{\"kernel\":\"128\","
+                            "\"batchNorm\":\"beforeActive\"}"
+ "}"
+```
+Each node has the same set of fields:
+* 'NodeName' - name of the current node. Can be arbitrary
+* 'NextNodes' - the names of the following nodes through a space
+* 'OperatorName' - the name of the operator of the node. Specific value
+* 'OperatorParams' - parameters of the operator of the node. Specific values
+
+```json
+  "\"EndNet\":"                      
+        "{"
+        "\"PrevNode\":\"LS\""              
+        "}"        
+```
+At the end, after the list of layers, there should be a node 'EndNet'.<br/>
+It has only one 'PrevNode' field - the name of the previous single node.
+
+#### Training net
+
+You can train a network in two ways:
+* by calling one function 'snTraining'
+* and by the standard way: forwarding the function 'snForward', calculating your own error, passing back the function 'snBackward'.
+
+Let's see the first option.
+```cpp
+        /// training - a cycle forward-back with auto-correction of weights
+        /// @param[in] skyNet - object net
+        /// @param[in] lr - learning rate
+        /// @param[in] isz - input layer size
+        /// @param[in] iLayer - input layer        
+        /// @param[in] osz - size of target and result. Sets for verification
+        /// @param[out] outData - result, the size must match the markup. The memory is allocated by the user
+        /// @param[in] targetData - target, the size must match the markup. The memory is allocated by the user
+        /// @param[out] outAccurate - current accuracy
+        /// @return true - ok
+        SKYNET_API bool snTraining(skyNet, 
+                                   snFloat lr,
+                                   snLSize isz,
+                                   const snFloat* iLayer,  
+                                   snLSize osz,
+                                   snFloat* outData,                                   
+                                   const snFloat* targetData,
+                                   snFloat* outAccurate);
+```
+The function takes a batch of input data and the target result.<br/>
+Returns the result and the evaluation by a batch.<br/>
+
+#### Save and load weight
+
+```cpp
+        /// get weight of node
+        /// @param[in] skyNet - object net
+        /// @param[in] nodeName - name node
+        /// @param[out] wsz - output size
+        /// @param[out] wData - output data. First pass NULL, then pass it to the same 
+        /// @return true - ok
+        SKYNET_API bool snGetWeightNode(skyNet,
+                                        const char* nodeName,
+                                        snLSize* wsz,
+                                        snFloat** wData);
+
+        /// set weight of node
+        /// @param[in] skyNet - object net
+        /// @param[in] nodeName - name node
+        /// @param[in] wsz - size
+        /// @param[in] wData - weight        
+        /// @return true - ok
+        SKYNET_API bool snSetWeightNode(skyNet,
+                                        const char* nodeName,
+                                        snLSize wsz,
+                                        const snFloat* wData);
+
+```
+After training, you want to save the weights, for this use the 'snGetWeightNode' function. It returns an array of weights for the selected node.
+Before work, you can load the trained weights, use the 'snSetWeightNode' function. It takes an array of weights for the selected node.
+
+```cpp
+        /// save all weight's (and bnorm if exist) to file
+        /// @param[in] skyNet - object net
+        /// @param[in] filePath - path to file
+        /// @return true - ok
+        SKYNET_API bool snSaveAllWeightToFile(skyNet, const char* filePath);
+
+        /// load all weight's (and bnorm if exist) from file
+        /// @param[in] skyNet - object net
+        /// @param[in] filePath - path to file
+        /// @return true - ok
+        SKYNET_API bool snLoadAllWeightFromFile(skyNet, const char* filePath);
+```
+Also you can save \ load all weights to disk. The functions 'snSaveAllWeightToFile' and 'snLoadAllWeightToFile'
+
+#### Set and get params
+
+```cpp
+        /// set params of node
+        /// @param[in] skyNet - object net
+        /// @param[in] nodeName - name node
+        /// @param[in] jnParam - params of node in JSON. 
+        /// @return true - ok
+        SKYNET_API bool snSetParamNode(skyNet,
+                                       const char* nodeName,
+                                       const char* jnParam);
+```
+You can specify some parameters of the nodes after creating the network. To do this, call the 'snSetParamNode' function.
+
+```cpp
+       /// get params of node
+        /// @param[in] skyNet - object net
+        /// @param[in] nodeName - name node
+        /// @param[out] jnParam - params of node in JSON. The memory is allocated by the user 
+        /// @return true - ok
+        SKYNET_API bool snGetParamNode(skyNet,
+                                       const char* nodeName,
+                                       char* jnParam /*minsz 256*/);
+```
+You can get the current node parameters using the 'snGetParamNode' function.
