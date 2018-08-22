@@ -10,8 +10,8 @@ The calculation can be carried out on the CPU and GPU.
 2. Description of the user interface
    * [CreateNet](Description-of-the-user-interface#createnet)
    * [Training net](Description-of-the-user-interface#training-net)
-   * [Save and load weight](Description-of-the-user-interface#save-and-load-weight)
-   * [Set and get params](Description-of-the-user-interface#set-and-get-params)
+   * [Save and load weight of layer](Description-of-the-user-interface#save-and-load-weight-of-layer)
+   * [Set and get params of layer](Description-of-the-user-interface#set-and-get-params-of-layer)
    * [Monitoring gradients and weights](Description-of-the-user-interface#monitoring-gradients-and-weights)
 
 3. Operators
