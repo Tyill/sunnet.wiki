@@ -263,8 +263,7 @@ You can also specify your own callback function, and insert your 'UserLayer' nod
 Example:
 
 ```cpp
-  stringstream ss;
-
+  
  void userCBack(const char* cbname,
                         const char* node,
                         bool fwdBwd,
@@ -277,7 +276,8 @@ Example:
         }
 
   int main(int argc, _TCHAR* argv[]){
-
+   
+    stringstream ss;
     ss << "{"
 
         "\"BeginNet\":"
@@ -309,6 +309,8 @@ Example:
         "},"
          .
          . 
+        char err[256]; err[0] = '\0';
+        auto net = SN_API::snCreateNet(ss.str().c_str(), err);
 
         SN_API::snAddUserCallBack(net, "U", userCBack);
 ```
