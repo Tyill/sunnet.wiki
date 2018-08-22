@@ -202,10 +202,7 @@ Returns the result and the evaluation by a batch.<br/>
                                         const char* nodeName,
                                         snLSize* wsz,
                                         snFloat** wData);
-```
-After training, you want to save the weights, for this use the 'snGetWeightNode' function. It returns an array of weights for the selected node.
 
-```cpp
         /// set weight of node
         /// @param[in] skyNet - object net
         /// @param[in] nodeName - name node
@@ -216,7 +213,9 @@ After training, you want to save the weights, for this use the 'snGetWeightNode'
                                         const char* nodeName,
                                         snLSize wsz,
                                         const snFloat* wData);
+
 ```
+After training, you want to save the weights, for this use the 'snGetWeightNode' function. It returns an array of weights for the selected node.
 Before work, you can load the trained weights, use the 'snSetWeightNode' function. It takes an array of weights for the selected node.
 
 ```cpp
