@@ -2,7 +2,10 @@ CONTENTS
 
 ***
 
-1. [Functions](#functions) 
+1. Functions
+
+Basic tasks that the network can solve: tasks classification (multiclass and binary) and tasks regression.<br/>
+The calculation can be carried out on the CPU and GPU.
    
 2. Description of the user interface
    * [CreateNet](#createnet)
@@ -31,9 +34,7 @@ CONTENTS
 
 ### Functions
 
-Basic tasks that the network can solve: tasks classification (multiclass and binary) and tasks regression.
 
-The calculation can be carried out on the CPU and GPU.
 
 
 ### Description of the user interface
