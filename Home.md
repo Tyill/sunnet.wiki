@@ -89,7 +89,7 @@ Example:
         "\"NextNodes\":\"F3\","
         "\"OperatorName\":\"FullyConnected\","
         "\"OperatorParams\":{\"kernel\":\"128\","
-                            "\"batchNormType\":\"beforeActive\"}"
+                            "\"batchNorm\":\"beforeActive\"}"
         "},"
 
         "{"
@@ -97,15 +97,15 @@ Example:
         "\"NextNodes\":\"LS\","
         "\"OperatorName\":\"FullyConnected\","
         "\"OperatorParams\":{\"kernel\":\"10\","
-                            "\"weightInitType\":\"uniform\","
-                            "\"activeType\":\"none\"}"
+                            "\"weightInit\":\"uniform\","
+                            "\"active\":\"none\"}"
         "},"
 
         "{"
         "\"NodeName\":\"LS\","
         "\"NextNodes\":\"EndNet\","
         "\"OperatorName\":\"LossFunction\","
-        "\"OperatorParams\":{\"lossType\":\"softMaxToCrossEntropy\"}"
+        "\"OperatorParams\":{\"loss\":\"softMaxToCrossEntropy\"}"
         "}"
 
         "],"
@@ -141,7 +141,7 @@ Next is a list of network hosts.
         "\"NextNodes\":\"F3\","
         "\"OperatorName\":\"FullyConnected\","
         "\"OperatorParams\":{\"kernel\":\"128\","
-                            "\"batchNormType\":\"beforeActive\"}"
+                            "\"batchNorm\":\"beforeActive\"}"
  "}"
 ```
 Each node has the same set of fields:
