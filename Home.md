@@ -4,7 +4,7 @@ CONTENTS
 
 1. [Functions](#functions) 
    
-2. [Description of the user interface](#description-of-the-user-interface)
+2. Description of the user interface
    * [CreateNet](#createNet)
    * [Training net](#training-net)
    * [Save and load weight](#save-and-load-weight)
