@@ -2,34 +2,34 @@ CONTENTS
 
 ***
 
-1. [Functions](#Functions) 
+1. [Functions](#functions) 
    
-2. [Description of the user interface](#Description-of-the-user-interface)
-   * [CreateNet](#CreateNet)
-   * [Training net](#Training-net)
-   * [Save and load weight](#Save-and-load-weight)
-   * [Set and get params](#Set-and-get-params)
-   * [Evaluation of result](#Evaluation-of-result)
-   * [Monitoring data](#Monitoring-data)
+2. [Description of the user interface](#description-of-the-user-interface)
+   * [CreateNet](#createNet)
+   * [Training net](#training-net)
+   * [Save and load weight](#save-and-load-weight)
+   * [Set and get params](#set-and-get-params)
+   * [Evaluation of result](#evaluation-of-result)
+   * [Monitoring data](#monitoring-data)
 
 3. Operators
-   * [Input](#Input-layer) 
-   * [Output](#Output-layer) 
-   * [FullyConnected](#FullyConnected-layer) 
-   * [Convolution](#Convolution-layer) 
-   * [Pooling](#Pooling-layer) 
-   * [LossFunction](#LossFunction-layer) 
-   * [Lock](#Lock-layer) 
-   * [Summator](#Summator-layer) 
-   * [Switch](#Switch-layer) 
-   * [Resize](#Resize-layer) 
-   * [UserLayer](#User-layer) 
+   * [Input](#input-layer) 
+   * [Output](#output-layer) 
+   * [FullyConnected](#fullyConnected-layer) 
+   * [Convolution](#convolution-layer) 
+   * [Pooling](#pooling-layer) 
+   * [LossFunction](#lossFunction-layer) 
+   * [Lock](#lock-layer) 
+   * [Summator](#summator-layer) 
+   * [Switch](#switch-layer) 
+   * [Resize](#resize-layer) 
+   * [UserLayer](#user-layer) 
 
 
 3. Examples of use
 
 
-## Functions
+### Functions
 
 Basic tasks that the network can solve: tasks classification (multiclass and binary) and tasks regression.
 
