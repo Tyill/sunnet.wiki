@@ -29,7 +29,7 @@ CONTENTS
 3. Examples of use
 
 
-### Functions
+### Home#Functions
 
 Basic tasks that the network can solve: tasks classification (multiclass and binary) and tasks regression.
 
