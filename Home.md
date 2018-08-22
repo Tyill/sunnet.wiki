@@ -5,7 +5,7 @@ CONTENTS
 1. [Functions](#functions) 
    
 2. Description of the user interface
-   * [CreateNet](#createNet)
+   * [CreateNet](#createnet)
    * [Training net](#training-net)
    * [Save and load weight](#save-and-load-weight)
    * [Set and get params](#set-and-get-params)
