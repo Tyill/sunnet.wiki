@@ -4,8 +4,7 @@ The library has a C interface. Input-output are serialized in JSON.
  * [Training net](#training-net)
  * [Save and load weight](#save-and-load-weight)
  * [Set and get params](#set-and-get-params)
- * [Evaluation of result](#evaluation-of-result)
- * [Monitoring data](#monitoring-data)
+ * [Monitoring gradients and weights](#monitoring-gradients-and-weights)
 
 #### CreateNet
 
@@ -153,7 +152,7 @@ Let's see the first option.
                                    snFloat* outAccurate);
 ```
 The function takes a batch of input data and the target result.<br/>
-Returns the result and the evaluation by a batch.<br/>
+Returns the result and the evaluation by a batch.
 
 #### Save and load weight
 
@@ -181,7 +180,7 @@ Returns the result and the evaluation by a batch.<br/>
                                         const snFloat* wData);
 
 ```
-After training, you want to save the weights, for this use the 'snGetWeightNode' function. It returns an array of weights for the selected node.
+After training, you want to save the weights, for this use the 'snGetWeightNode' function. It returns an array of weights for the selected node.<br/>
 Before work, you can load the trained weights, use the 'snSetWeightNode' function. It takes an array of weights for the selected node.
 
 ```cpp
@@ -224,3 +223,5 @@ You can specify some parameters of the nodes after creating the network. To do t
                                        char* jnParam /*minsz 256*/);
 ```
 You can get the current node parameters using the 'snGetParamNode' function.
+
+#### Monitoring gradients and weights
