@@ -225,3 +225,90 @@ You can specify some parameters of the nodes after creating the network. To do t
 You can get the current node parameters using the 'snGetParamNode' function.
 
 #### Monitoring gradients and weights
+
+To find the current values of the node data, you can use the following functions:<br/>
+'snGetWeightNode' - node weights<br/>
+'snGetGradientNode' - node gradients<br/>
+'snGetOutputNode' - output values of the node<br/>
+
+You can also specify your own callback function, and insert your 'UserLayer' node after the node of interest.
+
+```cpp
+        /// userCallBack for 'userLayer' node
+        /// @param[in] cbname - name user cback 
+        /// @param[in] node - name node 
+        /// @param[in] fwdBwd - current action forward(true) or backward(false)
+        /// @param[in] insz - input layer size - receive from prev node
+        /// @param[in] in - input layer - receive from prev node
+        /// @param[out] outsz - output layer size - send to next node
+        /// @param[out] out - output layer - send to next node
+        /// @param[in] ud - aux used data
+        typedef void(*snUserCBack)(const char* cbname,
+                                   const char* node,
+                                   bool fwdBwd,
+                                   snLSize insz,
+                                   snFloat* in,
+                                   snLSize* outsz,
+                                   snFloat** out,
+                                   snUData ud);
+
+        /// add user callBack for 'userLayer' node
+        /// @param[in] skyNet - object net
+        /// @param[in] cbName - name callBack
+        /// @param[in] snUserCBack - callBack
+        /// @param[in] snUData - user data
+        /// @return true - ok
+        SKYNET_API bool snAddUserCallBack(skyNet, const char* cbName, snUserCBack, snUData = nullptr);
+```
+Example:
+
+```cpp
+  stringstream ss;
+
+ void userCBack(const char* cbname,
+                        const char* node,
+                        bool fwdBwd,
+                        snLSize insz,
+                        snFloat* in,
+                        snLSize* outsz,
+                        snFloat** out,
+                        snUData ud){
+          "Your code"
+        }
+
+  int main(int argc, _TCHAR* argv[]){
+
+    ss << "{"
+
+        "\"BeginNet\":"
+        "{"
+        "\"NextNodes\":\"C1\""
+        "},"
+
+        "\"Nodes\":"
+        "["
+
+        "{"
+        "\"NodeName\":\"C1\","
+        "\"NextNodes\":\"U\","
+        "\"OperatorName\":\"Convolution\","
+        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\","
+        "\"freeze\":\"1\"}"
+        "},"
+
+        "{"
+        "\"NodeName\":\"U\","
+        "\"NextNodes\":\"P1\","
+        "\"OperatorName\":\"UserLayer\""
+        "},"
+
+        "{"
+        "\"NodeName\":\"P1\","
+        "\"NextNodes\":\"F1\","
+        "\"OperatorName\":\"Pooling\""
+        "},"
+         .
+         . 
+
+        SN_API::snAddUserCallBack(net, "U", userCBack);
+```
