@@ -12,8 +12,7 @@ The calculation can be carried out on the CPU and GPU.
    * [Training net](Description-of-the-user-interface#training-net)
    * [Save and load weight](Description-of-the-user-interface#save-and-load-weight)
    * [Set and get params](Description-of-the-user-interface#set-and-get-params)
-   * [Evaluation of result](Description-of-the-user-interface#evaluation-of-result)
-   * [Monitoring data](Description-of-the-user-interface#monitoring-data)
+   * [Monitoring gradients and weights](Description-of-the-user-interface#monitoring-gradients-and-weights)
 
 3. Operators
    * [Input](#input-layer) 
