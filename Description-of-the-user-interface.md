@@ -290,16 +290,18 @@ Example:
 
         "{"
         "\"NodeName\":\"C1\","
-        "\"NextNodes\":\"U\","
+        "\"NextNodes\":\"UserNd\","
         "\"OperatorName\":\"Convolution\","
         "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\","
         "\"freeze\":\"1\"}"
         "},"
 
         "{"
-        "\"NodeName\":\"U\","
+        "\"NodeName\":\"UserNd\","
         "\"NextNodes\":\"P1\","
-        "\"OperatorName\":\"UserLayer\""
+        "\"OperatorName\":\"UserLayer\","
+        "\"OperatorParams\":{\"cbackName\":\"ucb\"}"
+
         "},"
 
         "{"
@@ -312,5 +314,5 @@ Example:
         char err[256]; err[0] = '\0';
         auto net = SN_API::snCreateNet(ss.str().c_str(), err);
 
-        SN_API::snAddUserCallBack(net, "U", userCBack);
+        SN_API::snAddUserCallBack(net, "ucb", userCBack);
 ```
