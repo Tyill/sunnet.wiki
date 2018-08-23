@@ -4,7 +4,7 @@ CONTENTS
 
 1. Functions
 
-Basic tasks that the network can solve: tasks classification (multiclass and binary) and tasks regression.<br/>
+Basic tasks that the network can solve: classification (multiclass and binary) and regression.<br/>
 The calculation can be carried out on the CPU and GPU.
    
 2. Description of the user interface
