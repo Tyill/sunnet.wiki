@@ -13,10 +13,26 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#createnet)
 &nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#createnet)
 &nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#createnet)
-   * [Training net](C-low-level-native-interface#training-net)
-   * [Save and load weight of layer](C-low-level-native-interface#save-and-load-weight-of-layer)
-   * [Set and get params of layer](C-low-level-native-interface#set-and-get-params-of-layer)
-   * [Monitoring gradients and weights](C-low-level-native-interface#monitoring-gradients-and-weights)
+   * Training net
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#training-net)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#training-net)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#training-net)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#training-net)
+   * Save and load weight of layer
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#save-and-load-weight-of-layer)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#save-and-load-weight-of-layer)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#save-and-load-weight-of-layer)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#save-and-load-weight-of-layer)
+   * Set and get params of layer
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#set-and-get-params-of-layer)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#set-and-get-params-of-layer)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#set-and-get-params-of-layer)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#set-and-get-params-of-layer)
+   * Monitoring gradients and weights
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#monitoring-gradients-and-weights)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#monitoring-gradients-and-weights)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#monitoring-gradients-and-weights)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#monitoring-gradients-and-weights)
 
 3. Operators
    * [Input](C-low-level-native-interface#input-layer) 
