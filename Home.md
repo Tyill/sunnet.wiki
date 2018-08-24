@@ -35,17 +35,60 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#monitoring-gradients-and-weights)
 
 3. Operators
-   * [Input](C-low-level-native-interface#input-layer) 
-   * [Output](C-low-level-native-interface#output-layer) 
-   * [FullyConnected](C-low-level-native-interface#fullyconnected-layer) 
-   * [Convolution](C-low-level-native-interface#convolution-layer) 
-   * [Pooling](C-low-level-native-interface#pooling-layer) 
-   * [LossFunction](C-low-level-native-interface#lossfunction-layer) 
-   * [Lock](C-low-level-native-interface#lock-layer) 
-   * [Summator](C-low-level-native-interface#summator-layer) 
-   * [Switch](C-low-level-native-interface#switch-layer) 
-   * [Resize](C-low-level-native-interface#resize-layer) 
-   * [UserLayer](C-low-level-native-interface#user-layer) 
-
+   * Input
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#input)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#input)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#input)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#input) 
+   * Output
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#output)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#output)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#output)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#output) 
+   * FullyConnected 
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#fullyconnected)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#fullyconnected)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#fullyconnected)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#fullyconnected) 
+   * Convolution
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#convolution)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#convolution)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#convolution)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#convolution)
+   * Pooling
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#pooling)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#pooling)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#pooling)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#pooling) 
+   * LossFunction
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#lossfunction)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#lossfunction)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#lossfunction)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#lossfunction)  
+   * Lock
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#lock)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#lock)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#lock)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#lock)   
+   * Summator
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#summator)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#summator)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#summator)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#summator)
+   * Switch
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#switch)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#switch)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#switch)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#switch) 
+   * Resize
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#resize)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#resize)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#resize)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#resize) 
+   * UserLayer
+&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#userlayer)
+&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#userlayer)
+&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#userlayer)
+&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#userlayer) 
 
 3. Examples of use
