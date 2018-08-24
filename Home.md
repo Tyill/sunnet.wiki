@@ -9,10 +9,10 @@ The calculation can be carried out on the CPU and GPU.
    
 2. Description of the user interface
    * Create net 
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-low-level-native-interface#createnet) 
-&nbsp; &nbsp; [C++](C-low-level-native-interface#createnet)
-&nbsp; &nbsp; [C#](C#-interface#createnet)
-&nbsp; &nbsp; [Python](Python-interface#createnet)
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-low-level-native-interface#create-net) 
+&nbsp; &nbsp; [C++](C-low-level-native-interface#create-net)
+&nbsp; &nbsp; [C#](C#-interface#create-net)
+&nbsp; &nbsp; [Python](Python-interface#create-net)
    * Training net
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C native](C-low-level-native-interface#training-net)
 &nbsp; &nbsp; [C++](C-low-level-native-interface#training-net)
