@@ -8,24 +8,24 @@ Basic tasks that the network can solve: classification (multiclass and binary) a
 The calculation can be carried out on the CPU and GPU.
    
 2. Description of the user interface
-   * [CreateNet](Description-of-the-user-interface#createnet)
-   * [Training net](Description-of-the-user-interface#training-net)
-   * [Save and load weight of layer](Description-of-the-user-interface#save-and-load-weight-of-layer)
-   * [Set and get params of layer](Description-of-the-user-interface#set-and-get-params-of-layer)
-   * [Monitoring gradients and weights](Description-of-the-user-interface#monitoring-gradients-and-weights)
+   * Create net     [C native](C-low-level-native-interface#createnet)    [CPP](C-low-level-native-interface#createnet)    [C#](C#-interface#createnet)    [Python](Python-interface#createnet)
+   * [Training net](C-low-level-native-interface#training-net)
+   * [Save and load weight of layer](C-low-level-native-interface#save-and-load-weight-of-layer)
+   * [Set and get params of layer](C-low-level-native-interface#set-and-get-params-of-layer)
+   * [Monitoring gradients and weights](C-low-level-native-interface#monitoring-gradients-and-weights)
 
 3. Operators
-   * [Input](#input-layer) 
-   * [Output](#output-layer) 
-   * [FullyConnected](#fullyconnected-layer) 
-   * [Convolution](#convolution-layer) 
-   * [Pooling](#pooling-layer) 
-   * [LossFunction](#lossfunction-layer) 
-   * [Lock](#lock-layer) 
-   * [Summator](#summator-layer) 
-   * [Switch](#switch-layer) 
-   * [Resize](#resize-layer) 
-   * [UserLayer](#user-layer) 
+   * [Input](C-low-level-native-interface#input-layer) 
+   * [Output](C-low-level-native-interface#output-layer) 
+   * [FullyConnected](C-low-level-native-interface#fullyconnected-layer) 
+   * [Convolution](C-low-level-native-interface#convolution-layer) 
+   * [Pooling](C-low-level-native-interface#pooling-layer) 
+   * [LossFunction](C-low-level-native-interface#lossfunction-layer) 
+   * [Lock](C-low-level-native-interface#lock-layer) 
+   * [Summator](C-low-level-native-interface#summator-layer) 
+   * [Switch](C-low-level-native-interface#switch-layer) 
+   * [Resize](C-low-level-native-interface#resize-layer) 
+   * [UserLayer](C-low-level-native-interface#user-layer) 
 
 
 3. Examples of use
