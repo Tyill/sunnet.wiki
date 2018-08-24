@@ -9,36 +9,36 @@ The calculation can be carried out on the CPU and GPU.
    
 2. Description of the user interface
    * Create net 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#createnet) 
-&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#createnet)
-&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#createnet)
-&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#createnet)
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp ;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#createnet) 
+&nbsp; &nbsp; [CPP](C-low-level-native-interface#createnet)
+&nbsp; &nbsp; [C#](C#-interface#createnet)
+&nbsp; &nbsp; [Python](Python-interface#createnet)
    * Training net
-&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#training-net)
-&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#training-net)
-&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#training-net)
-&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#training-net)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#training-net)
+&nbsp; &nbsp; [CPP](C-low-level-native-interface#training-net)
+&nbsp; &nbsp; [C#](C#-interface#training-net)
+&nbsp; &nbsp; [Python](Python-interface#training-net)
    * Save and load weight of layer
-&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#save-and-load-weight-of-layer)
-&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#save-and-load-weight-of-layer)
-&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#save-and-load-weight-of-layer)
-&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#save-and-load-weight-of-layer)
+&nbsp; &nbsp; [C native](C-low-level-native-interface#save-and-load-weight-of-layer)
+&nbsp; &nbsp; [CPP](C-low-level-native-interface#save-and-load-weight-of-layer)
+&nbsp; &nbsp; [C#](C#-interface#save-and-load-weight-of-layer)
+&nbsp; &nbsp; [Python](Python-interface#save-and-load-weight-of-layer)
    * Set and get params of layer
-&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#set-and-get-params-of-layer)
-&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#set-and-get-params-of-layer)
-&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#set-and-get-params-of-layer)
-&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#set-and-get-params-of-layer)
+&nbsp; &nbsp; [C native](C-low-level-native-interface#set-and-get-params-of-layer)
+&nbsp; &nbsp; [CPP](C-low-level-native-interface#set-and-get-params-of-layer)
+&nbsp; &nbsp; [C#](C#-interface#set-and-get-params-of-layer)
+&nbsp; &nbsp; [Python](Python-interface#set-and-get-params-of-layer)
    * Monitoring gradients and weights
-&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#monitoring-gradients-and-weights)
-&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#monitoring-gradients-and-weights)
-&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#monitoring-gradients-and-weights)
-&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#monitoring-gradients-and-weights)
+&nbsp; &nbsp; [C native](C-low-level-native-interface#monitoring-gradients-and-weights)
+&nbsp; &nbsp; [CPP](C-low-level-native-interface#monitoring-gradients-and-weights)
+&nbsp; &nbsp; [C#](C#-interface#monitoring-gradients-and-weights)
+&nbsp; &nbsp; [Python](Python-interface#monitoring-gradients-and-weights)
 
 3. Operators
    * Input
-&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#input)
-&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#input)
-&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#input)
+&nbsp; &nbsp; [C native](C-low-level-native-interface#input)
+&nbsp; &nbsp; [CPP](C-low-level-native-interface#input)
+&nbsp; &nbsp; [C#](C#-interface#input)
 &nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#input) 
    * Output
 &nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#output)
