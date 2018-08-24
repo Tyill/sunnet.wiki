@@ -8,11 +8,8 @@ Basic tasks that the network can solve: classification (multiclass and binary) a
 The calculation can be carried out on the CPU and GPU.
    
 2. Description of the user interface
-   * Create net
-&nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#createnet)
-&nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#createnet)
-&nbsp;&nbsp;&nbsp;&nbsp;[C#](C#-interface#createnet)
-&nbsp;&nbsp;&nbsp;&nbsp;[Python](Python-interface#createnet)
+   * | Create net | [C native](C-low-level-native-interface#createnet) | [CPP](C-low-level-native-interface#createnet) | 
+ [C#](C#-interface#createnet) | [Python](Python-interface#createnet)
    * Training net
 &nbsp;&nbsp;&nbsp;&nbsp;[C native](C-low-level-native-interface#training-net)
 &nbsp;&nbsp;&nbsp;&nbsp;[CPP](C-low-level-native-interface#training-net)
