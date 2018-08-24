@@ -1,12 +1,12 @@
 The library has a C interface. Input-output are serialized in JSON.
 
- * [CreateNet](#createnet)
+ * [Create net](#create-net)
  * [Training net](#training-net)
  * [Save and load weight of layer](#save-and-load-weight-of-layer)
  * [Set and get params of layer](#set-and-get-params-of-layer)
  * [Monitoring gradients and weights](#monitoring-gradients-and-weights)
 
-#### CreateNet
+#### Create net
 
 Creating a Network Architecture
 
