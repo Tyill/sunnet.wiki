@@ -330,3 +330,17 @@ Example:
         SN_API::snAddUserCallBack(net, "ucb", userCBack);
 ```
 #### Input
+The input node receives the user data, and transmits further along the chain.<br/>
+```
+ "\"BeginNet\":"
+        "{"
+        "\"NextNodes\":\"C1\""
+        "},"
+```
+There is one main input node, this is the beginning of the 'BeginNet' network,<br/> and there can be a number of additional input nodes.<br/>
+
+```
+ "\"AuxInputs\": \"in1 i2 aui\""       
+```
+
+Additional input nodes are specified in the 'AuxInputs' section through a space.
