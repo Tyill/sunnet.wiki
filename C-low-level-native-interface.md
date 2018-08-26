@@ -344,3 +344,17 @@ There is one main input node, this is the beginning of the 'BeginNet' network,<b
 ```
 
 Additional input nodes are specified in the 'AuxInputs' section through a space.
+
+```cpp
+    /// set input node (relevant for additional inputs)
+    /// @param[in] skyNet - object net
+    /// @param[in] nodeName - name node
+    /// @param[in] isz - data size
+    /// @param[in] inData - data       
+    /// @return true - ok
+    SKYNET_API bool snSetInputNode(skyNet,
+                                    const char* nodeName,
+                                    snLSize isz,
+                                    const snFloat* inData);
+```
+Set data to a node using the 'snSetInputNode' function.
