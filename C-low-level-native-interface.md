@@ -357,5 +357,6 @@ Additional input nodes are specified in the 'AuxInputs' section through a space.
                                     snLSize isz,
                                     const snFloat* inData);
 ```
-Set data to a node using the 'snSetInputNode' function.
-Input nodes can not be specified as recipients from other nodes.
+Set data to a node using the 'snSetInputNode' function.<br/>
+Input nodes can not be specified as recipients from other nodes.<br/>
+Input nodes do not have additional parameters.<br/>
