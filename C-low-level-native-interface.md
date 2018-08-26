@@ -329,3 +329,4 @@ Example:
 
         SN_API::snAddUserCallBack(net, "ucb", userCBack);
 ```
+#### Input
