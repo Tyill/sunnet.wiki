@@ -358,3 +358,4 @@ Additional input nodes are specified in the 'AuxInputs' section through a space.
                                     const snFloat* inData);
 ```
 Set data to a node using the 'snSetInputNode' function.
+Input nodes can not be specified as recipients from other nodes.
