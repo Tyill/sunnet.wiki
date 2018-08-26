@@ -6,6 +6,19 @@ The library has a C interface. Input-output are serialized in JSON.
  * [Set and get params of layer](#set-and-get-params-of-layer)
  * [Monitoring gradients and weights](#monitoring-gradients-and-weights)
 
+Operators
+ * [Input](#input)
+ * [Output](#output)
+ * [FullyConnected](#fullyconnected)
+ * [Convolution](#convolution)
+ * [Pooling](#pooling)
+ * [LossFunction](#lossfunction)
+ * [Lock](#lock)
+ * [Summator](#summator)
+ * [Switch](#switch)
+ * [Resize](#resize)
+ * [UserLayer](#userlayer)
+
 #### Create net
 
 Creating a Network Architecture
