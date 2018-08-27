@@ -517,6 +517,12 @@ stringstream ss;
         "\"NextNodes\":\"EndNet\","
         "\"OperatorName\":\"Pooling\""
         "},"
+
+        "{"
+        "\"NodeName\":\"O1\","
+        "\"PrevNode\":\"P1\","
+        "\"OperatorName\":\"Output\""
+        "},"
                 
        "{"
         "\"NodeName\":\"F1\","
@@ -544,12 +550,7 @@ stringstream ss;
         "\"OperatorName\":\"Output\""
         "},"
 
-       "]"
-
-       "\"EndNet\":"
-        "{"
-        "\"PrevNode\":\"F2\""
-        "}"
+       "]"   
 ```
 
 #### Summator
