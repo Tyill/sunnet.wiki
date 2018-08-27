@@ -360,3 +360,36 @@ Additional input nodes are specified in the 'AuxInputs' section through a space.
 Set data to a node using the 'snSetInputNode' function.<br/>
 Input nodes can not be specified as recipients from other nodes.<br/>
 Input nodes do not have additional parameters.<br/>
+
+#### Output
+The output node of the network only receives the resulting data.<br/>
+```
+"\"EndNet\":"                      
+        "{"
+        "\"PrevNode\":\"LS\""              
+        "}" 
+```
+There is one main output node, and there may be additional output nodes.<br/>
+
+```
+ "\"AuxOutputs\": \"aout1 aout2\""       
+```
+
+Additional output nodes are specified in the 'AuxOutputs' section through a space.
+
+```cpp
+    /// get output node (relevant for additional inputs)
+    /// @param[in] skyNet - object net
+    /// @param[in] nodeName - name node
+    /// @param[out] osz - data size
+    /// @param[out] outData - data. First pass NULL, then pass it to the same 
+    /// @return true - ok
+    SKYNET_API bool snGetOutputNode(skyNet,
+                                    const char* nodeName,
+                                    snLSize* osz,
+                                    snFloat** outData);
+```
+Get data from a node using the 'snGetOutputNode' function.<br/>
+Output nodes can not transfer data to other nodes.<br/>
+Output nodes do not have additional parameters.<br/>
+
