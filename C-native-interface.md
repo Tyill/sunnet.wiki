@@ -507,18 +507,11 @@ stringstream ss;
 
         "{"
         "\"NodeName\":\"C1\","
-        "\"NextNodes\":\"C2\","
+        "\"NextNodes\":\"P1\","
         "\"OperatorName\":\"Convolution\","
         "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
         "},"
-
-        "{"
-        "\"NodeName\":\"C2\","
-        "\"NextNodes\":\"P1\","
-        "\"OperatorName\":\"Convolution\","
-       "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
-        "},"
-
+       
         "{"
         "\"NodeName\":\"P1\","
         "\"NextNodes\":\"EndNet\","
@@ -553,11 +546,14 @@ stringstream ss;
 
        "]"
 
-"\"EndNet\":"
+       "\"EndNet\":"
         "{"
         "\"PrevNode\":\"F2\""
         "}"
 ```
+
+#### Summator
+
 
 
 
