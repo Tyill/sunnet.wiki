@@ -452,7 +452,20 @@ https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/pooling_
  "pool":"max",           Operator Type: "max" or "avg". Optional parameter 
  }        
 ```
-The default parameters are specified.<br/> If the mask does not completely enter the image, the image automatically extends around the edges.
+The default parameters are specified.<br/> 
+If the mask does not completely enter the image, the image automatically extends around the edges.
 
+#### LossFunction
 
+Operator for automatic error calculation.<br/>
+Depending on the network task being solved, there are three kinds of faulty errors:<br/>
+"softMaxACrossEntropy" - for multiclass classification<br/>
+"binaryCrossEntropy" - for binary classification<br/>
+"regressionOLS" - regression of a function with least-squares estimation<br/>
 
+```     
+"OperatorName":"LossFunction",
+"OperatorParams":{
+ "loss":"softMaxToCrossEntropy",   Error function type: "softMaxToCrossEntropy", "binaryCrossEntropy" or "regressionOLS" !Required parameter
+}        
+```
