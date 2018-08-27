@@ -402,7 +402,7 @@ https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/fc_layer
 "OperatorParams":{
  "kernel":"10",           Number of hidden neurons. !Required parameter (> 0)          
  "active":"relu",         Activation function type. Optional parameter
- "weightInit":"he",       Type of initialization of weights: "he", 'lecun", "xavier" or "uniform". Optional parameter
+ "weightInit":"he",       Type of initialization of weights: "he", "lecun", "xavier" or "uniform". Optional parameter
  "batchNorm":"none",      Type of batch norm: "beforeActive", "postActive" or "none". Optional parameter
  "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter
  "optimizer":"adam",      Optimizer of weights: "adam", "sgd", "sgdMoment", "adagrad" or "RMSprop". Optional parameter
@@ -413,5 +413,44 @@ https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/fc_layer
  }        
 ```
 The default parameters are specified.
+
+#### Convolution
+
+For example, here you can read more about this layer: <br/>
+https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/convolutional_neural_networks.html
+
+  setIntParam("fWidth", false, false, fWidth_);
+    setIntParam("fHeight", false, false, fHeight_);
+        
+    if ((prms.find("padding") != prms.end()) && (prms["padding"] == "-1"))
+        isPaddingSame_ = true;
+    else
+        setIntParam("padding", true, false, paddingSet_);
+
+    setIntParam("stride", true, false, stride_);
+
+
+
+```     
+"OperatorName":"Convolution",
+"OperatorParams":{
+ "kernel":"10",           Number of output layers. !Required parameter (> 0)     
+ "fWidth":"3",            Width of mask. Optional parameter
+ "fHeight":"3",           Height of mask. Optional parameter
+ "padding:"0",            Padding around the edges. "-1" - the output layer will be the same size as the input. Optional parameter 
+ "stride":"1",            Mask movement step. Optional parameter 
+ "active":"relu",         Activation function type. Optional parameter
+ "weightInit":"he",       Type of initialization of weights: "he", "lecun", "xavier" or "uniform". Optional parameter
+ "batchNorm":"none",      Type of batch norm: "beforeActive", "postActive" or "none". Optional parameter
+ "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter
+ "optimizer":"adam",      Optimizer of weights: "adam", "sgd", "sgdMoment", "adagrad" or "RMSprop". Optional parameter
+ "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter
+ "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter
+ "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter
+ "freeze":"0"             Do not change weights. Optional parameter
+ }        
+```
+The default parameters are specified.
+
 
 
