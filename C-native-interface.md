@@ -402,10 +402,10 @@ https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/fc_layer
 "OperatorParams":{
  "kernel":"10",           Number of hidden neurons. !Required parameter (> 0)          
  "active":"relu",         Activation function type. Optional parameter
- "weightInit":"he",       Type of initialization of weights: 'he', 'lecun', 'xavier' or 'uniform'. Optional parameter
- "batchNorm":"none",      Type of batch norm: 'beforeActive', 'postActive', 'none'. Optional parameter
+ "weightInit":"he",       Type of initialization of weights: "he", 'lecun", "xavier" or "uniform". Optional parameter
+ "batchNorm":"none",      Type of batch norm: "beforeActive", "postActive" or "none". Optional parameter
  "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter
- "optimizer":"adam",      Optimizer of weights: 'adam', 'sgd', 'sgdMoment', 'adagrad' or 'RMSprop'. Optional parameter
+ "optimizer":"adam",      Optimizer of weights: "adam", "sgd", "sgdMoment", "adagrad" or "RMSprop". Optional parameter
  "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter
  "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter
  "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter
