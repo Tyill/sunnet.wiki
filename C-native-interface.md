@@ -332,7 +332,7 @@ Example:
 #### Input
 The input node receives the user data, and transmits further along the chain.<br/>
 ```
- "BeginNet:
+ "BeginNet":
         {
         "NextNodes":"C1"
         }
@@ -340,10 +340,15 @@ The input node receives the user data, and transmits further along the chain.<br
 There is one main input node, this is the beginning of the 'BeginNet' network,<br/> and there can be a number of additional input nodes.<br/>
 
 ```
- "AuxInputs": "in1 i2 aui"       
+"Nodes":[
+ {
+  "OperatorName":"Input"
+  "NextNodes":".."
+ }  
+ .
+ .       
 ```
-
-Additional input nodes are specified in the 'AuxInputs' section through a space.
+Additional input nodes are specified in the 'Nodes' section.
 
 ```cpp
     /// set input node (relevant for additional inputs)
@@ -371,10 +376,16 @@ The output node of the network only receives the resulting data.<br/>
 There is one main output node, and there may be additional output nodes.<br/>
 
 ```
- "AuxOutputs": "aout1 aout2"       
+"Nodes":[
+ .
+ . 
+ {
+  "OperatorName":"Output"
+  "PrevNode":".."
+ }        
 ```
 
-Additional output nodes are specified in the 'AuxOutputs' section through a space.
+Additional output nodes are specified in the 'Nodes' section.
 
 ```cpp
     /// get output node (relevant for additional inputs)
@@ -469,3 +480,58 @@ Depending on the network task being solved, supports the following types of erro
  "loss":"softMaxToCrossEntropy",   Error function type: "softMaxToCrossEntropy", "binaryCrossEntropy" or "regressionOLS" !Required parameter
 }        
 ```
+#### Lock
+
+Operator to block further calculation at the current location.<br/>
+It is designed for the ability to dynamically disconnect the parallel branches of the network during operation.
+
+```     
+"OperatorName":"Lock",
+"OperatorParams":{
+ "state":"lock"     Blocking activity: "lock" or "unlock". Optional parameter
+}        
+```
+Example: 
+
+```cpp
+stringstream ss;
+    ss << "{"
+
+        "\"BeginNet\":"
+        "{"
+        "\"NextNodes\":\"C1\""
+        "},"
+
+        "\"Nodes\":"
+        "["
+
+        "{"
+        "\"NodeName\":\"C1\","
+        "\"NextNodes\":\"C2\","
+        "\"OperatorName\":\"Convolution\","
+        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
+        
+        "},"
+
+        "{"
+        "\"NodeName\":\"C2\","
+        "\"NextNodes\":\"P1\","
+        "\"OperatorName\":\"Convolution\","
+       "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
+        "},"
+
+        "{"
+        "\"NodeName\":\"P1\","
+        "\"NextNodes\":\"F1\","
+        "\"OperatorName\":\"Pooling\""
+        "},"
+
+         "{"
+        "\"NodeName\":\"O1\","
+        "\"PrevNode\":\"P1\","
+        "\"OperatorName\":\"Output\""
+        "},"
+```
+
+
+
