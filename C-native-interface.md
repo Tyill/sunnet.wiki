@@ -613,7 +613,7 @@ stringstream ss;
         "\"OperatorName\":\"Summator\""
         "},"
      
-    "]"
+      "]"
 
   "\"EndNet\":"
         "{"
