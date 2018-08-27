@@ -65,6 +65,11 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C++](CPP-interface#lossfunction)
 &nbsp; &nbsp; [C#](C#-interface#lossfunction)
 &nbsp; &nbsp; [Python](Python-interface#lossfunction)  
+   * Switch
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C native](C-native-interface#switch)
+&nbsp; &nbsp; [C++](CPP-interface#switch)
+&nbsp; &nbsp; [C#](C#-interface#switch)
+&nbsp; &nbsp; [Python](Python-interface#switch) 
    * Lock
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#lock)
 &nbsp; &nbsp; [C++](CPP-interface#lock)
@@ -74,12 +79,7 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C native](C-native-interface#summator)
 &nbsp; &nbsp; [C++](CPP-interface#summator)
 &nbsp; &nbsp; [C#](C#-interface#summator)
-&nbsp; &nbsp; [Python](Python-interface#summator)
-   * Switch
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C native](C-native-interface#switch)
-&nbsp; &nbsp; [C++](CPP-interface#switch)
-&nbsp; &nbsp; [C#](C#-interface#switch)
-&nbsp; &nbsp; [Python](Python-interface#switch) 
+&nbsp; &nbsp; [Python](Python-interface#summator)   
    * Resize
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#resize)
 &nbsp; &nbsp; [C++](CPP-interface#resize)
