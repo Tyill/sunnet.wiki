@@ -521,16 +521,10 @@ stringstream ss;
 
         "{"
         "\"NodeName\":\"P1\","
-        "\"NextNodes\":\"O1\","
+        "\"NextNodes\":\"EndNet\","
         "\"OperatorName\":\"Pooling\""
         "},"
-
-         "{"
-        "\"NodeName\":\"O1\","
-        "\"PrevNode\":\"P1\","
-        "\"OperatorName\":\"Output\""
-        "},"
-       
+                
        "{"
         "\"NodeName\":\"F1\","
         "\"NextNodes\":\"L1\","
@@ -556,6 +550,13 @@ stringstream ss;
         "\"PrevNode\":\"F2\","
         "\"OperatorName\":\"Output\""
         "},"
+
+       "]"
+
+"\"EndNet\":"
+        "{"
+        "\"PrevNode\":\"F2\""
+        "}"
 ```
 
 
