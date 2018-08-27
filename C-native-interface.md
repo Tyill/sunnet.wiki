@@ -557,7 +557,7 @@ stringstream ss;
 #### Summator
 
 The operator is designed to combine the values of two layers.<br/>
-The consolidation can be performed by the following options: "summ", "diff", "mean".
+The consolidation can be performed by the following options: "summ", "diff", "mean".<br/>
 **The dimensions of the input layers must be the same.**
 
 ```     
