@@ -13,9 +13,9 @@ Operators
  * [Convolution](#convolution)
  * [Pooling](#pooling)
  * [LossFunction](#lossfunction)
- * [Lock](#lock)
- * [Summator](#summator)
  * [Switch](#switch)
+ * [Lock](#lock)
+ * [Summator](#summator) 
  * [Resize](#resize)
  * [UserLayer](#userlayer)
 
@@ -124,7 +124,7 @@ Next is a list of network hosts.
 ```
 Each node has the same set of fields:
 * 'NodeName' - name of the current node. Can be arbitrary
-* 'NextNodes' - the names of the following nodes through a space
+* 'NextNodes' - the names of the following nodes through a space (Only node "Switch" can transfer to several nodes)
 * 'OperatorName' - the name of the operator of the node. Specific value
 * 'OperatorParams' - parameters of the operator of the node. Specific values
 
@@ -480,6 +480,17 @@ Depending on the network task being solved, supports the following types of erro
  "loss":"softMaxToCrossEntropy",   Error function type: "softMaxToCrossEntropy", "binaryCrossEntropy" or "regressionOLS" !Required parameter
 }        
 ```
+#### Switch
+
+Operator for transferring data to several nodes at once.<br/>
+Data can only be received from one node.<br/>
+Only this operator can transfer data to several nodes at once.
+
+"OperatorName":"Switch",
+"OperatorParams":{
+ "nextWay":"..."     The following operators, through a space. Optional parameter
+}     
+
 #### Lock
 
 Operator to block further calculation at the current location.<br/>
