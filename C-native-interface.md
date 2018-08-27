@@ -499,11 +499,17 @@ stringstream ss;
 
         "\"BeginNet\":"
         "{"
-        "\"NextNodes\":\"C1 F1\""
+        "\"NextNodes\":\"SW\""
         "},"
 
         "\"Nodes\":"
         "["
+        
+        "{"
+        "\"NodeName\":\"SW\","
+        "\"NextNodes\":\"C1 F1\","
+        "\"OperatorName\":\"Switch\"
+        "},"
 
         "{"
         "\"NodeName\":\"C1\","
@@ -563,7 +569,7 @@ The consolidation can be performed by the following options: "summ", "diff", "me
 ```     
 "OperatorName":"Summator",
 "OperatorParams":{
- "state":"summ"     Unification options: "summ", "diff" or "mean". Optional parameter
+ "func":"summ"     Unification options: "summ", "diff" or "mean". Optional parameter
 }        
 ```
 Example: 
@@ -574,11 +580,17 @@ stringstream ss;
 
     "\"BeginNet\":"
         "{"
-        "\"NextNodes\":\"C1 F1\""
+        "\"NextNodes\":\"SW\""
         "},"
 
         "\"Nodes\":"
         "["
+
+        "{"
+        "\"NodeName\":\"SW\","
+        "\"NextNodes\":\"C1 F1\","
+        "\"OperatorName\":\"Switch\"
+        "},"
 
         "{"
         "\"NodeName\":\"C1\","
