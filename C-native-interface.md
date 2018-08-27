@@ -419,18 +419,6 @@ The default parameters are specified.
 For example, here you can read more about this layer: <br/>
 https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/convolutional_neural_networks.html
 
-  setIntParam("fWidth", false, false, fWidth_);
-    setIntParam("fHeight", false, false, fHeight_);
-        
-    if ((prms.find("padding") != prms.end()) && (prms["padding"] == "-1"))
-        isPaddingSame_ = true;
-    else
-        setIntParam("padding", true, false, paddingSet_);
-
-    setIntParam("stride", true, false, stride_);
-
-
-
 ```     
 "OperatorName":"Convolution",
 "OperatorParams":{
