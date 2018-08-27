@@ -332,15 +332,15 @@ Example:
 #### Input
 The input node receives the user data, and transmits further along the chain.<br/>
 ```
- "\"BeginNet\":"
-        "{"
-        "\"NextNodes\":\"C1\""
-        "},"
+ "BeginNet:
+        {
+        "NextNodes":"C1"
+        }
 ```
 There is one main input node, this is the beginning of the 'BeginNet' network,<br/> and there can be a number of additional input nodes.<br/>
 
 ```
- "\"AuxInputs\": \"in1 i2 aui\""       
+ "AuxInputs": "in1 i2 aui"       
 ```
 
 Additional input nodes are specified in the 'AuxInputs' section through a space.
@@ -364,15 +364,14 @@ Input nodes do not have additional parameters.<br/>
 #### Output
 The output node of the network only receives the resulting data.<br/>
 ```
-"\"EndNet\":"                      
-        "{"
-        "\"PrevNode\":\"LS\""              
-        "}" 
+"EndNet":{
+          "PrevNode":"LS"              
+         } 
 ```
 There is one main output node, and there may be additional output nodes.<br/>
 
 ```
- "\"AuxOutputs\": \"aout1 aout2\""       
+ "AuxOutputs": "aout1 aout2"       
 ```
 
 Additional output nodes are specified in the 'AuxOutputs' section through a space.
@@ -392,4 +391,27 @@ Additional output nodes are specified in the 'AuxOutputs' section through a spac
 Get data from a node using the 'snGetOutputNode' function.<br/>
 Output nodes can not transfer data to other nodes.<br/>
 Output nodes do not have additional parameters.<br/>
+
+#### FullyConnected
+
+For example, here you can read more about this layer: <br/>
+https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/fc_layer.html 
+
+```     
+"OperatorName":"FullyConnected",
+"OperatorParams":{
+ "kernel":"10",           Number of hidden neurons. !Required parameter (> 0)          
+ "active":"relu",         Activation function type. Optional parameter
+ "weightInit":"he",       Type of initialization of weights: 'he', 'lecun', 'xavier' or 'uniform'. Optional parameter
+ "batchNorm":"none",      Type of batch norm: 'beforeActive', 'postActive', 'none'. Optional parameter
+ "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter
+ "optimizer":"adam",      Optimizer of weights: 'adam', 'sgd', 'sgdMoment', 'adagrad' or 'RMSprop'. Optional parameter
+ "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter
+ "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter
+ "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter
+ "freeze":"0"             Do not change weights. Optional parameter
+ }        
+```
+The default parameters are specified.
+
 
