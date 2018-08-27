@@ -514,7 +514,7 @@ stringstream ss;
        
         "{"
         "\"NodeName\":\"P1\","
-        "\"NextNodes\":\"EndNet\","
+        "\"NextNodes\":\"O1\","
         "\"OperatorName\":\"Pooling\""
         "},"
 
