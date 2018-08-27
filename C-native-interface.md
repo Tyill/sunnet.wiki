@@ -440,5 +440,19 @@ https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/convolut
 ```
 The default parameters are specified.
 
+#### Pooling
+
+For example, here you can read more about this layer: <br/>
+https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/pooling_layer.html
+
+```     
+"OperatorName":"Pooling",
+"OperatorParams":{
+ "kernel":"2",           Square Mask Size. Optional parameter 
+ "pool":"max",           Operator Type: "max" or "avg". Optional parameter 
+ }        
+```
+The default parameters are specified.<br/> If the mask does not completely enter the image, the image automatically extends around the edges.
+
 
 
