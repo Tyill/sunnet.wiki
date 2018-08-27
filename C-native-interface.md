@@ -558,6 +558,7 @@ stringstream ss;
 
 The operator is designed to combine the values of two layers.<br/>
 The consolidation can be performed by the following options: "summ", "diff", "mean".
+**The dimensions of the input layers must be the same.**
 
 ```     
 "OperatorName":"Summator",
@@ -565,6 +566,59 @@ The consolidation can be performed by the following options: "summ", "diff", "me
  "state":"summ"     Unification options: "summ", "diff" or "mean". Optional parameter
 }        
 ```
+Example: 
 
+```cpp
+stringstream ss;
+    ss << "{"
+
+    "\"BeginNet\":"
+        "{"
+        "\"NextNodes\":\"C1 F1\""
+        "},"
+
+        "\"Nodes\":"
+        "["
+
+        "{"
+        "\"NodeName\":\"C1\","
+        "\"NextNodes\":\"P1\","
+        "\"OperatorName\":\"Convolution\","
+        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
+        "},"
+       
+        "{"
+        "\"NodeName\":\"P1\","
+        "\"NextNodes\":\"S1\","
+        "\"OperatorName\":\"Pooling\""
+        "},"
+                        
+       "{"
+        "\"NodeName\":\"F1\","
+        "\"NextNodes\":\"F2\","
+        "\"OperatorName\":\"FullyConnected\","
+        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
+       "},"
+      
+       "{"
+        "\"NodeName\":\"F2\","
+        "\"NextNodes\":\"S1\","
+        "\"OperatorName\":\"FullyConnected\","
+        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
+       "},"
+
+       "{"
+        "\"NodeName\":\"S1\","
+        "\"NextNodes\":\"EndNet\","
+        "\"OperatorName\":\"Summator\""
+        "},"
+     
+    "]"
+
+  "\"EndNet\":"
+        "{"
+        "\"PrevNode\":\"S1\""
+        "},"
+  "}"
 
 
