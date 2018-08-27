@@ -104,7 +104,8 @@ Let's examine the JSON example schema.
         "\"NextNodes\":\"C1\""
         "}"
 ```
-First comes the node beginning of the network. Has a strictly defined name "BeginNet". There must be only one in the scheme.<br/>The 'NextNodes' field sets the following network nodes through a space.  No other field has a node.
+First comes the node beginning of the network. Has a strictly defined name "BeginNet". There must be only one in the scheme.<br/>
+The 'NextNodes' Indicates the next node to be transferred.
 ```json
  "\"Nodes\":"
         "["
