@@ -458,7 +458,7 @@ If the mask does not completely enter the image, the image automatically extends
 #### LossFunction
 
 Operator for automatic error calculation.<br/>
-Depending on the network task being solved, there are three kinds of faulty errors:<br/>
+Depending on the network task being solved, supports the following types of errors:<br/>
 "softMaxACrossEntropy" - for multiclass classification<br/>
 "binaryCrossEntropy" - for binary classification<br/>
 "regressionOLS" - regression of a function with least-squares estimation<br/>
