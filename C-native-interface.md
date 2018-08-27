@@ -485,12 +485,12 @@ Depending on the network task being solved, supports the following types of erro
 Operator for transferring data to several nodes at once.<br/>
 Data can only be received from one node.<br/>
 Only this operator can transfer data to several nodes at once.
-
+```
 "OperatorName":"Switch",
 "OperatorParams":{
  "nextWay":"..."     The following operators, through a space. Optional parameter
 }     
-
+```
 #### Lock
 
 Operator to block further calculation at the current location.<br/>
