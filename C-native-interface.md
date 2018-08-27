@@ -551,10 +551,20 @@ stringstream ss;
         "},"
 
        "]"   
+     "}"
 ```
 
 #### Summator
 
+The operator is designed to combine the values of two layers.<br/>
+The consolidation can be performed by the following options: "summ", "diff", "mean".
+
+```     
+"OperatorName":"Summator",
+"OperatorParams":{
+ "state":"summ"     Unification options: "summ", "diff" or "mean". Optional parameter
+}        
+```
 
 
 
