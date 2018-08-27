@@ -499,7 +499,7 @@ stringstream ss;
 
         "\"BeginNet\":"
         "{"
-        "\"NextNodes\":\"C1\""
+        "\"NextNodes\":\"C1 F1\""
         "},"
 
         "\"Nodes\":"
@@ -510,7 +510,6 @@ stringstream ss;
         "\"NextNodes\":\"C2\","
         "\"OperatorName\":\"Convolution\","
         "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
-        
         "},"
 
         "{"
@@ -522,13 +521,39 @@ stringstream ss;
 
         "{"
         "\"NodeName\":\"P1\","
-        "\"NextNodes\":\"F1\","
+        "\"NextNodes\":\"O1\","
         "\"OperatorName\":\"Pooling\""
         "},"
 
          "{"
         "\"NodeName\":\"O1\","
         "\"PrevNode\":\"P1\","
+        "\"OperatorName\":\"Output\""
+        "},"
+       
+       "{"
+        "\"NodeName\":\"F1\","
+        "\"NextNodes\":\"L1\","
+        "\"OperatorName\":\"FullyConnected\","
+        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
+       "},"
+
+       "{"
+        "\"NodeName\":\"L1\","
+        "\"NextNodes\":\"F2\","
+        "\"OperatorName\":\"Lock\""
+        "},"
+
+       "{"
+        "\"NodeName\":\"F2\","
+        "\"NextNodes\":\"O2\","
+        "\"OperatorName\":\"FullyConnected\","
+        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
+       "},"
+
+       "{"
+        "\"NodeName\":\"O2\","
+        "\"PrevNode\":\"F2\","
         "\"OperatorName\":\"Output\""
         "},"
 ```
