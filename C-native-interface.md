@@ -517,57 +517,32 @@ stringstream ss;
         "\"Nodes\":"
         "["
         
-        "{"
+          "{"
         "\"NodeName\":\"SW\","
-        "\"NextNodes\":\"C1 F1\","
+        "\"NextNodes\":\"C1 L1\","
         "\"OperatorName\":\"Switch\"
         "},"
 
-        "{"
-        "\"NodeName\":\"C1\","
-        "\"NextNodes\":\"P1\","
-        "\"OperatorName\":\"Convolution\","
-        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
-        "},"
+        "{"                                            "{"
+        "\"NodeName\":\"C1\","                         "\"NodeName\":\"L1\","
+        "\"NextNodes\":\"P1\","                        "\"NextNodes\":\"F2\","
+        "\"OperatorName\":\"Convolution\","            "\"OperatorName\":\"Lock\""
+        "\"OperatorParams\":{\"kernel\":\"28\"}"       "},"
+        "},"                                          
        
-        "{"
-        "\"NodeName\":\"P1\","
-        "\"NextNodes\":\"O1\","
-        "\"OperatorName\":\"Pooling\""
-        "},"
-
-        "{"
-        "\"NodeName\":\"O1\","
-        "\"PrevNode\":\"P1\","
-        "\"OperatorName\":\"Output\""
-        "},"
-                
-       "{"
-        "\"NodeName\":\"F1\","
-        "\"NextNodes\":\"L1\","
-        "\"OperatorName\":\"FullyConnected\","
-        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
-       "},"
-
-       "{"
-        "\"NodeName\":\"L1\","
-        "\"NextNodes\":\"F2\","
-        "\"OperatorName\":\"Lock\""
-        "},"
-
-       "{"
-        "\"NodeName\":\"F2\","
-        "\"NextNodes\":\"O2\","
-        "\"OperatorName\":\"FullyConnected\","
-        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
-       "},"
-
-       "{"
-        "\"NodeName\":\"O2\","
-        "\"PrevNode\":\"F2\","
-        "\"OperatorName\":\"Output\""
-        "},"
-
+        "{"                                            "{"
+        "\"NodeName\":\"P1\","                         "\"NodeName\":\"F2\","
+        "\"NextNodes\":\"O1\","                        "\"NextNodes\":\"O2\","
+        "\"OperatorName\":\"Pooling\""                 "\"OperatorName\":\"FullyConnected\","
+        "},"                                           "\"OperatorParams\":{\"kernel\":\"28\"}"
+                                                       "}," 
+      
+        "{"                                            "{"
+        "\"NodeName\":\"O1\","                         "\"NodeName\":\"O2\","   
+        "\"PrevNode\":\"P1\","                         "\"PrevNode\":\"F2\","
+        "\"OperatorName\":\"Output\""                  "\"OperatorName\":\"Output\""
+        "},"                                           "},"
+             
        "]"   
      "}"
 ```
@@ -604,34 +579,20 @@ stringstream ss;
         "\"OperatorName\":\"Switch\"
         "},"
 
-        "{"
-        "\"NodeName\":\"C1\","
-        "\"NextNodes\":\"P1\","
-        "\"OperatorName\":\"Convolution\","
-        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
-        "},"
+        "{"                                            "{"
+        "\"NodeName\":\"C1\","                         "\"NodeName\":\"F1\","
+        "\"NextNodes\":\"P1\","                        "\"NextNodes\":\"F2\","
+        "\"OperatorName\":\"Convolution\","            "\"OperatorName\":\"FullyConnected\","
+        "\"OperatorParams\":{\"kernel\":\"28\"}"       "\"OperatorParams\":{\"kernel\":\"28\"}"
+        "},"                                           "},"
        
+        "{"                                            "{"
+        "\"NodeName\":\"P1\","                         "\"NodeName\":\"F2\","
+        "\"NextNodes\":\"S1\","                        "\"NextNodes\":\"S1\","
+        "\"OperatorName\":\"Pooling\""                 "\"OperatorName\":\"FullyConnected\","
+        "},"                                           "\"OperatorParams\":{\"kernel\":\"28\"}"
+                                                       "},"
         "{"
-        "\"NodeName\":\"P1\","
-        "\"NextNodes\":\"S1\","
-        "\"OperatorName\":\"Pooling\""
-        "},"
-                        
-       "{"
-        "\"NodeName\":\"F1\","
-        "\"NextNodes\":\"F2\","
-        "\"OperatorName\":\"FullyConnected\","
-        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
-       "},"
-      
-       "{"
-        "\"NodeName\":\"F2\","
-        "\"NextNodes\":\"S1\","
-        "\"OperatorName\":\"FullyConnected\","
-        "\"OperatorParams\":{\"kernel\":\"28\", \"batchNorm\":\"beforeActive\"}"
-       "},"
-
-       "{"
         "\"NodeName\":\"S1\","
         "\"NextNodes\":\"EndNet\","
         "\"OperatorName\":\"Summator\""
@@ -645,4 +606,74 @@ stringstream ss;
         "},"
   "}"
 
+#### Resize
 
+The operator changes the size of the batch (N) by trimming it or expanding it.<br/>
+It is necessary, that training went in parallel branches.
+
+```     
+"OperatorName":"Resize",
+"OperatorParams":{
+ "leftN":"0",        Returns a subbatch that contains the leftmost of the batch. Optional parameter
+ "rightN":"0",       Returns a subbatch that contains the rightmost of the batch. Optional parameter
+ "midN":"0 1"        Output range of the batch. Optional parameter
+ "resizeN":"0"       Resize of the batch. Optional parameter
+ "shiftN":"0"        Batch shift right. Optional parameter
+}        
+```
+Example: 
+
+```cpp
+stringstream ss;
+    ss << "{"
+
+    "\"BeginNet\":"
+        "{"
+        "\"NextNodes\":\"SW\""
+        "},"
+
+        "\"Nodes\":"
+        "["
+
+        "{"
+        "\"NodeName\":\"SW\","
+        "\"NextNodes\":\"R1 R2\","
+        "\"OperatorName\":\"Switch\"
+        "},"
+        
+        // in sz.n 120  
+
+        "{"                                       "{" 
+        "\"NodeName\":\"R1\","                    "\"NodeName\":\"R2\","
+        "\"NextNodes\":\"F1\","                   "\"NextNodes\":\"F2\","
+        "\"OperatorName\":\"Resize\",             "\"OperatorName\":\"Resize\",
+        "\OperatorParams\":{                      "\OperatorParams\":{
+           "leftN":"75"                             "rightN":"55"   
+        "},"                                      "},"
+
+        // out sz.n 75                            // out sz.n 55  
+                   
+        "{"                                       "{"
+        "\"NodeName\":\"F1\","                    "\"NodeName\":\"F2\","
+        "\"NextNodes\":\"R11\","                  "\"NextNodes\":\"R22\","
+        "\"OperatorName\":\"FullyConnected\"      "\"OperatorName\":\"FullyConnected\"  
+        "},"                                      "},"
+         .                                         .
+         .                                         .
+        "{"                                       "{" 
+        "\"NodeName\":\"R11\","                   "\"NodeName\":\"R22\","
+        "\"NextNodes\":\"Sum\","                  "\"NextNodes\":\"Sum\","
+        "\"OperatorName\":\"Resize\",             "\"OperatorName\":\"Resize\",
+        "\OperatorParams\":{                      "\OperatorParams\":{
+           "resize":"120"                            "shiftN":"75"            
+        "},"                                      "},"
+
+        // out sz.n 120                           // out sz.n 120  
+
+        "{"                                       
+        "\"NodeName\":\"Sum\","                
+        "\"NextNodes\":\"Out\","            
+        "\"OperatorName\":\"Summator\"        
+        "},"
+         .
+         .   
