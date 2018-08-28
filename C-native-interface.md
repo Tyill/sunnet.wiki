@@ -605,7 +605,7 @@ stringstream ss;
         "\"PrevNode\":\"S1\""
         "},"
   "}"
-
+```
 #### Resize
 
 The operator changes the size of the batch (N) by trimming it or expanding it.<br/>
@@ -677,3 +677,4 @@ stringstream ss;
         "},"
          .
          .   
+```
