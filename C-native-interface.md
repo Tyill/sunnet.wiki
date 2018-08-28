@@ -517,7 +517,7 @@ stringstream ss;
         "\"Nodes\":"
         "["
         
-          "{"
+        "{"
         "\"NodeName\":\"SW\","
         "\"NextNodes\":\"C1 L1\","
         "\"OperatorName\":\"Switch\"
