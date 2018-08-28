@@ -79,12 +79,7 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C native](C-native-interface#summator)
 &nbsp; &nbsp; [C++](CPP-interface#summator)
 &nbsp; &nbsp; [C#](C#-interface#summator)
-&nbsp; &nbsp; [Python](Python-interface#summator)   
-   * Resize
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#resize)
-&nbsp; &nbsp; [C++](CPP-interface#resize)
-&nbsp; &nbsp; [C#](C#-interface#resize)
-&nbsp; &nbsp; [Python](Python-interface#resize) 
+&nbsp; &nbsp; [Python](Python-interface#summator)
    * UserLayer
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#userlayer)
 &nbsp; &nbsp; [C++](CPP-interface#userlayer)
