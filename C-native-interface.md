@@ -556,7 +556,7 @@ The consolidation can be performed by the following options: "summ", "diff", "me
 ```     
 "OperatorName":"Summator",
 "OperatorParams":{
- "func":"summ"     Unification options: "summ", "diff" or "mean". Optional parameter
+ "type":"summ"     Unification options: "summ", "diff" or "mean". Optional parameter
 }        
 ```
 Example: 
