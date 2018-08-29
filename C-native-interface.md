@@ -421,7 +421,7 @@ https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/fc_layer
  "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter
  "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter
  "freeze":"0",            Do not change weights. Optional parameter
- "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OPENGL"(for the future). Optional parameter
+ "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
  }        
 ```
 The default parameters are specified.
@@ -448,7 +448,7 @@ https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/convolut
  "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter
  "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter
  "freeze":"0"             Do not change weights. Optional parameter
- "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OPENGL"(for the future). Optional parameter
+ "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
  }        
 ```
 The default parameters are specified.
@@ -463,7 +463,7 @@ https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/pooling_
 "OperatorParams":{
  "kernel":"2",           Square Mask Size. Optional parameter 
  "pool":"max",           Operator Type: "max" or "avg". Optional parameter 
- "mode":"CPU"            Сalculation mode: "CPU", "CUDA" or "OPENGL"(for the future). Optional parameter
+ "mode":"CPU"            Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
  }        
 ```
 The default parameters are specified.<br/> 
