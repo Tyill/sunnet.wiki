@@ -420,6 +420,7 @@ https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/fc_layer
  "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter
  "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter
  "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter
+ "dropOut":"0.0",         Random disconnection of neurons. Optional parameter
  "freeze":"0",            Do not change weights. Optional parameter
  "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
  }        
@@ -447,6 +448,7 @@ https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/convolut
  "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter
  "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter
  "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter
+ "dropOut":"0.0",         Random disconnection of neurons. Optional parameter
  "freeze":"0"             Do not change weights. Optional parameter
  "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
  }        
