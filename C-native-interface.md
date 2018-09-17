@@ -496,6 +496,35 @@ Only this operator can transfer data to several nodes at once.
  "nextWay":"..."     The following operators, through a space. Optional parameter
 }     
 ```
+
+Example: 
+
+```cpp
+stringstream ss;
+    ss << "{"
+
+        "\"BeginNet\":"
+        "{"
+        "\"NextNodes\":\"SW\""
+        "},"
+
+        "\"Nodes\":"
+        "["
+
+        "{"
+        "\"NodeName\":\"SW\","
+        "\"NextNodes\":\"C1 L1\","
+        "\"OperatorName\":\"Switch\""
+        "},"
+       
+        "{"                                            "{"
+        "\"NodeName\":\"C1\","                         "\"NodeName\":\"L1\","
+        "\"NextNodes\":\"P1\","                        "\"NextNodes\":\"F2\","
+        "\"OperatorName\":\"Convolution\","            "\"OperatorName\":\"Lock\""
+        "\"OperatorParams\":{\"kernel\":\"28\"}"       "},"
+        "},"     
+```
+
 #### Lock
 
 Operator to block further calculation at the current location.<br/>
@@ -515,18 +544,12 @@ stringstream ss;
 
         "\"BeginNet\":"
         "{"
-        "\"NextNodes\":\"SW\""
+        "\"NextNodes\":\"C1 L1\""
         "},"
 
         "\"Nodes\":"
         "["
-        
-        "{"
-        "\"NodeName\":\"SW\","
-        "\"NextNodes\":\"C1 L1\","
-        "\"OperatorName\":\"Switch\"
-        "},"
-
+       
         "{"                                            "{"
         "\"NodeName\":\"C1\","                         "\"NodeName\":\"L1\","
         "\"NextNodes\":\"P1\","                        "\"NextNodes\":\"F2\","
@@ -571,18 +594,12 @@ stringstream ss;
 
     "\"BeginNet\":"
         "{"
-        "\"NextNodes\":\"SW\""
+        "\"NextNodes\":\"C1 F1\""
         "},"
 
         "\"Nodes\":"
         "["
-
-        "{"
-        "\"NodeName\":\"SW\","
-        "\"NextNodes\":\"C1 F1\","
-        "\"OperatorName\":\"Switch\"
-        "},"
-
+      
         "{"                                            "{"
         "\"NodeName\":\"C1\","                         "\"NodeName\":\"F1\","
         "\"NextNodes\":\"P1\","                        "\"NextNodes\":\"F2\","
