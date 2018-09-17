@@ -405,9 +405,6 @@ Output nodes do not have additional parameters.<br/>
 
 #### FullyConnected
 
-For example, here you can read more about this layer: <br/>
-https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/fc_layer.html 
-
 ```     
 "OperatorName":"FullyConnected",
 "OperatorParams":{
@@ -428,9 +425,6 @@ https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/fc_layer
 The default parameters are specified.
 
 #### Convolution
-
-For example, here you can read more about this layer: <br/>
-https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/convolutional_neural_networks.html
 
 ```     
 "OperatorName":"Convolution",
@@ -456,9 +450,6 @@ https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/convolut
 The default parameters are specified.
 
 #### Pooling
-
-For example, here you can read more about this layer: <br/>
-https://leonardoaraujosantos.gitbooks.io/artificial-inteligence/content/pooling_layer.html
 
 ```     
 "OperatorName":"Pooling",
@@ -489,7 +480,7 @@ Depending on the network task being solved, supports the following types of erro
 
 Operator for transferring data to several nodes at once.<br/>
 Data can only be received from one node.<br/>
-Only this operator can transfer data to several nodes at once.
+
 ```
 "OperatorName":"Switch",
 "OperatorParams":{
