@@ -420,6 +420,7 @@ Output nodes do not have additional parameters.<br/>
  "dropOut":"0.0",         Random disconnection of neurons. Optional parameter
  "freeze":"0",            Do not change weights. Optional parameter
  "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
+ "gpuClearMem:0"          Clear memory GPU. Optional parameter
  }        
 ```
 The default parameters are specified.
@@ -445,6 +446,7 @@ The default parameters are specified.
  "dropOut":"0.0",         Random disconnection of neurons. Optional parameter
  "freeze":"0"             Do not change weights. Optional parameter
  "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
+ "gpuClearMem:0"          Clear memory GPU. Optional parameter
  }        
 ```
 The default parameters are specified.
@@ -457,6 +459,7 @@ The default parameters are specified.
  "kernel":"2",           Square Mask Size. Optional parameter 
  "pool":"max",           Operator Type: "max" or "avg". Optional parameter 
  "mode":"CPU"            Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
+ "gpuClearMem:0"          Clear memory GPU. Optional parameter
  }        
 ```
 The default parameters are specified.<br/> 
