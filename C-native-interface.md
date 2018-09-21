@@ -415,15 +415,15 @@ Output nodes do not have additional parameters.<br/>
  "active":"relu",         Activation function type. Optional parameter
  "weightInit":"he",       Type of initialization of weights: "he", "lecun", "xavier" or "uniform". Optional parameter
  "batchNorm":"none",      Type of batch norm: "beforeActive", "postActive" or "none". Optional parameter
- "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter
+ "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter  [0..]
  "optimizer":"adam",      Optimizer of weights: "adam", "sgd", "sgdMoment", "adagrad" or "RMSprop". Optional parameter
- "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter
- "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter
- "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter
- "dropOut":"0.0",         Random disconnection of neurons. Optional parameter
- "freeze":"0",            Do not change weights. Optional parameter
+ "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter  [0..1.F]
+ "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter  [0..1.F]
+ "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter  [0..1.F]
+ "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
+ "freeze":"0",            Do not change weights. Optional parameter [0/1]
  "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
- "gpuClearMem:0"          Clear memory GPU. Optional parameter
+ "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
  }        
 ```
 The default parameters are specified.
@@ -434,22 +434,22 @@ The default parameters are specified.
 "OperatorName":"Convolution",
 "OperatorParams":{
  "kernel":"10",           Number of output layers. !Required parameter (> 0)     
- "fWidth":"3",            Width of mask. Optional parameter
- "fHeight":"3",           Height of mask. Optional parameter
+ "fWidth":"3",            Width of mask. Optional parameter (> 0)   
+ "fHeight":"3",           Height of mask. Optional parameter (> 0)   
  "padding:"0",            Padding around the edges. "-1" - the output layer will be the same size as the input. Optional parameter 
- "stride":"1",            Mask movement step. Optional parameter 
- "active":"relu",         Activation function type. Optional parameter
+ "stride":"1",            Mask movement step. Optional parameter (> 0)   
+ "active":"relu",         Activation function type. Optional parameter 
  "weightInit":"he",       Type of initialization of weights: "he", "lecun", "xavier" or "uniform". Optional parameter
  "batchNorm":"none",      Type of batch norm: "beforeActive", "postActive" or "none". Optional parameter
- "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter
+ "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter [0..]
  "optimizer":"adam",      Optimizer of weights: "adam", "sgd", "sgdMoment", "adagrad" or "RMSprop". Optional parameter
- "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter
- "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter
- "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter
- "dropOut":"0.0",         Random disconnection of neurons. Optional parameter
- "freeze":"0"             Do not change weights. Optional parameter
- "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
- "gpuClearMem:0"          Clear memory GPU. Optional parameter
+ "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter [0..1.F]
+ "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter [0..1.F]
+ "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter [0..1.F]
+ "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
+ "freeze":"0"             Do not change weights. Optional parameter [0/1]
+ "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter 
+ "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
  }        
 ```
 The default parameters are specified.
@@ -460,21 +460,21 @@ The default parameters are specified.
 "OperatorName":"Deconvolution",
 "OperatorParams":{
  "kernel":"10",           Number of output layers. !Required parameter (> 0)     
- "fWidth":"3",            Width of mask. Optional parameter
- "fHeight":"3",           Height of mask. Optional parameter
- "stride":"1",            Mask movement step. Optional parameter 
+ "fWidth":"3",            Width of mask. Optional parameter (> 0) 
+ "fHeight":"3",           Height of mask. Optional parameter (> 0) 
+ "stride":"1",            Mask movement step. Optional parameter (> 0) 
  "active":"relu",         Activation function type. Optional parameter
  "weightInit":"he",       Type of initialization of weights: "he", "lecun", "xavier" or "uniform". Optional parameter
  "batchNorm":"none",      Type of batch norm: "beforeActive", "postActive" or "none". Optional parameter
- "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter
+ "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter [0..]
  "optimizer":"adam",      Optimizer of weights: "adam", "sgd", "sgdMoment", "adagrad" or "RMSprop". Optional parameter
- "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter
- "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter
- "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter
- "dropOut":"0.0",         Random disconnection of neurons. Optional parameter
- "freeze":"0"             Do not change weights. Optional parameter
+ "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter [0..1.F]
+ "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter [0..1.F]
+ "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter [0..1.F]
+ "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
+ "freeze":"0"             Do not change weights. Optional parameter [0/1]
  "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
- "gpuClearMem:0"          Clear memory GPU. Optional parameter
+ "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
  }        
 ```
 The default parameters are specified.
@@ -484,10 +484,10 @@ The default parameters are specified.
 ```     
 "OperatorName":"Pooling",
 "OperatorParams":{
- "kernel":"2",           Square Mask Size. Optional parameter 
+ "kernel":"2",           Square Mask Size. Optional parameter (> 0) 
  "pool":"max",           Operator Type: "max" or "avg". Optional parameter 
  "mode":"CPU"            Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
- "gpuClearMem:0"          Clear memory GPU. Optional parameter
+ "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
  }        
 ```
 The default parameters are specified.<br/> 
