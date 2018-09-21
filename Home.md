@@ -55,6 +55,11 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C++](CPP-interface#convolution)
 &nbsp; &nbsp; [C#](C#-interface#convolution)
 &nbsp; &nbsp; [Python](Python-interface#convolution)
+   * Deconvolution
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#deconvolution)
+&nbsp; &nbsp; [C++](CPP-interface#deconvolution)
+&nbsp; &nbsp; [C#](C#-interface#deconvolution)
+&nbsp; &nbsp; [Python](Python-interface#deconvolution)
    * Pooling
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C native](C-native-interface#pooling)
 &nbsp; &nbsp; [C++](CPP-interface#pooling)
@@ -80,6 +85,16 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C++](CPP-interface#summator)
 &nbsp; &nbsp; [C#](C#-interface#summator)
 &nbsp; &nbsp; [Python](Python-interface#summator)
+   * Crop
+&nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C native](C-native-interface#crop)
+&nbsp; &nbsp; [C++](CPP-interface#crop)
+&nbsp; &nbsp; [C#](C#-interface#crop)
+&nbsp; &nbsp; [Python](Python-interface#crop)
+   * Concat
+&nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C native](C-native-interface#concat)
+&nbsp; &nbsp; [C++](CPP-interface#concat)
+&nbsp; &nbsp; [C#](C#-interface#concat)
+&nbsp; &nbsp; [Python](Python-interface#concat)
    * UserLayer
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#userlayer)
 &nbsp; &nbsp; [C++](CPP-interface#userlayer)
