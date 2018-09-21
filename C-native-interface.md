@@ -11,11 +11,14 @@ Operators
  * [Output](#output)
  * [FullyConnected](#fullyconnected)
  * [Convolution](#convolution)
+ * [Deconvolution](#deconvolution)
  * [Pooling](#pooling)
  * [LossFunction](#lossfunction)
  * [Switch](#switch)
  * [Lock](#lock)
  * [Summator](#summator)
+ * [Crop](#crop)
+ * [Concat](#concat)
  * [UserLayer](#userlayer)
 
 #### Create net
@@ -434,6 +437,31 @@ The default parameters are specified.
  "fWidth":"3",            Width of mask. Optional parameter
  "fHeight":"3",           Height of mask. Optional parameter
  "padding:"0",            Padding around the edges. "-1" - the output layer will be the same size as the input. Optional parameter 
+ "stride":"1",            Mask movement step. Optional parameter 
+ "active":"relu",         Activation function type. Optional parameter
+ "weightInit":"he",       Type of initialization of weights: "he", "lecun", "xavier" or "uniform". Optional parameter
+ "batchNorm":"none",      Type of batch norm: "beforeActive", "postActive" or "none". Optional parameter
+ "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter
+ "optimizer":"adam",      Optimizer of weights: "adam", "sgd", "sgdMoment", "adagrad" or "RMSprop". Optional parameter
+ "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter
+ "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter
+ "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter
+ "dropOut":"0.0",         Random disconnection of neurons. Optional parameter
+ "freeze":"0"             Do not change weights. Optional parameter
+ "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
+ "gpuClearMem:0"          Clear memory GPU. Optional parameter
+ }        
+```
+The default parameters are specified.
+
+#### Deconvolution
+
+```     
+"OperatorName":"Deconvolution",
+"OperatorParams":{
+ "kernel":"10",           Number of output layers. !Required parameter (> 0)     
+ "fWidth":"3",            Width of mask. Optional parameter
+ "fHeight":"3",           Height of mask. Optional parameter
  "stride":"1",            Mask movement step. Optional parameter 
  "active":"relu",         Activation function type. Optional parameter
  "weightInit":"he",       Type of initialization of weights: "he", "lecun", "xavier" or "uniform". Optional parameter
