@@ -497,10 +497,10 @@ If the mask does not completely enter the image, the image automatically extends
 
 Operator for automatic error calculation.<br/>
 Depending on the network task being solved, supports the following types of errors:<br/>
-"softMaxACrossEntropy" - for multiclass classification<br/>
-"binaryCrossEntropy" - for binary classification<br/>
-"regressionOLS" - regression of a function with least-squares estimation<br/>
-"userLoss" - user operator<br/>
+ * "softMaxACrossEntropy" - for multiclass classification<br/>
+ * "binaryCrossEntropy" - for binary classification<br/>
+ * "regressionOLS" - regression of a function with least-squares estimation<br/>
+ * "userLoss" - user operator<br/>
 
 ```     
 "OperatorName":"LossFunction",
