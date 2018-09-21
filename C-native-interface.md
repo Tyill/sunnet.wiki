@@ -500,6 +500,7 @@ Depending on the network task being solved, supports the following types of erro
 "softMaxACrossEntropy" - for multiclass classification<br/>
 "binaryCrossEntropy" - for binary classification<br/>
 "regressionOLS" - regression of a function with least-squares estimation<br/>
+"userLoss" - user operator<br/>
 
 ```     
 "OperatorName":"LossFunction",
