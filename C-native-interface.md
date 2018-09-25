@@ -423,6 +423,7 @@ Output nodes do not have additional parameters.<br/>
  "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
  "freeze":"0",            Do not change weights. Optional parameter [0/1]
  "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
+ "gpuDeviceId":"0"        GPU Id. Optional parameter
  "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
  }        
 ```
@@ -449,7 +450,8 @@ The default parameters are specified.
  "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter [0..1.F]
  "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
  "freeze":"0"             Do not change weights. Optional parameter [0/1]
- "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter 
+ "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
+ "gpuDeviceId":"0"        GPU Id. Optional parameter 
  "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
  }        
 ```
@@ -463,8 +465,7 @@ The default parameters are specified.
  "kernel":"10",           Number of output layers. !Required parameter (> 0)     
  "fWidth":"3",            Width of mask. Optional parameter (> 0) 
  "fHeight":"3",           Height of mask. Optional parameter (> 0) 
- "stride":"1",            Mask movement step. Optional parameter (> 0) 
- "dilate":"1",            Expansion mask. Optional parameter (> 0)
+ "stride":"1",            Mask movement step. Optional parameter (> 0)
  "active":"relu",         Activation function type. Optional parameter
  "weightInit":"he",       Type of initialization of weights: "he", "lecun", "xavier" or "uniform". Optional parameter
  "batchNorm":"none",      Type of batch norm: "beforeActive", "postActive" or "none". Optional parameter
@@ -476,6 +477,7 @@ The default parameters are specified.
  "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
  "freeze":"0"             Do not change weights. Optional parameter [0/1]
  "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
+ "gpuDeviceId":"0"        GPU Id. Optional parameter
  "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
  }        
 ```
@@ -511,6 +513,41 @@ Depending on the network task being solved, supports the following types of erro
 }        
 ```
 #### Switch
+
+Operator for transferring data to several nodes at once.<br/>
+Data can only be received from one node.<br/>
+
+```
+"OperatorName":"Switch",
+"OperatorParams":{
+ "nextWay":"..."     The following operators, through a space. Optional parameter
+}     
+```
+#### Crop
+
+Operator for transferring data to several nodes at once.<br/>
+Data can only be received from one node.<br/>
+
+```
+"OperatorName":"Switch",
+"OperatorParams":{
+ "nextWay":"..."     The following operators, through a space. Optional parameter
+}     
+```
+
+#### Concat
+
+Operator for transferring data to several nodes at once.<br/>
+Data can only be received from one node.<br/>
+
+```
+"OperatorName":"Switch",
+"OperatorParams":{
+ "nextWay":"..."     The following operators, through a space. Optional parameter
+}     
+```
+
+#### Resize
 
 Operator for transferring data to several nodes at once.<br/>
 Data can only be received from one node.<br/>
