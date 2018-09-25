@@ -523,41 +523,7 @@ Data can only be received from one node.<br/>
  "nextWay":"..."     The following operators, through a space. Optional parameter
 }     
 ```
-#### Crop
 
-Operator for transferring data to several nodes at once.<br/>
-Data can only be received from one node.<br/>
-
-```
-"OperatorName":"Switch",
-"OperatorParams":{
- "nextWay":"..."     The following operators, through a space. Optional parameter
-}     
-```
-
-#### Concat
-
-Operator for transferring data to several nodes at once.<br/>
-Data can only be received from one node.<br/>
-
-```
-"OperatorName":"Switch",
-"OperatorParams":{
- "nextWay":"..."     The following operators, through a space. Optional parameter
-}     
-```
-
-#### Resize
-
-Operator for transferring data to several nodes at once.<br/>
-Data can only be received from one node.<br/>
-
-```
-"OperatorName":"Switch",
-"OperatorParams":{
- "nextWay":"..."     The following operators, through a space. Optional parameter
-}     
-```
 
 Example: 
 
@@ -688,4 +654,39 @@ stringstream ss;
         "\"PrevNode\":\"S1\""
         "},"
   "}"
+```
+#### Crop
+
+Operator for transferring data to several nodes at once.<br/>
+Data can only be received from one node.<br/>
+
+```
+"OperatorName":"Switch",
+"OperatorParams":{
+ "nextWay":"..."     The following operators, through a space. Optional parameter
+}     
+```
+
+#### Concat
+
+Operator for transferring data to several nodes at once.<br/>
+Data can only be received from one node.<br/>
+
+```
+"OperatorName":"Switch",
+"OperatorParams":{
+ "nextWay":"..."     The following operators, through a space. Optional parameter
+}     
+```
+
+#### Resize
+
+Operator for transferring data to several nodes at once.<br/>
+Data can only be received from one node.<br/>
+
+```
+"OperatorName":"Switch",
+"OperatorParams":{
+ "nextWay":"..."     The following operators, through a space. Optional parameter
+}     
 ```
