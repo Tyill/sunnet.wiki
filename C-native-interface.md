@@ -19,6 +19,7 @@ Operators
  * [Summator](#summator)
  * [Crop](#crop)
  * [Concat](#concat)
+ * [Resize](#resize)
  * [UserLayer](#userlayer)
 
 #### Create net
