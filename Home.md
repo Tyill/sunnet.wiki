@@ -95,6 +95,11 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C++](CPP-interface#concat)
 &nbsp; &nbsp; [C#](C#-interface#concat)
 &nbsp; &nbsp; [Python](Python-interface#concat)
+   * Resize
+&nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#resize)
+&nbsp; &nbsp; [C++](CPP-interface#resize)
+&nbsp; &nbsp; [C#](C#-interface#resize)
+&nbsp; &nbsp; [Python](Python-interface#resize)
    * UserLayer
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#userlayer)
 &nbsp; &nbsp; [C++](CPP-interface#userlayer)
