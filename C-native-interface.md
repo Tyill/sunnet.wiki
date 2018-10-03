@@ -658,36 +658,80 @@ stringstream ss;
 ```
 #### Crop
 
-Operator for transferring data to several nodes at once.<br/>
-Data can only be received from one node.<br/>
+ROI clipping in each image of each channel.<br/>
 
 ```
-"OperatorName":"Switch",
+"OperatorName":"Crop",
 "OperatorParams":{
- "nextWay":"..."     The following operators, through a space. Optional parameter
+ "roi":"x y w h"     region of interest, through a space. Required parameter (> 0)
 }     
 ```
 
 #### Concat
 
-Operator for transferring data to several nodes at once.<br/>
-Data can only be received from one node.<br/>
+The operator connects the channels with multiple layers.<br/>
 
 ```
-"OperatorName":"Switch",
+"OperatorName":"Concat",
 "OperatorParams":{
- "nextWay":"..."     The following operators, through a space. Optional parameter
-}     
+  "sequence":"nd1 nd2.. "    gluing sequence
+}      
 ```
 
 #### Resize
 
-Operator for transferring data to several nodes at once.<br/>
-Data can only be received from one node.<br/>
+Change the number of channels.<br/>
+Works in conjunction with "Concat".<br/>
 
 ```
-"OperatorName":"Switch",
+"OperatorName":"Resize",
 "OperatorParams":{
- "nextWay":"..."     The following operators, through a space. Optional parameter
+ "fwdDiap: "0 0",     The range of layers to skip. Required parameter (> 0)
+ "bwdDiap": "0 0"     
 }     
 ```
+Example: 
+
+```cpp
+stringstream ss;
+    ss << "{"
+
+    "\"BeginNet\":"
+        "{"
+        "\"NextNodes\":\"C1 F1\""
+        "},"
+
+        "\"Nodes\":"
+        "["
+      
+        "{"                                            "{"
+        "\"NodeName\":\"C1\","                         "\"NodeName\":\"C2\","
+        "\"NextNodes\":\"R1\","                        "\"NextNodes\":\"R2\","
+        "\"OperatorName\":\"Convolution\","            "\"OperatorName\":\"Convolution\","
+        "\"OperatorParams\":{\"kernel\":\"40\"}"       "\"OperatorParams\":{\"kernel\":\"40\"}"
+        "},"                                           "},"
+              
+        "{"                                            "{"
+        "\"NodeName\":\"R1\","                         "\"NodeName\":\"R2\","
+        "\"NextNodes\":\"CT\","                        "\"NextNodes\":\"CT\","
+        "\"OperatorName\":\"Resize\""                  "\"OperatorName\":\"Resize\","
+        "\"OperatorParams\":{\"fwdDiap\":\"0 40\","    "\"OperatorParams\":{\"fwdDiap\":\"0 40\","
+                             \"bwdDiap\":\"0 40\" }"                        \"bwdDiap\":\"40 80\" }"       
+        "},"                                           "},"
+
+        "{"
+        "\"NodeName\":\"CT\","
+        "\"NextNodes\":\"EndNet\","
+        "\"OperatorName\":\"Concat\""
+        "\"OperatorParams\":{\"sequence\":\"R1 R2\"}
+        "},"
+     
+      "]"
+
+  "\"EndNet\":"
+        "{"
+        "\"PrevNode\":\"CT\""
+        "},"
+  "}"
+```
+
