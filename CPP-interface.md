@@ -1,3 +1,5 @@
+The interface is available here: https://github.com/Tyill/skynet/tree/master/cpp
+
  * [Create net](#create-net)
  * [Training net](#training-net)
  * [Save and load weight of layer](#save-and-load-weight-of-layer)
