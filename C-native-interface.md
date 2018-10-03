@@ -698,7 +698,7 @@ stringstream ss;
 
     "\"BeginNet\":"
         "{"
-        "\"NextNodes\":\"C1 F1\""
+        "\"NextNodes\":\"C1 C2\""
         "},"
 
         "\"Nodes\":"
@@ -733,5 +733,17 @@ stringstream ss;
         "\"PrevNode\":\"CT\""
         "},"
   "}"
+```
+
+#### UserLayer
+
+Custom layer.<br/>
+CallBack is set by the user, the "snAddUserCallBack" function
+
+```     
+"OperatorName":"UserLayer",
+"OperatorParams":{
+ "cbackName":" "     name callBack. Required parameter
+}        
 ```
 
