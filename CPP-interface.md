@@ -103,7 +103,7 @@ Returns the result and the evaluation by a batch.
         }     
 ```
 
-#### Add and udpdate of layer
+#### Set and get params of layer
 
 ```cpp
          template<typename T> 
