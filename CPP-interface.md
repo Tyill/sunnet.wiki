@@ -27,10 +27,9 @@ Operators
 Creating a Network Architecture
 
 ```cpp
-   class Net{
-               
-    public:
-
+        /// create net
+        /// @param[in] jnNet - network architecture in JSON
+        /// @param[in] weightPath - path to file with weight
         Net(const std::string& jnNet = "", const std::string& weightPath = ""){
         
             if (!jnNet.empty())
@@ -61,7 +60,14 @@ You can train a network in two ways:
 
 Let's see the first option.
 ```cpp
-         bool training(snFloat lr, Tensor& inTns, Tensor& outTns, Tensor& targetTns, snFloat& outAccurate){
+         /// training action - cycle forward-backward
+        /// @param[in] lr - lerning rate
+        /// @param[in] inTns - in tensor
+        /// @param[inout] outTns - out tensor
+        /// @param[in] targetTns - target tensor
+        /// @param[inout] outAccurate - accurate error
+        /// @return true - ok
+        bool training(snFloat lr, Tensor& inTns, Tensor& outTns, Tensor& targetTns, snFloat& outAccurate){
 
             if (!net_ && !createNet()) return false;
 
@@ -72,7 +78,7 @@ Let's see the first option.
 ```
 Example: 
 ```cpp
- float accurat = 0;
+        float accurat = 0;
         snet.training(lr,
             sn::Tensor(sn::snLSize(w, h, d, batchSz), inLayer),
             sn::Tensor(sn::snLSize(w1, h1, d, batchSz), outLayer),
@@ -88,25 +94,36 @@ Returns the result and the evaluation by a batch.
 #### Save and load weight of layer
 
 ```cpp
-         bool saveAllWeightToFile(const std::string& path){
+        /// save all weight's in file
+        /// @param[in] path - file path
+        /// @return true - ok
+        bool saveAllWeightToFile(const std::string& path){
 
             if (!net_) return false;
 
             return snSaveAllWeightToFile(net_, path.c_str());
         }
 
+        /// load all weight's from file
+        /// @param[in] path - file path
+        /// @return true - ok
         bool loadAllWeightFromFile(const std::string& path){
 
             if (!net_ && !createNet()) return false;
 
             return snLoadAllWeightFromFile(net_, path.c_str());
-        }     
+        }
 ```
 
 #### Set and get params of layer
 
 ```cpp
-         template<typename T> 
+        /// add node (layer)
+        /// @param[in] name - name node in architecture of net
+        /// @param[in] nd - tensor node
+        /// @param[in] nextNodes - next nodes through a space
+        /// @return ref Net
+        template<typename T> 
         Net& addNode(const std::string& name, T& nd, const std::string& nextNodes){
                         
             nodes_.push_back(node{ name, nd.name(), nd.getParamsJn(), nextNodes });
@@ -114,13 +131,17 @@ Returns the result and the evaluation by a batch.
             return *this;
         }
 
+        /// update param node (layer)
+        /// @param[in] name - name node in architecture of net
+        /// @param[in] nd - tensor node
+        /// @return true - ok
         template<typename T>
         bool updateNode(const std::string& name, const T& nd){
 
             bool ok = false;
             if (net_)
                 ok = snSetParamNode(net_, name.c_str(), nd.getParamsJn());
-            ....
+        .......
 ```
 
 #### Monitoring gradients and weights
@@ -128,7 +149,12 @@ Returns the result and the evaluation by a batch.
 You can specify your own callback function, and insert your 'UserLayer' node after the node of interest.
 
 ```cpp
-       bool addUserCBack(const std::string& name, snUserCBack cback, snUData udata){
+        /// add user callback
+        /// @param[in] name - name userCBack in architecture of net
+        /// @param[in] cback - call back function
+        /// @param[in] udata - aux data
+        /// @return true - ok
+        bool addUserCBack(const std::string& name, snUserCBack cback, snUData udata){
 
             if (net_)
                 snAddUserCallBack(net_, name.c_str(), cback, udata);
@@ -139,165 +165,137 @@ You can specify your own callback function, and insert your 'UserLayer' node aft
 
 #### Input
 The input node receives the user data, and transmits further along the chain.<br/>
-```
- "BeginNet":
-        {
-        "NextNodes":"C1"
-        }
-```
-There is one main input node, this is the beginning of the 'BeginNet' network,<br/> and there can be a number of additional input nodes.<br/>
 
 ```
-"Nodes":[
- {
-  "OperatorName":"Input"
-  "NextNodes":".."
- }  
- .
- .       
-```
-Additional input nodes are specified in the 'Nodes' section.
+  namespace sn = SN_API;
 
-```cpp
-    /// set input node (relevant for additional inputs)
-    /// @param[in] skyNet - object net
-    /// @param[in] nodeName - name node
-    /// @param[in] isz - data size
-    /// @param[in] inData - data       
-    /// @return true - ok
-    SKYNET_API bool snSetInputNode(skyNet,
-                                    const char* nodeName,
-                                    snLSize isz,
-                                    const snFloat* inData);
+    sn::Net snet;
+    
+    snet.addNode("Input", sn::Input(), "FC2")
+  ....    
 ```
-Set data to a node using the 'snSetInputNode' function.<br/>
-Input nodes can not be specified as recipients from other nodes.<br/>
-Input nodes do not have additional parameters.<br/>
 
 #### Output
-The output node of the network only receives the resulting data.<br/>
-```
-"EndNet":{
-          "PrevNode":"LS"              
-         } 
-```
-There is one main output node, and there may be additional output nodes.<br/>
 
-```
-"Nodes":[
- .
- . 
- {
-  "OperatorName":"Output"
-  "PrevNode":".."
- }        
-```
+The interface is not implemented as unnecessary
 
-Additional output nodes are specified in the 'Nodes' section.
-
-```cpp
-    /// get output node (relevant for additional inputs)
-    /// @param[in] skyNet - object net
-    /// @param[in] nodeName - name node
-    /// @param[out] osz - data size
-    /// @param[out] outData - data. First pass NULL, then pass it to the same 
-    /// @return true - ok
-    SKYNET_API bool snGetOutputNode(skyNet,
-                                    const char* nodeName,
-                                    snLSize* osz,
-                                    snFloat** outData);
-```
-Get data from a node using the 'snGetOutputNode' function.<br/>
-Output nodes can not transfer data to other nodes.<br/>
-Output nodes do not have additional parameters.<br/>
 
 #### FullyConnected
 
-```     
-"OperatorName":"FullyConnected",
-"OperatorParams":{
- "kernel":"10",           Number of hidden neurons. !Required parameter (> 0)          
- "active":"relu",         Activation function type. Optional parameter
- "weightInit":"he",       Type of initialization of weights: "he", "lecun", "xavier" or "uniform". Optional parameter
- "batchNorm":"none",      Type of batch norm: "beforeActive", "postActive" or "none". Optional parameter
- "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter  [0..]
- "optimizer":"adam",      Optimizer of weights: "adam", "sgd", "sgdMoment", "adagrad" or "RMSprop". Optional parameter
- "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter  [0..1.F]
- "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter  [0..1.F]
- "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter  [0..1.F]
- "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
- "freeze":"0",            Do not change weights. Optional parameter [0/1]
- "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
- "gpuDeviceId":"0"        GPU Id. Optional parameter
- "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
+```cpp     
+   
+    class FullyConnected{
+
+    public:
+
+        uint32_t kernel;                           ///< Number of hidden neurons. !Required parameter [0..)
+        active act = active::relu;                 ///< Activation function type. Optional parameter
+        optimizer opt = optimizer::adam;           ///< Optimizer of weights. Optional parameter
+        snFloat dropOut = 0.0;                     ///< Random disconnection of neurons. Optional parameter [0..1.F]
+        batchNormType bnorm = batchNormType::none; ///< Type of batch norm. Optional parameter
+        calcMode mode = calcMode::CPU;             ///< Сalculation mode. Optional parameter           
+        uint32_t gpuDeviceId = 0;                  ///< GPU Id
+        bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
+        bool freeze = false;                       ///< Do not change weights. Optional parameter
+        weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
+        snFloat decayMomentDW = 0.9;               ///< Optimizer of weights moment change. Optional parameter [0..1.F]
+        snFloat decayMomentWGr = 0.99;             ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
+        snFloat lmbRegular = 0.001;                ///< Optimizer of weights l2Norm. Optional parameter [0..1.F]
+        snFloat batchNormLr = 0.001;               ///< Learning rate for batch norm coef. Optional parameter [0..)
+        
+        FullyConnected(uint32_t kernel_,                          
+                       active act_ = active::relu,                
+                       optimizer opt_ = optimizer::adam,    
+        .... 
  }        
 ```
 The default parameters are specified.
 
 #### Convolution
 
-```     
-"OperatorName":"Convolution",
-"OperatorParams":{
- "kernel":"10",           Number of output layers. !Required parameter (> 0)     
- "fWidth":"3",            Width of mask. Optional parameter (> 0)   
- "fHeight":"3",           Height of mask. Optional parameter (> 0)   
- "padding:"0",            Padding around the edges. "-1" - the output layer will be the same size as the input. Optional parameter 
- "stride":"1",            Mask movement step. Optional parameter (> 0)   
- "dilate":"1",            Expansion mask. Optional parameter (> 0)
- "active":"relu",         Activation function type. Optional parameter 
- "weightInit":"he",       Type of initialization of weights: "he", "lecun", "xavier" or "uniform". Optional parameter
- "batchNorm":"none",      Type of batch norm: "beforeActive", "postActive" or "none". Optional parameter
- "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter [0..]
- "optimizer":"adam",      Optimizer of weights: "adam", "sgd", "sgdMoment", "adagrad" or "RMSprop". Optional parameter
- "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter [0..1.F]
- "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter [0..1.F]
- "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter [0..1.F]
- "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
- "freeze":"0"             Do not change weights. Optional parameter [0/1]
- "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
- "gpuDeviceId":"0"        GPU Id. Optional parameter 
- "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
- }        
+```cpp     
+   
+    class Convolution{
+
+    public:
+        
+        uint32_t kernel;                           ///< Number of output layers. !Required parameter [0..)
+        active act = active::relu;                 ///< Activation function type. Optional parameter
+        optimizer opt = optimizer::adam;           ///< Optimizer of weights. Optional parameter
+        snFloat dropOut = 0.0;                     ///< Random disconnection of neurons. Optional parameter [0..1.F]
+        batchNormType bnorm = batchNormType::none; ///< Type of batch norm. Optional parameter
+        uint32_t fWidth = 3;                       ///< Width of mask. Optional parameter(> 0)
+        uint32_t fHeight = 3;                      ///< Height of mask. Optional parameter(> 0)
+        uint32_t padding = 0;                      ///< Padding around the edges. Optional parameter
+        uint32_t stride = 1;                       ///< Mask movement step. Optional parameter(> 0)
+        uint32_t dilate = 1;                       ///< Expansion mask (> 0). Optional parameter(> 0)
+        calcMode mode = calcMode::CPU;             ///< Сalculation mode. Optional parameter           
+        uint32_t gpuDeviceId = 0;                  ///< GPU Id
+        bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
+        bool freeze = false;                       ///< Do not change weights. Optional parameter
+        weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
+        snFloat decayMomentDW = 0.9;               ///< Optimizer of weights moment change. Optional parameter [0..1.F]
+        snFloat decayMomentWGr = 0.99;             ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
+        snFloat lmbRegular = 0.001;                ///< Optimizer of weights l2Norm. Optional parameter [0..1.F]
+        snFloat batchNormLr = 0.001;               ///< Learning rate for batch norm coef. Optional parameter [0..)
+
+        Convolution(uint32_t kernel_,              
+            active act_ = active::relu,      
+        ....
 ```
 The default parameters are specified.
 
 #### Deconvolution
 
-```     
-"OperatorName":"Deconvolution",
-"OperatorParams":{
- "kernel":"10",           Number of output layers. !Required parameter (> 0)     
- "fWidth":"3",            Width of mask. Optional parameter (> 0) 
- "fHeight":"3",           Height of mask. Optional parameter (> 0) 
- "stride":"1",            Mask movement step. Optional parameter (> 0)
- "active":"relu",         Activation function type. Optional parameter
- "weightInit":"he",       Type of initialization of weights: "he", "lecun", "xavier" or "uniform". Optional parameter
- "batchNorm":"none",      Type of batch norm: "beforeActive", "postActive" or "none". Optional parameter
- "batchNormLr":"0.001",   Learning rate for batch norm coef. Optional parameter [0..]
- "optimizer":"adam",      Optimizer of weights: "adam", "sgd", "sgdMoment", "adagrad" or "RMSprop". Optional parameter
- "decayMomentDW":"0.9",   Optimizer of weights moment change. Optional parameter [0..1.F]
- "decayMomentWGr":"0.99", Optimizer of weights moment change of prev. Optional parameter [0..1.F]
- "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter [0..1.F]
- "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
- "freeze":"0"             Do not change weights. Optional parameter [0/1]
- "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
- "gpuDeviceId":"0"        GPU Id. Optional parameter
- "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
- }        
+```cpp     
+   
+    class Deconvolution{
+
+    public:
+
+        uint32_t kernel;                           ///< Number of output layers. !Required parameter [0..)
+        active act = active::relu;                 ///< Activation function type. Optional parameter
+        optimizer opt = optimizer::adam;           ///< Optimizer of weights. Optional parameter
+        snFloat dropOut = 0.0;                     ///< Random disconnection of neurons. Optional parameter [0..1.F]
+        batchNormType bnorm = batchNormType::none; ///< Type of batch norm. Optional parameter
+        uint32_t fWidth = 3;                       ///< Width of mask. Optional parameter(> 0)
+        uint32_t fHeight = 3;                      ///< Height of mask. Optional parameter(> 0)
+        uint32_t stride = 2;                       ///< Mask movement step. Optional parameter(> 0)
+        calcMode mode = calcMode::CPU;             ///< Сalculation mode. Optional parameter           
+        uint32_t gpuDeviceId = 0;                  ///< GPU Id
+        bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
+        bool freeze = false;                       ///< Do not change weights. Optional parameter
+        weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
+        snFloat decayMomentDW = 0.9;               ///< Optimizer of weights moment change. Optional parameter [0..1.F]
+        snFloat decayMomentWGr = 0.99;             ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
+        snFloat lmbRegular = 0.001;                ///< Optimizer of weights l2Norm. Optional parameter [0..1.F]
+        snFloat batchNormLr = 0.001;               ///< Learning rate for batch norm coef. Optional parameter [0..)
+        
+        Deconvolution(uint32_t kernel_,
+            active act_ = active::relu,
+            optimizer opt_ = optimizer::adam,
+        .....
 ```
 The default parameters are specified.
 
 #### Pooling
 
-```     
-"OperatorName":"Pooling",
-"OperatorParams":{
- "kernel":"2",           Square Mask Size. Optional parameter (> 0) 
- "pool":"max",           Operator Type: "max" or "avg". Optional parameter 
- "mode":"CPU"            Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
- "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
- }        
+```cpp     
+    
+    class Pooling{
+
+    public:
+            
+        uint32_t kernel = 2;              ///< Square Mask Size. Optional parameter (> 0) 
+        poolType pool = poolType::max;    ///< Operator Type. Optional parameter 
+        calcMode mode = calcMode::CPU;    ///< Сalculation mode. Optional parameter           
+        uint32_t gpuDeviceId = 0;         ///< GPU Id
+        bool gpuClearMem = false;         ///< Clear memory GPU. Optional parameter
+
+        Pooling(uint32_t kernel_ = 2,
+            poolType pool_ = poolType::max,
+            calcMode mode_ = calcMode::CPU,
+        .... 
 ```
 The default parameters are specified.<br/> 
 If the mask does not completely enter the image, the image automatically extends around the edges.
@@ -311,100 +309,81 @@ Depending on the network task being solved, supports the following types of erro
  * "regressionOLS" - regression of a function with least-squares estimation<br/>
  * "userLoss" - user operator<br/>
 
-```     
-"OperatorName":"LossFunction",
-"OperatorParams":{
- "loss":"softMaxToCrossEntropy",   Error function type: "softMaxToCrossEntropy", "binaryCrossEntropy" or "regressionOLS" !Required parameter
-}        
+```cpp     
+   
+    class LossFunction{
+
+    public:
+           
+        lossType loss;
+
+        LossFunction(lossType loss_) : loss(loss_){};
+
 ```
 #### Switch
 
 Operator for transferring data to several nodes at once.<br/>
+In the process, you can change the way out - function net.updateNode().<br/>
 Data can only be received from one node.<br/>
 
-```
-"OperatorName":"Switch",
-"OperatorParams":{
- "nextWay":"..."     The following operators, through a space. Optional parameter
-}     
+```cpp
+    
+    class Switch{
+
+    public:
+
+        std::string nextWay;
+       
+        Switch(const std::string& nextWay_) :nextWay(nextWay_){};
+
 ```
 
 
 Example: 
 
 ```cpp
-stringstream ss;
-    ss << "{"
+    namespace sn = SN_API;
 
-        "\"BeginNet\":"
-        "{"
-        "\"NextNodes\":\"SW\""
-        "},"
-
-        "\"Nodes\":"
-        "["
-
-        "{"
-        "\"NodeName\":\"SW\","
-        "\"NextNodes\":\"C1 L1\","
-        "\"OperatorName\":\"Switch\""
-        "},"
-       
-        "{"                                            "{"
-        "\"NodeName\":\"C1\","                         "\"NodeName\":\"L1\","
-        "\"NextNodes\":\"P1\","                        "\"NextNodes\":\"F2\","
-        "\"OperatorName\":\"Convolution\","            "\"OperatorName\":\"Lock\""
-        "\"OperatorParams\":{\"kernel\":\"28\"}"       "},"
-        "},"     
+    sn::Net snet;
+    
+    snet.addNode("Input", sn::Input(), "SW")
+        .addNode("SW", sn::Switch(), "FC1 FC2")
+        .addNode("FC1", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
+        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
+        .addNode("Sum", sn::Summator(), "LS")
+        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 ```
 
 #### Lock
 
 Operator to block further calculation at the current location.<br/>
+In the process, you can change the way out - function net.updateNode().<br/>
 It is designed for the ability to dynamically disconnect the parallel branches of the network during operation.
 
-```     
-"OperatorName":"Lock",
-"OperatorParams":{
- "state":"lock"     Blocking activity: "lock" or "unlock". Optional parameter
-}        
+```cpp     
+   
+    class Lock{
+
+    public:
+             
+        lockType lockTp;    ///< Blocking activity. Optional parameter
+
+        Lock(lockType lockTp_) : lockTp(lockTp_){} 
 ```
 Example: 
 
-```cpp
-stringstream ss;
-    ss << "{"
+````cpp
+    namespace sn = SN_API;
 
-        "\"BeginNet\":"
-        "{"
-        "\"NextNodes\":\"C1 L1\""
-        "},"
-
-        "\"Nodes\":"
-        "["
-       
-        "{"                                            "{"
-        "\"NodeName\":\"C1\","                         "\"NodeName\":\"L1\","
-        "\"NextNodes\":\"P1\","                        "\"NextNodes\":\"F2\","
-        "\"OperatorName\":\"Convolution\","            "\"OperatorName\":\"Lock\""
-        "\"OperatorParams\":{\"kernel\":\"28\"}"       "},"
-        "},"                                          
-       
-        "{"                                            "{"
-        "\"NodeName\":\"P1\","                         "\"NodeName\":\"F2\","
-        "\"NextNodes\":\"O1\","                        "\"NextNodes\":\"O2\","
-        "\"OperatorName\":\"Pooling\""                 "\"OperatorName\":\"FullyConnected\","
-        "},"                                           "\"OperatorParams\":{\"kernel\":\"28\"}"
-                                                       "}," 
-      
-        "{"                                            "{"
-        "\"NodeName\":\"O1\","                         "\"NodeName\":\"O2\","   
-        "\"PrevNode\":\"P1\","                         "\"PrevNode\":\"F2\","
-        "\"OperatorName\":\"Output\""                  "\"OperatorName\":\"Output\""
-        "},"                                           "},"
-             
-       "]"   
-     "}"
+    sn::Net snet;
+    
+    snet.addNode("Input", sn::Input(), "SW")
+        .addNode("SW", sn::Switch(), "FC1 FC2")
+        .addNode("FC1", sn::FullyConnected(10, sn::calcMode::CPU), "LC")
+        .addNode("LC", sn::Lock(sn::lockType::unlock), "Sum")
+        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
+        .addNode("Sum", sn::Summator(), "LS")
+        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 ```
 
 #### Summator
@@ -413,62 +392,41 @@ The operator is designed to combine the values of two layers.<br/>
 The consolidation can be performed by the following options: "summ", "diff", "mean".<br/>
 **The dimensions of the input layers must be the same.**
 
-```     
-"OperatorName":"Summator",
-"OperatorParams":{
- "type":"summ"     Unification options: "summ", "diff" or "mean". Optional parameter
-}        
+```cpp    
+
+    class Summator{
+
+    public:
+         
+        summatorType summType;
+
+        Summator(summatorType summType_ = summatorType::summ) : summType(summType_){};
 ```
 Example: 
 
 ```cpp
-stringstream ss;
-    ss << "{"
+namespace sn = SN_API;
 
-    "\"BeginNet\":"
-        "{"
-        "\"NextNodes\":\"C1 F1\""
-        "},"
-
-        "\"Nodes\":"
-        "["
-      
-        "{"                                            "{"
-        "\"NodeName\":\"C1\","                         "\"NodeName\":\"F1\","
-        "\"NextNodes\":\"P1\","                        "\"NextNodes\":\"F2\","
-        "\"OperatorName\":\"Convolution\","            "\"OperatorName\":\"FullyConnected\","
-        "\"OperatorParams\":{\"kernel\":\"28\"}"       "\"OperatorParams\":{\"kernel\":\"28\"}"
-        "},"                                           "},"
-       
-        "{"                                            "{"
-        "\"NodeName\":\"P1\","                         "\"NodeName\":\"F2\","
-        "\"NextNodes\":\"S1\","                        "\"NextNodes\":\"S1\","
-        "\"OperatorName\":\"Pooling\""                 "\"OperatorName\":\"FullyConnected\","
-        "},"                                           "\"OperatorParams\":{\"kernel\":\"28\"}"
-                                                       "},"
-        "{"
-        "\"NodeName\":\"S1\","
-        "\"NextNodes\":\"EndNet\","
-        "\"OperatorName\":\"Summator\""
-        "},"
-     
-      "]"
-
-  "\"EndNet\":"
-        "{"
-        "\"PrevNode\":\"S1\""
-        "},"
-  "}"
+    sn::Net snet;
+    
+    snet.addNode("Input", sn::Input(), "FC1 FC2")
+        .addNode("FC1", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
+        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
+        .addNode("Sum", sn::Summator(), "LS")
+        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 ```
 #### Crop
 
 ROI clipping in each image of each channel.<br/>
 
-```
-"OperatorName":"Crop",
-"OperatorParams":{
- "roi":"x y w h"     region of interest, through a space. Required parameter (> 0)
-}     
+```cpp
+ class Crop{
+
+    public:
+        
+        rect rct;
+
+        Crop(const rect& rct_) : rct(rct_){};
 ```
 
 #### Concat
@@ -476,78 +434,80 @@ ROI clipping in each image of each channel.<br/>
 The operator connects the channels with multiple layers.<br/>
 
 ```
-"OperatorName":"Concat",
-"OperatorParams":{
-  "sequence":"nd1 nd2.. "    gluing sequence
-}      
+ class Concat{
+
+    public:
+              
+        std::string sequence;
+
+        Concat(const std::string& sequence_) : sequence(sequence_){};
 ```
+Example: 
+
+```cpp
+    namespace sn = SN_API;
+
+    sn::Net snet;
+    
+    snet.addNode("Input", sn::Input(), "FC1 FC2")
+
+        .addNode("FC1", sn::Convolution(20, sn::calcMode::CPU), "R1")
+        .addNode("R1", sn::Resize(sn::diap(0 20), sn::diap(0 20), "Conc")
+
+        .addNode("FC2", sn::Convolution(20, sn::calcMode::CPU), "R2")
+        .addNode("R2", sn::Resize(sn::diap(0 20), sn::diap(20 40)), "Conc")
+
+        .addNode("Conc", sn::Concat("R1 R2"), "LS")
+        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+```
+
 
 #### Resize
 
 Change the number of channels.<br/>
 Works in conjunction with "Concat".<br/>
 
-```
-"OperatorName":"Resize",
-"OperatorParams":{
- "fwdDiap: "0 0",     The range of layers to skip. Required parameter (> 0)
- "bwdDiap": "0 0"     
-}     
+```cpp
+ class Resize{
+
+    public:
+               
+        diap fwdDiap, bwdDiap;
+
+        Resize(const diap& fwdDiap_, const diap& bwdDiap_) :
+            fwdDiap(fwdDiap_), bwdDiap(bwdDiap_){};
 ```
 Example: 
 
 ```cpp
-stringstream ss;
-    ss << "{"
+    namespace sn = SN_API;
 
-    "\"BeginNet\":"
-        "{"
-        "\"NextNodes\":\"C1 C2\""
-        "},"
+    sn::Net snet;
+    
+    snet.addNode("Input", sn::Input(), "FC1 FC2")
 
-        "\"Nodes\":"
-        "["
-      
-        "{"                                            "{"
-        "\"NodeName\":\"C1\","                         "\"NodeName\":\"C2\","
-        "\"NextNodes\":\"R1\","                        "\"NextNodes\":\"R2\","
-        "\"OperatorName\":\"Convolution\","            "\"OperatorName\":\"Convolution\","
-        "\"OperatorParams\":{\"kernel\":\"40\"}"       "\"OperatorParams\":{\"kernel\":\"40\"}"
-        "},"                                           "},"
-              
-        "{"                                            "{"
-        "\"NodeName\":\"R1\","                         "\"NodeName\":\"R2\","
-        "\"NextNodes\":\"CT\","                        "\"NextNodes\":\"CT\","
-        "\"OperatorName\":\"Resize\""                  "\"OperatorName\":\"Resize\","
-        "\"OperatorParams\":{\"fwdDiap\":\"0 40\","    "\"OperatorParams\":{\"fwdDiap\":\"0 40\","
-                             \"bwdDiap\":\"0 40\" }"                        \"bwdDiap\":\"40 80\" }"       
-        "},"                                           "},"
+        .addNode("FC1", sn::Convolution(20, sn::calcMode::CPU), "R1")
+        .addNode("R1", sn::Resize(sn::diap(0 20), sn::diap(0 20), "Conc")
 
-        "{"
-        "\"NodeName\":\"CT\","
-        "\"NextNodes\":\"EndNet\","
-        "\"OperatorName\":\"Concat\""
-        "\"OperatorParams\":{\"sequence\":\"R1 R2\"}
-        "},"
-     
-      "]"
+        .addNode("FC2", sn::Convolution(20, sn::calcMode::CPU), "R2")
+        .addNode("R2", sn::Resize(sn::diap(0 20), sn::diap(20 40)), "Conc")
 
-  "\"EndNet\":"
-        "{"
-        "\"PrevNode\":\"CT\""
-        "},"
-  "}"
+        .addNode("Conc", sn::Concat("R1 R2"), "LS")
+        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 ```
 
 #### UserLayer
 
 Custom layer.<br/>
-CallBack is set by the user, the "snAddUserCallBack" function
+CallBack is set by the user, the 'net.addUserCBack' function
 
-```     
-"OperatorName":"UserLayer",
-"OperatorParams":{
- "cbackName":" "     name callBack. Required parameter
-}        
+```cpp     
+ class UserLayer{
+
+    public:
+       
+        std::string cbackName;
+
+        UserLayer(const std::string& cbackName_) : cbackName(cbackName_){};
 ```
 
