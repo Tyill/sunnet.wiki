@@ -372,7 +372,7 @@ It is designed for the ability to dynamically disconnect the parallel branches o
 ```
 Example: 
 
-````cpp
+```cpp
     namespace sn = SN_API;
 
     sn::Net snet;
