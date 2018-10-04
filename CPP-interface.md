@@ -177,8 +177,8 @@ The input node receives the user data, and transmits further along the chain.<br
 
 #### Output
 
-The interface is not implemented as unnecessary
-For the last node, the next one is set as "Output"
+The interface is not implemented as unnecessary.<br/>
+For the last node, the next one is set as "Output".
 
 Example: 
 ```cpp
