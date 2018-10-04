@@ -6,8 +6,10 @@ CONTENTS
 
 Basic tasks that the network can solve: classification (multiclass and binary) and regression.<br/>
 The calculation can be carried out on the CPU and GPU.
+
+2. [Library architecture](library-architecture)
    
-2. Description of the user interface
+3. Description of the user interface
    * Create net 
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#create-net) 
 &nbsp; &nbsp; [C++](CPP-interface#create-net)
@@ -34,7 +36,7 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C#](C#-interface#monitoring-gradients-and-weights)
 &nbsp; &nbsp; [Python](Python-interface#monitoring-gradients-and-weights)
 
-3. Operators
+4. Operators
    * Input
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;       [C native](C-native-interface#input)
 &nbsp; &nbsp; [C++](CPP-interface#input)
@@ -106,9 +108,13 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C#](C#-interface#userlayer)
 &nbsp; &nbsp; [Python](Python-interface#userlayer) 
 
-3. Examples of use 
+5. Examples of use 
    * MNIST
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C native](C-native-interface#mnist)
 &nbsp; &nbsp; [C++](CPP-interface#mnist)
 &nbsp; &nbsp; [C#](C#-interface#mnist)
 &nbsp; &nbsp; [Python](Python-interface#mnist) 
+
+
+2. Library architecture
+
