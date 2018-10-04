@@ -119,3 +119,4 @@ The calculation can be carried out on the CPU and GPU.
 
 #### Library architecture
 
+![](https://github.com/Tyill/skynet/blob/master/docs/architec.png)
