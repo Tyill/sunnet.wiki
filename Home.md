@@ -115,6 +115,7 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C#](C#-interface#mnist)
 &nbsp; &nbsp; [Python](Python-interface#mnist) 
 
+***
 
 #### Library architecture
 
