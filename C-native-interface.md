@@ -22,6 +22,8 @@ Operators
  * [Resize](#resize)
  * [UserLayer](#userlayer)
 
+***
+
 #### Create net
 
 Creating a Network Architecture
