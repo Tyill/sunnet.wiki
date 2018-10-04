@@ -449,12 +449,12 @@ Example:
 
     sn::Net snet;
     
-    snet.addNode("Input", sn::Input(), "FC1 FC2")
+    snet.addNode("Input", sn::Input(), "C1 C2")
 
-        .addNode("FC1", sn::Convolution(20, sn::calcMode::CPU), "R1")
+        .addNode("C1", sn::Convolution(20, sn::calcMode::CPU), "R1")
         .addNode("R1", sn::Resize(sn::diap(0 20), sn::diap(0 20), "Conc")
 
-        .addNode("FC2", sn::Convolution(20, sn::calcMode::CPU), "R2")
+        .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "R2")
         .addNode("R2", sn::Resize(sn::diap(0 20), sn::diap(20 40)), "Conc")
 
         .addNode("Conc", sn::Concat("R1 R2"), "LS")
@@ -484,12 +484,12 @@ Example:
 
     sn::Net snet;
     
-    snet.addNode("Input", sn::Input(), "FC1 FC2")
+    snet.addNode("Input", sn::Input(), "C1 C2")
 
-        .addNode("FC1", sn::Convolution(20, sn::calcMode::CPU), "R1")
+        .addNode("C1", sn::Convolution(20, sn::calcMode::CPU), "R1")
         .addNode("R1", sn::Resize(sn::diap(0 20), sn::diap(0 20), "Conc")
 
-        .addNode("FC2", sn::Convolution(20, sn::calcMode::CPU), "R2")
+        .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "R2")
         .addNode("R2", sn::Resize(sn::diap(0 20), sn::diap(20 40)), "Conc")
 
         .addNode("Conc", sn::Concat("R1 R2"), "LS")
@@ -509,5 +509,21 @@ CallBack is set by the user, the 'net.addUserCBack' function
         std::string cbackName;
 
         UserLayer(const std::string& cbackName_) : cbackName(cbackName_){};
+```
+
+Example: 
+
+```cpp
+    namespace sn = SN_API;
+
+    sn::Net snet;
+
+    net.addUserCBack("myLayer", myLayer, 0);
+    
+    snet.addNode("Input", sn::Input(), "C1 C2")
+        .addNode("C1", sn::Convolution(20, sn::calcMode::CPU), "UL")
+        .addNode("UL", sn::UserLayer("myLayer"), "C2")
+        .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "LS")
+        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 ```
 
