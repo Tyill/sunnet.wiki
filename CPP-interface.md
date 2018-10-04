@@ -178,7 +178,20 @@ The input node receives the user data, and transmits further along the chain.<br
 #### Output
 
 The interface is not implemented as unnecessary
+For the last node, the next one is set as "Output"
 
+Example: 
+```cpp
+    namespace sn = SN_API;
+
+    sn::Net snet;
+    
+    snet.addNode("Input", sn::Input(), "FC1")
+        .addNode("FC1", sn::FullyConnected(125, sn::calcMode::CPU), "FC2")
+        .
+        .
+        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+```
 
 #### FullyConnected
 
