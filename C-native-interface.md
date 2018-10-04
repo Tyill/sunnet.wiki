@@ -128,7 +128,7 @@ Next is a list of network hosts.
 ```
 Each node has the same set of fields:
 * 'NodeName' - name of the current node. Can be arbitrary
-* 'NextNodes' - the names of the following nodes through a space (Only node "Switch" can transfer to several nodes)
+* 'NextNodes' - the names of the following nodes through a space
 * 'OperatorName' - the name of the operator of the node. Specific value
 * 'OperatorParams' - parameters of the operator of the node. Specific values
 
