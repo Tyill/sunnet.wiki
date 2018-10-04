@@ -36,13 +36,16 @@ Creating a Network Architecture
     _userCBack = {}
 
     def __init__(self, jnNet : str = '', weightPath : str = ''):
-
+        """
+        init
+        :param jnNet: architec of net json
+        :param weightPath: weight file path
+        """
         if (len(jnNet) > 0):
             self._createNetJn(jnNet)
 
         if (self._net and (len(weightPath) > 0)):
             self.loadAllWeightFromFile(weightPath)
-
 ```
 
 Example: 
@@ -67,9 +70,17 @@ You can train a network in two ways:
 
 Let's see the first option.
 ```python
-        def training(self, lr: float, inTns: numpy.ndarray, outTns: numpy.ndarray,
-                 trgTns: numpy.ndarray, outAccurate : []) -> bool:
-        """Training net - cycle fwd<->bwd with calc error."""
+   def training(self, lr: float, inTns: numpy.ndarray, outTns: numpy.ndarray,
+                trgTns: numpy.ndarray, outAccurate : []) -> bool:
+        """
+        Training net - cycle fwd<->bwd with calc error
+        :param lr: lerning rate
+        :param inTns: in tensor
+        :param outTns: out tensor
+        :param trgTns: target tensor
+        :param outAccurate: accurate
+        :return: True ok
+        """
 ```
 Example: 
 ```python
@@ -99,27 +110,56 @@ Returns the result and the evaluation by a batch.
 #### Save and load weight of layer
 
 ```python
- def setWeightNode(self, nodeName: str, weight: numpy.ndarray) -> bool:
-        """ setWeightNode """
+  def setWeightNode(self, nodeName: str, weight: numpy.ndarray) -> bool:
+        """
+        set weight of node
+        :param nodeName: node name
+        :param weight: set array weight
+        :return: True ok
+        """
 
- def getWeightNode(self, nodeName: str, weight: [numpy.ndarray]) -> bool:
-        """ getWeightNode """
+  def getWeightNode(self, nodeName: str, weight: [numpy.ndarray]) -> bool:
+        """
+         get Weight of Node
+        :param nodeName: node name
+        :param weight: out array weight as list[0]
+        :return: True ok
+        """
 
- def loadAllWeightFromFile(self, weightPath : str) -> bool:
-        """load All Weight From File"""
+     def loadAllWeightFromFile(self, weightPath : str) -> bool:
+        """
+        load All Weight From File
+        :param weightPath: weight Path file
+        :return: True ok
+        """
 
- def saveAllWeightToFile(self, weightPath: str) -> bool:
-        """save All Weight to File"""
+     def saveAllWeightToFile(self, weightPath: str) -> bool:
+        """
+        save All Weight to File
+        :param weightPath: weight Path file
+        :return: True ok
+        """
 ```
 
 #### Set and get params of layer
 
 ```python
-    def addNode(self, name : str, nd : snOperator, nextNodes : str):
-        """Add node."""
+        def addNode(self, name : str, nd : snOperator, nextNodes : str):
+        """
+        add Node
+        :param name: name node
+        :param nd: tensor node
+        :param nextNodes: next nodes through a space
+        :return: True ok
+        """
      
-    def updateNode(self, name : str, nd : snOperator) -> bool:
-        """Update params node."""
+     def updateNode(self, name : str, nd : snOperator) -> bool:
+        """
+        Update params node
+        :param name: name node
+        :param nd: tensor node
+        :return: True ok
+        """
 ```
 
 #### Monitoring gradients and weights
@@ -127,9 +167,12 @@ Returns the result and the evaluation by a batch.
 You can specify your own callback function, and insert your 'UserLayer' node after the node of interest.
 
 ```python
-        def addUserCallBack(self, ucbName: str, ucb) -> bool:
+   def addUserCallBack(self, ucbName: str, ucb) -> bool:
         """
         User callback for 'UserCBack' layer and 'LossFunction' layer
+        :param ucbName: cback name
+        :param ucb: cback function
+        :return: True ok
 
         ucb = function(None,
                        str,               # name user cback
@@ -143,12 +186,12 @@ You can specify your own callback function, and insert your 'UserLayer' node aft
 
 Example: 
 ```python
-    def myLayer(ucbName: str,          # name user cback
+ def myLayer(ucbName: str,          # name user cback
             nodeName: str,         # name node
             isFwdBwd: bool,        # current action forward(true) or backward(false)
             inLayer: np.ndarray,   # input layer - receive from prev node
             outLayer: np.ndarray): # output layer - send to next node
-   pass
+           pass
 
 # create net
 net = snNet.Net()
@@ -193,25 +236,24 @@ net.addNode('In', snOperator.Input(), 'C1') \
 #### FullyConnected
 
 ```python
-   
-    class FullyConnected():
+   class FullyConnected():
     '''Fully connected layer'''
 
     _params = {
-    'kernel' : '0',
-    'active' : active.relu.value,
-    'optimizer' : optimizer.adam.value,
-    'dropOut' : '0',
-    'batchNorm' : batchNormType.none.value,
-    'mode' : calcMode.CPU.value,
-    'gpuDeviceId' : '0',
-    'gpuClearMem' : '0',
-    'freeze' :'0',
-    'weightInit' : weightInit.he.value,
-    'decayMomentDW' : '0.9',
-    'decayMomentWGr' : '0.99',
-    'lmbRegular' : '0.001',
-    'batchNormLr' : '0.001'
+    'kernel' : '0',                          # Number of hidden neurons. !Required parameter [0..)
+    'active' : active.relu.value,            # Activation function type. Optional parameter
+    'optimizer' : optimizer.adam.value,      # Optimizer of weights. Optional parameter
+    'dropOut' : '0',                         # Random disconnection of neurons. Optional parameter [0..1.F]
+    'batchNorm' : batchNormType.none.value,  # Type of batch norm. Optional parameter
+    'mode' : calcMode.CPU.value,             # Сalculation mode. Optional parameter
+    'gpuDeviceId' : '0',                     # GPU Id. Optional parameter
+    'gpuClearMem' : '0',                     # Clear memory GPU. Optional parameter
+    'freeze' :'0',                           # Do not change weights. Optional parameter
+    'weightInit' : weightInit.he.value,      # Type of initialization of weights. Optional parameter
+    'decayMomentDW' : '0.9',                 # Optimizer of weights moment change. Optional parameter [0..1.F]
+    'decayMomentWGr' : '0.99',               # Optimizer of weights moment change of prev. Optional parameter
+    'lmbRegular' : '0.001',                  # Optimizer of weights l2Norm. Optional parameter [0..1.F]
+    'batchNormLr' : '0.001'                  # Learning rate for batch norm coef. Optional parameter [0..)
     }
 
     def __init__(self,
@@ -225,33 +267,34 @@ The default parameters are specified.
 #### Convolution
 
 ```python
-   
-    class Convolution{
+ class Convolution():
+    '''Convolution layer'''
 
-    public:
-        
-        uint32_t kernel;                           ///< Number of output layers. !Required parameter [0..)
-        active act = active::relu;                 ///< Activation function type. Optional parameter
-        optimizer opt = optimizer::adam;           ///< Optimizer of weights. Optional parameter
-        snFloat dropOut = 0.0;                     ///< Random disconnection of neurons. Optional parameter [0..1.F]
-        batchNormType bnorm = batchNormType::none; ///< Type of batch norm. Optional parameter
-        uint32_t fWidth = 3;                       ///< Width of mask. Optional parameter(> 0)
-        uint32_t fHeight = 3;                      ///< Height of mask. Optional parameter(> 0)
-        uint32_t padding = 0;                      ///< Padding around the edges. Optional parameter
-        uint32_t stride = 1;                       ///< Mask movement step. Optional parameter(> 0)
-        uint32_t dilate = 1;                       ///< Expansion mask (> 0). Optional parameter(> 0)
-        calcMode mode = calcMode::CPU;             ///< Сalculation mode. Optional parameter           
-        uint32_t gpuDeviceId = 0;                  ///< GPU Id
-        bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
-        bool freeze = false;                       ///< Do not change weights. Optional parameter
-        weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
-        snFloat decayMomentDW = 0.9;               ///< Optimizer of weights moment change. Optional parameter [0..1.F]
-        snFloat decayMomentWGr = 0.99;             ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
-        snFloat lmbRegular = 0.001;                ///< Optimizer of weights l2Norm. Optional parameter [0..1.F]
-        snFloat batchNormLr = 0.001;               ///< Learning rate for batch norm coef. Optional parameter [0..)
+    _params = {
+    'kernel' : '0',                          # Number of output layers. !Required parameter [0..)
+    'fWidth': '3',                           # Width of mask. Optional parameter(> 0)
+    'fHeight': '3',                          # Height of mask. Optional parameter(> 0)
+    'padding': '0',                          # Padding around the edges. Optional parameter
+    'stride':'1',                            # Mask movement step. Optional parameter(> 0)
+    'dilate': '1',                           # Expansion mask. Optional parameter(> 0)
+    'active' : active.relu.value,            # Activation function type. Optional parameter
+    'optimizer' : optimizer.adam.value,      # Optimizer of weights. Optional parameter
+    'dropOut' : '0',                         # Random disconnection of neurons. Optional parameter [0..1.F]
+    'batchNorm' : batchNormType.none.value,  # Type of batch norm. Optional parameter
+    'mode' : calcMode.CPU.value,             # Сalculation mode. Optional parameter
+    'gpuDeviceId' : '0',                     # GPU Id. Optional parameter
+    'gpuClearMem' : '0',                     # Clear memory GPU. Optional parameter
+    'freeze' :'0',                           # Do not change weights. Optional parameter
+    'weightInit' : weightInit.he.value,      # Type of initialization of weights. Optional parameter
+    'decayMomentDW' : '0.9',                 # Optimizer of weights moment change. Optional parameter [0..1.F]
+    'decayMomentWGr' : '0.99',               # Optimizer of weights moment change of prev. Optional parameter
+    'lmbRegular' : '0.001',                  # Optimizer of weights l2Norm. Optional parameter [0..1.F]
+    'batchNormLr' : '0.001'                  # Learning rate for batch norm coef. Optional parameter [0..)
+    }
 
-        Convolution(uint32_t kernel_,              
-            active act_ = active::relu,      
+    def __init__(self,
+                 kernel,
+                 act=active.relu,
         ....
 ```
 The default parameters are specified.
@@ -259,32 +302,32 @@ The default parameters are specified.
 #### Deconvolution
 
 ```python
-   
-    class Deconvolution{
+ class Deconvolution():
+    '''Deconvolution layer'''
 
-    public:
+    _params = {
+        'kernel': '0',                         # Number of output layers. !Required parameter [0..)
+        'fWidth': '3',                         # Width of mask. Optional parameter(> 0)
+        'fHeight': '3',                        # Height of mask. Optional parameter(> 0)
+        'stride': '2',                         # Mask movement step. Optional parameter(> 0)
+        'active': active.relu.value,           # Activation function type. Optional parameter
+        'optimizer': optimizer.adam.value,     # Optimizer of weights. Optional parameter
+        'dropOut': '0',                        # Random disconnection of neurons. Optional parameter [0..1.F]
+        'batchNorm': batchNormType.none.value, # Type of batch norm. Optional parameter
+        'mode': calcMode.CPU.value,            # Сalculation mode. Optional parameter
+        'gpuDeviceId': '0',                    # GPU Id. Optional parameter
+        'gpuClearMem': '0',                    # Clear memory GPU. Optional parameter
+        'freeze': '0',                         # Do not change weights. Optional parameter
+        'weightInit': weightInit.he.value,     # Type of initialization of weights. Optional parameter
+        'decayMomentDW': '0.9',                # Optimizer of weights moment change. Optional parameter [0..1.F]
+        'decayMomentWGr': '0.99',              # Optimizer of weights moment change of prev. Optional parameter
+        'lmbRegular': '0.001',                 # Optimizer of weights l2Norm. Optional parameter [0..1.F]
+        'batchNormLr': '0.001'                 # Learning rate for batch norm coef. Optional parameter [0..)
+    }
 
-        uint32_t kernel;                           ///< Number of output layers. !Required parameter [0..)
-        active act = active::relu;                 ///< Activation function type. Optional parameter
-        optimizer opt = optimizer::adam;           ///< Optimizer of weights. Optional parameter
-        snFloat dropOut = 0.0;                     ///< Random disconnection of neurons. Optional parameter [0..1.F]
-        batchNormType bnorm = batchNormType::none; ///< Type of batch norm. Optional parameter
-        uint32_t fWidth = 3;                       ///< Width of mask. Optional parameter(> 0)
-        uint32_t fHeight = 3;                      ///< Height of mask. Optional parameter(> 0)
-        uint32_t stride = 2;                       ///< Mask movement step. Optional parameter(> 0)
-        calcMode mode = calcMode::CPU;             ///< Сalculation mode. Optional parameter           
-        uint32_t gpuDeviceId = 0;                  ///< GPU Id
-        bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
-        bool freeze = false;                       ///< Do not change weights. Optional parameter
-        weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
-        snFloat decayMomentDW = 0.9;               ///< Optimizer of weights moment change. Optional parameter [0..1.F]
-        snFloat decayMomentWGr = 0.99;             ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
-        snFloat lmbRegular = 0.001;                ///< Optimizer of weights l2Norm. Optional parameter [0..1.F]
-        snFloat batchNormLr = 0.001;               ///< Learning rate for batch norm coef. Optional parameter [0..)
-        
-        Deconvolution(uint32_t kernel_,
-            active act_ = active::relu,
-            optimizer opt_ = optimizer::adam,
+    def __init__(self,
+                 kernel,
+                 act=active.relu,
         .....
 ```
 The default parameters are specified.
@@ -292,20 +335,19 @@ The default parameters are specified.
 #### Pooling
 
 ```python
-    
-    class Pooling{
+   class Pooling():
+    '''Pooling layer'''
 
-    public:
-            
-        uint32_t kernel = 2;              ///< Square Mask Size. Optional parameter (> 0) 
-        poolType pool = poolType::max;    ///< Operator Type. Optional parameter 
-        calcMode mode = calcMode::CPU;    ///< Сalculation mode. Optional parameter           
-        uint32_t gpuDeviceId = 0;         ///< GPU Id
-        bool gpuClearMem = false;         ///< Clear memory GPU. Optional parameter
+    _params = {
+        'kernel': '2',              # Square Mask Size. Optional parameter (> 0)
+        'pool': poolType.max.value, # Operator Type. Optional parameter
+        'mode': calcMode.CPU.value, # Сalculation mode. Optional parameter
+        'gpuDeviceId': '0',         # GPU Id. Optional parameter
+        'gpuClearMem': '0',         # Clear memory GPU. Optional parameter
+    }
 
-        Pooling(uint32_t kernel_ = 2,
-            poolType pool_ = poolType::max,
-            calcMode mode_ = calcMode::CPU,
+    def __init__(self,
+                 kernel = 2,
         .... 
 ```
 The default parameters are specified.<br/> 
@@ -321,14 +363,14 @@ Depending on the network task being solved, supports the following types of erro
  * "userLoss" - user operator<br/>
 
 ```python
-   
-    class LossFunction{
+ class Lock():
+  
+    _params = {
+        'state':lockType.unlock.value   # Blocking activity. Optional parameter
+    }
 
-    public:
-           
-        lossType loss;
-
-        LossFunction(lossType loss_) : loss(loss_){};
+    def __init__(self, lock):
+        self._params['state'] = lock.value
 
 ```
 #### Switch
@@ -338,14 +380,14 @@ In the process, you can change the way out - function net.updateNode().<br/>
 Data can only be received from one node.<br/>
 
 ```python
-    
-    class Switch{
+ class Switch():
+  
+    _params = {
+        'nextWay':''       # next nodes through a space
+    }
 
-    public:
-
-        std::string nextWay;
-       
-        Switch(const std::string& nextWay_) :nextWay(nextWay_){};
+    def __init__(self, nextWay : str):
+        self._params['nextWay'] = nextWay
 
 ```
 
@@ -353,16 +395,14 @@ Data can only be received from one node.<br/>
 Example: 
 
 ```python
-    namespace sn = SN_API;
-
-    sn::Net snet;
-    
-    snet.addNode("Input", sn::Input(), "SW")
-        .addNode("SW", sn::Switch(), "FC1 FC2")
-        .addNode("FC1", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
-        .addNode("Sum", sn::Summator(), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+    # create net
+net = snNet.Net()
+net.addNode('In', snOperator.Input(), 'SW') \
+   .addNode('SW', snOperator.Switch(), 'FC1 FC2') \
+   .addNode('FC1', snOperator.FullyConnected(256), 'Sum') \
+   .addNode('FC2', snOperator.FullyConnected(256), 'Sum') \
+   .addNode('Sum', snOperator.Summator(), 'LS') \
+   .addNode('LS', snOperator.LossFunction(snType.lossType.softMaxToCrossEntropy), 'Output')
 ```
 
 #### Lock
@@ -372,29 +412,27 @@ In the process, you can change the way out - function net.updateNode().<br/>
 It is designed for the ability to dynamically disconnect the parallel branches of the network during operation.
 
 ```python
-   
-    class Lock{
+  class Lock():
+  
+    _params = {
+        'state':lockType.unlock.value   # Blocking activity. Optional parameter
+    }
 
-    public:
-             
-        lockType lockTp;    ///< Blocking activity. Optional parameter
-
-        Lock(lockType lockTp_) : lockTp(lockTp_){} 
+    def __init__(self, lock):
+        self._params['state'] = lock.value
 ```
 Example: 
 
 ```python
-    namespace sn = SN_API;
-
-    sn::Net snet;
-    
-    snet.addNode("Input", sn::Input(), "SW")
-        .addNode("SW", sn::Switch(), "FC1 FC2")
-        .addNode("FC1", sn::FullyConnected(10, sn::calcMode::CPU), "LC")
-        .addNode("LC", sn::Lock(sn::lockType::unlock), "Sum")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
-        .addNode("Sum", sn::Summator(), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+      # create net
+net = snNet.Net()
+net.addNode('In', snOperator.Input(), 'SW') \
+   .addNode('SW', snOperator.Switch(), 'FC1 FC2') \
+   .addNode('FC1', snOperator.FullyConnected(256), 'Sum') \
+   .addNode('LC', snOperator.Lock(snType.lockType.unlock), 'Sum') \
+   .addNode('FC2', snOperator.FullyConnected(256), 'Sum') \
+   .addNode('Sum', snOperator.Summator(), 'LS') \
+   .addNode('LS', snOperator.LossFunction(snType.lossType.softMaxToCrossEntropy), 'Output')
 ```
 
 #### Summator
@@ -404,40 +442,41 @@ The consolidation can be performed by the following options: "summ", "diff", "me
 **The dimensions of the input layers must be the same.**
 
 ```python
+class Summator():
+    
+    _params = {
+        'type': summatorType.summ.value
+    }
 
-    class Summator{
-
-    public:
-         
-        summatorType summType;
-
-        Summator(summatorType summType_ = summatorType::summ) : summType(summType_){};
+    def __init__(self, type : summatorType):
+        self._params['type'] = type.value
 ```
 Example: 
 
 ```python
-namespace sn = SN_API;
-
-    sn::Net snet;
-    
-    snet.addNode("Input", sn::Input(), "FC1 FC2")
-        .addNode("FC1", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
-        .addNode("Sum", sn::Summator(), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+    # create net
+net = snNet.Net()
+net.addNode('In', snOperator.Input(), 'SW') \
+   .addNode('SW', snOperator.Switch(), 'FC1 FC2') \
+   .addNode('FC1', snOperator.FullyConnected(256), 'Sum') \
+   .addNode('LC', snOperator.Lock(snType.lockType.unlock), 'Sum') \
+   .addNode('FC2', snOperator.FullyConnected(256), 'Sum') \
+   .addNode('Sum', snOperator.Summator(), 'LS') \
+   .addNode('LS', snOperator.LossFunction(snType.lossType.softMaxToCrossEntropy), 'Output')
 ```
 #### Crop
 
 ROI clipping in each image of each channel.<br/>
 
 ```python
- class Crop{
+ class Crop():
+   
+    _params = {
+        'roi': '0 0 0 0'     # region of interest
+    }
 
-    public:
-        
-        rect rct;
-
-        Crop(const rect& rct_) : rct(rct_){};
+    def __init__(self, rct: rect):
+        self._params['roi'] = rct.value()
 ```
 
 #### Concat
@@ -445,31 +484,31 @@ ROI clipping in each image of each channel.<br/>
 The operator connects the channels with multiple layers.<br/>
 
 ```python
- class Concat{
-
-    public:
-              
-        std::string sequence;
-
-        Concat(const std::string& sequence_) : sequence(sequence_){};
+class Concat():
+    
+    _params = {
+        'sequence': ''         # prev nodes through a space
+    }
+	
+    def __init__(self, sequence: str):
+        self._params['sequence'] = sequence
 ```
 Example: 
 
 ```python
-    namespace sn = SN_API;
+# create net
+net = snNet.Net()
+net.addNode('In', snOperator.Input(), 'C1 C2') \ 
+   
+   .addNode('C1', snOperator.Convolution(20), 'R1') \
+   .addNode('R1', snOperator.Resize(snType.diap(0, 20), snType.diap(0, 20)), 'Conc') \
 
-    sn::Net snet;
-    
-    snet.addNode("Input", sn::Input(), "C1 C2")
+   .addNode('C2', snOperator.Convolution(20), 'R2') \
+   .addNode('R2', snOperator.Resize(snType.diap(0, 20), snType.diap(20, 40)), 'Conc') \
 
-        .addNode("C1", sn::Convolution(20, sn::calcMode::CPU), "R1")
-        .addNode("R1", sn::Resize(sn::diap(0 20), sn::diap(0 20), "Conc")
-
-        .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "R2")
-        .addNode("R2", sn::Resize(sn::diap(0 20), sn::diap(20 40)), "Conc")
-
-        .addNode("Conc", sn::Concat("R1 R2"), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+   .addNode('Conc', snOperator.Concat('R1 R2'), 'LS') \
+   .addNode('LS', snOperator.LossFunction(snType.lossType.softMaxToCrossEntropy), 'Output')
+   
 ```
 
 
@@ -479,32 +518,32 @@ Change the number of channels.<br/>
 Works in conjunction with "Concat".<br/>
 
 ```python
- class Resize{
+ class Resize():
+   
+    _params = {
+        'fwdDiap': '0 0',     # diap layer through a space
+        'bwdDiap': '0 0'
+    }
 
-    public:
-               
-        diap fwdDiap, bwdDiap;
-
-        Resize(const diap& fwdDiap_, const diap& bwdDiap_) :
-            fwdDiap(fwdDiap_), bwdDiap(bwdDiap_){};
+    def __init__(self, fwdDiap: diap, bwdDiap: diap):
+        self._params['fwdDiap'] = fwdDiap.value()
+        self._params['bwdDiap'] = bwdDiap.value()
 ```
 Example: 
 
 ```python
-    namespace sn = SN_API;
+     # create net
+     net = snNet.Net()
+     net.addNode('In', snOperator.Input(), 'C1 C2')
 
-    sn::Net snet;
-    
-    snet.addNode("Input", sn::Input(), "C1 C2")
+        .addNode('C1', snOperator.Convolution(20, snType.calcMode::CPU), 'R1')
+        .addNode('R1', snOperator.Resize(snType.diap(0 20), snType.diap(0 20), 'Conc')
 
-        .addNode("C1", sn::Convolution(20, sn::calcMode::CPU), "R1")
-        .addNode("R1", sn::Resize(sn::diap(0 20), sn::diap(0 20), "Conc")
+        .addNode('C2', snOperator.Convolution(20, snType.calcMode.CPU), 'R2')
+        .addNode('R2', snOperator.Resize(snType.diap(0 20), snType.diap(20 40)), 'Conc')
 
-        .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "R2")
-        .addNode("R2", sn::Resize(sn::diap(0 20), sn::diap(20 40)), "Conc")
-
-        .addNode("Conc", sn::Concat("R1 R2"), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+        .addNode('Conc', snOperator.Concat('R1 R2'), 'LS')
+        .addNode('LS', snOperator.LossFunction(snType.lossType.softMaxToCrossEntropy), 'Output');
 ```
 
 #### UserLayer
@@ -513,28 +552,38 @@ Custom layer.<br/>
 CallBack is set by the user, the 'net.addUserCBack' function
 
 ```python
- class UserLayer{
+ class UserLayer():
+    
+    _params = {
+        'cbackName': ''
+    }
 
-    public:
-       
-        std::string cbackName;
-
-        UserLayer(const std::string& cbackName_) : cbackName(cbackName_){};
+    def __init__(self, cbackName: str):
+        self._params['cbackName'] = cbackName
 ```
 
 Example: 
 
 ```python
-    namespace sn = SN_API;
+   def myLayer(ucbName: str,          # name user cback
+            nodeName: str,         # name node
+            isFwdBwd: bool,        # current action forward(true) or backward(false)
+            inLayer: np.ndarray,   # input layer - receive from prev node
+            outLayer: np.ndarray): # output layer - send to next node
+   pass
 
-    sn::Net snet;
+# create net
+net = snNet.Net()
+net.addNode('In', snOperator.Input(), 'C1') \
+   .addNode('C1', snOperator.Convolution(15), 'C2') \
+   .addNode('C2', snOperator.Convolution(25), 'P1') \
+   .addNode('P1', snOperator.Pooling(), 'F1') \
+   .addNode('F1', snOperator.FullyConnected(256), 'UCB') \
+   .addNode('UCB', snOperator.UserLayer('myLayer'), 'F2') \
+   .addNode('F2', snOperator.FullyConnected(10), 'LS') \
+   .addNode('LS', snOperator.LossFunction(snType.lossType.softMaxToCrossEntropy), 'Output')
 
-    net.addUserCBack("myLayer", myLayer, 0);
-    
-    snet.addNode("Input", sn::Input(), "C1 C2")
-        .addNode("C1", sn::Convolution(20, sn::calcMode::CPU), "UL")
-        .addNode("UL", sn::UserLayer("myLayer"), "C2")
-        .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+# user cback
+net.addUserCallBack('myLayer', myLayer)
 ```
 
