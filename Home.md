@@ -7,7 +7,7 @@ CONTENTS
 Basic tasks that the network can solve: classification (multiclass and binary) and regression.<br/>
 The calculation can be carried out on the CPU and GPU.
 
-2. [Library architecture](library-architecture)
+2. [Library architecture](#library-architecture)
    
 3. Description of the user interface
    * Create net 
@@ -116,5 +116,5 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [Python](Python-interface#mnist) 
 
 
-2. Library architecture
+#### Library architecture
 
