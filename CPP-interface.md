@@ -166,7 +166,7 @@ You can specify your own callback function, and insert your 'UserLayer' node aft
 #### Input
 The input node receives the user data, and transmits further along the chain.<br/>
 
-```
+```cpp
   namespace sn = SN_API;
 
     sn::Net snet;
@@ -446,7 +446,7 @@ ROI clipping in each image of each channel.<br/>
 
 The operator connects the channels with multiple layers.<br/>
 
-```
+```cpp
  class Concat{
 
     public:
