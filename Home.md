@@ -13,7 +13,7 @@ The calculation can be carried out on the CPU and GPU.
    * Create net 
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#create-net) 
 &nbsp; &nbsp; [C++](CPP-interface#create-net)
-&nbsp; &nbsp; [C#][comment]:<>(C#-interface#create-net)
+&nbsp; &nbsp; [C#](C#-interface#create-net)
 &nbsp; &nbsp; [Python](Python-interface#create-net)
    * Training net
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C native](C-native-interface#training-net)
@@ -120,3 +120,8 @@ The calculation can be carried out on the CPU and GPU.
 #### Library architecture
 
 ![](https://github.com/Tyill/skynet/blob/master/docs/architec.png)
+
+The operations graph is implemented in snEngine.lib. <br/>
+Branching creates a stream to each branch. <br/>
+Connecting branches also creates a new thread for a common branch.<br/>
+Streams are created once when creating a network.
