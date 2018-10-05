@@ -2,6 +2,7 @@ The interface is available here: https://github.com/Tyill/skynet/tree/master/pyt
 
  * [Create net](#create-net)
  * [Training net](#training-net)
+ * [Architecture of net](#architecture-of-net)
  * [Save and load weight of layer](#save-and-load-weight-of-layer)
  * [Set and get params of layer](#set-and-get-params-of-layer)
  * [Monitoring gradients and weights](#monitoring-gradients-and-weights)
@@ -108,6 +109,16 @@ for n in range(1000):
 ```
 The function takes a batch of input data and the target result.<br/>
 Returns the result and the evaluation by a batch.
+
+#### Architecture of net
+Getting network structure in Json.
+```python
+ def getGetArchitecNet(self) -> str:
+        """
+        architecture of net
+        :return: arch in json. '' - error
+        """
+```
 
 #### Save and load weight of layer
 
