@@ -2,6 +2,7 @@ The interface is available here: https://github.com/Tyill/skynet/tree/master/cpp
 
  * [Create net](#create-net)
  * [Training net](#training-net)
+ * [Architecture of net](#architecture-of-net)
  * [Save and load weight of layer](#save-and-load-weight-of-layer)
  * [Set and get params of layer](#set-and-get-params-of-layer)
  * [Monitoring gradients and weights](#monitoring-gradients-and-weights)
@@ -92,6 +93,26 @@ Example:
 ```
 The function takes a batch of input data and the target result.<br/>
 Returns the result and the evaluation by a batch.
+
+#### Architecture of net
+Getting network structure in Json.
+```cpp
+        /// architecture of net in json
+        /// @return jn arch
+        std::string getArchitecNetJN(){
+
+            if (!net_ && !createNet()) return "";
+
+            char* arch = nullptr;
+            snGetArchitecNet(net_, &arch);
+            
+            std::string ret = arch;
+
+            snFreeResources(0, arch);
+
+            return ret;
+        }
+```
 
 #### Save and load weight of layer
 
