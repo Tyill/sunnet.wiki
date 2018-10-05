@@ -2,6 +2,7 @@ The library has a C interface. Input-output are serialized in JSON.
 
  * [Create net](#create-net)
  * [Training net](#training-net)
+ * [Architecture of net](#architecture-of-net)
  * [Save and load weight of layer](#save-and-load-weight-of-layer)
  * [Set and get params of layer](#set-and-get-params-of-layer)
  * [Monitoring gradients and weights](#monitoring-gradients-and-weights)
@@ -172,6 +173,17 @@ Let's see the first option.
 ```
 The function takes a batch of input data and the target result.<br/>
 Returns the result and the evaluation by a batch.
+
+#### Architecture of net
+Getting network structure in Json.
+```cpp
+/// get architecture of net
+/// @param[in] skyNet - object net
+/// @param[out] jnNet - architecture of net in JSON
+/// @return true - ok
+SKYNET_API bool snGetArchitecNet(skyNet,
+    char** jnNet);
+```
 
 #### Save and load weight of layer
 
