@@ -11,7 +11,7 @@ The calculation can be carried out on the CPU and GPU.
    
 3. Description of the user interface
    * Create net 
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#create-net) 
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#create-net) 
 &nbsp; &nbsp; [C++](CPP-interface#create-net)
 &nbsp; &nbsp; [C#](C#-interface#create-net)
 &nbsp; &nbsp; [Python](Python-interface#create-net)
