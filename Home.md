@@ -125,10 +125,10 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C#](C#-interface#cifar-10)
 &nbsp; &nbsp; [Python](Python-interface#cifar-10) 
 
-   * UNET
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C++](CPP-interface#unet)
-&nbsp; &nbsp; [C#](C#-interface#unet)
-&nbsp; &nbsp; [Python](Python-interface#unet) 
+   * UNET-tiny
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C++](CPP-interface#unet-tiny)
+&nbsp; &nbsp; [C#](C#-interface#unet-tiny)
+&nbsp; &nbsp; [Python](Python-interface#unet-tiny) 
 
 
 ***
