@@ -109,6 +109,7 @@ for n in range(1000):
 ```
 The function takes a batch of input data and the target result.<br/>
 Returns the result and the evaluation by a batch.
+
 Accurate is calculated as: 
 ```
     snFloat* targetData = targetTens->getData();
