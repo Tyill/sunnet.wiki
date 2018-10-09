@@ -165,6 +165,16 @@ Getting network structure in Json.
             if (net_)
                 ok = snSetParamNode(net_, name.c_str(), nd.getParamsJn());
         .......
+
+        /// get output of node
+        /// @param[in] name - name node in architecture of net
+        /// @param[out] output - output tensor
+        /// @return true - ok
+        bool getOutputNode(const std::string& name, Tensor& output){
+
+            if (!net_) return false;
+        .......
+         
 ```
 
 #### Monitoring gradients and weights
