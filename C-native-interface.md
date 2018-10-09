@@ -23,6 +23,9 @@ Operators
  * [Resize](#resize)
  * [UserLayer](#userlayer)
 
+Examples of use 
+ * MNIST
+
 ***
 
 #### Create net
@@ -774,4 +777,8 @@ CallBack is set by the user, the "snAddUserCallBack" function
  "cbackName":" "     name callBack. Required parameter
 }        
 ```
+
+#### MNIST
+
+
 
