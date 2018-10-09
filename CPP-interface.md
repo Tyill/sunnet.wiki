@@ -23,6 +23,11 @@ Operators
  * [Resize](#resize)
  * [UserLayer](#userlayer)
 
+Examples of use 
+ * [MNIST](#mnist)
+ * [CIFAR-10](#cifar-10)
+ * [UNET](#unet)
+
 ***
 
 #### Create net
@@ -587,4 +592,8 @@ Example:
         .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 ```
+
+#### MNIST
+
+
 
