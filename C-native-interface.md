@@ -983,7 +983,7 @@ int main(int argc, char* argv[])
 
         accuratSumm += (accCnt * 1.F) / batchSz;
 
-        cout << k << " metrix " << accuratSumm / k << endl;
+        cout << k << " accurate " << accuratSumm / k << endl;
     }
 
     system("pause");
