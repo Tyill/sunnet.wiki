@@ -24,7 +24,7 @@ Operators
  * [UserLayer](#userlayer)
 
 Examples of use 
- * MNIST
+ * [MNIST](#mnist)
 
 ***
 
