@@ -173,6 +173,14 @@ Getting network structure in Json.
         :param nd: tensor node
         :return: True ok
         """
+
+     def getOutputNode(self, nodeName: str, output: [numpy.ndarray]) -> bool:
+        """
+         get Output of Node
+        :param nodeName: node name
+        :param output: out array as list[0]
+        :return: True ok
+        """
 ```
 
 #### Monitoring gradients and weights
