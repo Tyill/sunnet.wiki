@@ -109,7 +109,20 @@ for n in range(1000):
 ```
 The function takes a batch of input data and the target result.<br/>
 Returns the result and the evaluation by a batch.
+Accurate is calculated as: 
+```
+    snFloat* targetData = targetTens->getData();
+    snFloat* outData = outTens->getData();
+    
+    size_t accCnt = 0, osz = outTens->size().size();
+    for (size_t i = 0; i < osz; ++i){
 
+        if (abs(outData[i] - targetData[i]) < 0.1)
+            ++accCnt; 
+    }
+
+    return (accCnt * 1.F) / osz;
+```
 #### Architecture of net
 Getting network structure in Json.
 ```python
