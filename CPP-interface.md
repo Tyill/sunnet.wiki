@@ -594,7 +594,7 @@ Example:
 ```
 
 #### MNIST
-
+```cpp
 
 #include <string>
 #include <iostream>
@@ -743,10 +743,12 @@ int main(int argc, char* argv[]){
         cout << k << " accurate " << accuratSumm / k << " " << snet.getLastErrorStr() << endl;        
     }
     
-    cin.get();
-
+    system("pause");
     return 0;
 }
+
+```
+
 
 #### CIFAR-10
 
