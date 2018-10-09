@@ -120,6 +120,17 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C#](C#-interface#mnist)
 &nbsp; &nbsp; [Python](Python-interface#mnist) 
 
+   * CIFAR-10
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C++](CPP-interface#cifar-10)
+&nbsp; &nbsp; [C#](C#-interface#cifar-10)
+&nbsp; &nbsp; [Python](Python-interface#cifar-10) 
+
+   * UNET
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C++](CPP-interface#unet)
+&nbsp; &nbsp; [C#](C#-interface#unet)
+&nbsp; &nbsp; [Python](Python-interface#unet) 
+
+
 ***
 
 #### Library architecture
@@ -130,3 +141,8 @@ The operations graph is implemented in snEngine.lib. <br/>
 Branching creates a stream to each branch. <br/>
 Connecting branches also creates a new thread for a common branch.<br/>
 Streams are created once when creating a network.
+
+#### MNIST example
+
+
+
