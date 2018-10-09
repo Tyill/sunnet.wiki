@@ -141,8 +141,3 @@ The operations graph is implemented in snEngine.lib. <br/>
 Branching creates a stream to each branch. <br/>
 Connecting branches also creates a new thread for a common branch.<br/>
 Streams are created once when creating a network.
-
-#### MNIST example
-
-
-
