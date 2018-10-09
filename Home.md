@@ -16,9 +16,9 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C#](C#-interface#create-net)
 &nbsp; &nbsp; [Python](Python-interface#create-net)
    * Training net
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C native](C-native-interface#training-net)
-&nbsp; &nbsp; [C++](CPP-interface#training-net)
-&nbsp; &nbsp; [C#](C#-interface#training-net)
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; [C native](C-native-interface#training-net)
+&nbsp; &nbsp;&nbsp; [C++](CPP-interface#training-net)
+&nbsp; &nbsp;&nbsp; [C#](C#-interface#training-net)
 &nbsp; &nbsp; [Python](Python-interface#training-net)
    * Architecture of net
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#architecture-of-net)
