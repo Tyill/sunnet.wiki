@@ -816,7 +816,7 @@ bool loadImage(string& imgPath, int classCnt, vector<vector<string>>& imgName, v
                 imgName[i].push_back(p.filename());
             }
             ++it;
-            ++cnt; if (cnt > 1000) break;
+            ++cnt;
         }
 
         imgCntDir[i] = cnt;
