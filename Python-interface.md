@@ -219,7 +219,7 @@ You can specify your own callback function, and insert your 'UserLayer' node aft
                        str,               # name node
                        bool,              # current action forward(true) or backward(false)
                        inLayer: ndarray,  # input layer - receive from prev node
-                       outLayer: ndarray, # output layer - send to next node
+                       outLayer: [ndarray], # output layer - send to next node
                        )
         """
 ```
@@ -230,7 +230,7 @@ Example:
             nodeName: str,         # name node
             isFwdBwd: bool,        # current action forward(true) or backward(false)
             inLayer: np.ndarray,   # input layer - receive from prev node
-            outLayer: np.ndarray): # output layer - send to next node
+            outLayer: [np.ndarray]): # output layer - send to next node
            pass
 
 # create net
