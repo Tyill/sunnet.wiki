@@ -627,7 +627,7 @@ net.addNode('In', snOperator.Input(), 'C1') \
 net.addUserCallBack('myLayer', myLayer)
 ```
 #### MNIST
-
+https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg
 ```python
 
 from libskynet import*
@@ -701,6 +701,7 @@ else:
 ```
 
 #### CIFAR-10
+![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.png)
 ```python
 from libskynet import*
 import numpy as np
@@ -767,6 +768,7 @@ for n in range(1000):
 ```
 
 #### UNET-tiny
+![](https://github.com/Tyill/skynet/blob/master/example/unet/unet.png)
 ```python
 from libskynet import*
 import numpy as np
