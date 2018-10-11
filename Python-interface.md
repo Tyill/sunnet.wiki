@@ -701,7 +701,7 @@ else:
 ```
 
 #### CIFAR-10
-
+```python
 from libskynet import*
 import numpy as np
 import imageio
@@ -764,4 +764,4 @@ for n in range(1000):
     accuratSumm += acc[0]/bsz
 
     print(datetime.datetime.now().strftime('%H:%M:%S'), n, "accurate", accuratSumm / (n + 1))
-
+```
