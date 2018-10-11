@@ -627,7 +627,7 @@ net.addNode('In', snOperator.Input(), 'C1') \
 net.addUserCallBack('myLayer', myLayer)
 ```
 #### MNIST
-https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg
+![](https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg)
 ```python
 
 from libskynet import*
