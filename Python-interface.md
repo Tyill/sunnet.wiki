@@ -766,7 +766,7 @@ for n in range(1000):
     print(datetime.datetime.now().strftime('%H:%M:%S'), n, "accurate", accuratSumm / (n + 1))
 ```
 
-#### U-NET
+#### UNET-tiny
 ```python
 from libskynet import*
 import numpy as np
