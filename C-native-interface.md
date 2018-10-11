@@ -779,6 +779,7 @@ CallBack is set by the user, the "snAddUserCallBack" function
 ```
 
 #### MNIST
+![](https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg)
 ```cpp
 
 #include <string>
