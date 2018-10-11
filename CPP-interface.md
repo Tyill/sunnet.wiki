@@ -752,7 +752,7 @@ int main(int argc, char* argv[]){
 
 
 #### CIFAR-10
-![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.jpg)
+![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.png)
 ```cpp
 
 #include <string>
@@ -920,7 +920,7 @@ int main(int argc, char* argv[]){
 
 
 #### UNET-tiny
-![](https://github.com/Tyill/skynet/blob/master/example/unet/unet.jpg)
+![](https://github.com/Tyill/skynet/blob/master/example/unet/unet.png)
 ```cpp
 
 #include <string>
