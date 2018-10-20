@@ -1,4 +1,4 @@
-The interface is available here: https://github.com/Tyill/skynet/tree/master/cpp
+The interface is available [here](https://github.com/Tyill/skynet/tree/master/cpp). 
 
  * [Create net](#create-net)
  * [Training net](#training-net)
