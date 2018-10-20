@@ -1,4 +1,4 @@
-The interface is available here: https://github.com/Tyill/skynet/tree/master/python/libskynet
+The interface is available [here](https://github.com/Tyill/skynet/tree/master/python/libskynet).
 
  * [Create net](#create-net)
  * [Training net](#training-net)
