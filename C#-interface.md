@@ -34,7 +34,7 @@ Examples of use
 
 Creating a Network Architecture
 
-```cpp
+```c_sharp
         /// create net
         /// @param[in] jnNet - network architecture in JSON
         /// @param[in] weightPath - path to file with weight
@@ -49,10 +49,8 @@ Creating a Network Architecture
 ```
 
 Example: 
-```cpp
-    namespace sn = SN_API;
-
-    sn::Net snet;
+```c_sharp
+    Net snet;
     
     snet.addNode("Input", sn::Input(), "FC1")
         .addNode("FC1", sn::FullyConnected(125, sn::calcMode::CPU), "FC2")
@@ -67,8 +65,8 @@ You can train a network in two ways:
 * and by the standard way: forwarding the function 'snForward', calculating your own error, passing back the function 'snBackward'.
 
 Let's see the first option.
-```cpp
-         /// training action - cycle forward-backward
+```c_sharp
+        /// training action - cycle forward-backward
         /// @param[in] lr - lerning rate
         /// @param[in] inTns - in tensor
         /// @param[inout] outTns - out tensor
@@ -85,7 +83,7 @@ Let's see the first option.
         }
 ```
 Example: 
-```cpp
+```c_sharp
         float accurat = 0;
         snet.training(lr,
             sn::Tensor(sn::snLSize(w, h, d, batchSz), inLayer),
@@ -116,7 +114,7 @@ Accurate is calculated as:
 
 #### Architecture of net
 Getting network structure in Json.
-```cpp
+```c_sharp
         /// architecture of net in json
         /// @return jn arch
         std::string getArchitecNetJN(){
@@ -136,7 +134,7 @@ Getting network structure in Json.
 
 #### Save and load weight of layer
 
-```cpp
+```c_sharp
         /// save all weight's in file
         /// @param[in] path - file path
         /// @return true - ok
@@ -160,7 +158,7 @@ Getting network structure in Json.
 
 #### Set and get params of layer
 
-```cpp
+```c_sharp
         /// add node (layer)
         /// @param[in] name - name node in architecture of net
         /// @param[in] nd - tensor node
@@ -201,7 +199,7 @@ Getting network structure in Json.
 
 You can specify your own callback function, and insert your 'UserLayer' node after the node of interest.
 
-```cpp
+```c_sharp
         /// add user callback
         /// @param[in] name - name userCBack in architecture of net
         /// @param[in] cback - call back function
@@ -308,54 +306,52 @@ The default parameters are specified.
 
 #### Deconvolution
 
-```cpp     
+```c_sharp
    
-    class Deconvolution{
+   /// <summary>
+    /// Deconvolution layer
+    /// </summary>
+    public class Deconvolution
+    {
 
-    public:
+        public uint kernel;                           ///< Number of output layers. !Required parameter [0..)
+        public active act = new active(active.type.relu);          ///< Activation function type. Optional parameter
+        public optimizer opt = new optimizer(optimizer.type.adam); ///< Optimizer of weights. Optional parameter
+        public float dropOut = 0.0f;                  ///< Random disconnection of neurons. Optional parameter [0..1.F]
+        public batchNormType bnorm = new batchNormType(batchNormType.type.none); ///< Type of batch norm. Optional parameter
+        public uint fWidth = 3;                       ///< Width of mask. Optional parameter(> 0)
+        public uint fHeight = 3;                      ///< Height of mask. Optional parameter(> 0)
+        public uint stride = 1;                       ///< Mask movement step. Optional parameter(> 0)
+        public calcMode mode = new calcMode(calcMode.type.CPU);        ///< Сalculation mode. Optional parameter           
+        public uint gpuDeviceId = 0;                  ///< GPU Id. Optional parameter
+        public bool gpuClearMem = false;              ///< Clear memory GPU. Optional parameter
+        public bool freeze = false;                   ///< Do not change weights. Optional parameter
+        public weightInit wini = new weightInit(weightInit.type.he);   ///< Type of initialization of weights. Optional parameter
+        public float decayMomentDW = 0.9F;            ///< Optimizer of weights moment change. Optional parameter [0..1.F]
+        public float decayMomentWGr = 0.99F;          ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
+        public float lmbRegular = 0.001F;             ///< Optimizer of weights l2Norm. Optional parameter [0..1.F]
+        public float batchNormLr = 0.001F;            ///< Learning rate for batch norm coef. Optional parameter [0..)
 
-        uint32_t kernel;                           ///< Number of output layers. !Required parameter [0..)
-        active act = active::relu;                 ///< Activation function type. Optional parameter
-        optimizer opt = optimizer::adam;           ///< Optimizer of weights. Optional parameter
-        snFloat dropOut = 0.0;                     ///< Random disconnection of neurons. Optional parameter [0..1.F]
-        batchNormType bnorm = batchNormType::none; ///< Type of batch norm. Optional parameter
-        uint32_t fWidth = 3;                       ///< Width of mask. Optional parameter(> 0)
-        uint32_t fHeight = 3;                      ///< Height of mask. Optional parameter(> 0)
-        uint32_t stride = 2;                       ///< Mask movement step. Optional parameter(> 0)
-        calcMode mode = calcMode::CPU;             ///< Сalculation mode. Optional parameter           
-        uint32_t gpuDeviceId = 0;                  ///< GPU Id
-        bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
-        bool freeze = false;                       ///< Do not change weights. Optional parameter
-        weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
-        snFloat decayMomentDW = 0.9;               ///< Optimizer of weights moment change. Optional parameter [0..1.F]
-        snFloat decayMomentWGr = 0.99;             ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
-        snFloat lmbRegular = 0.001;                ///< Optimizer of weights l2Norm. Optional parameter [0..1.F]
-        snFloat batchNormLr = 0.001;               ///< Learning rate for batch norm coef. Optional parameter [0..)
-        
-        Deconvolution(uint32_t kernel_,
-            active act_ = active::relu,
-            optimizer opt_ = optimizer::adam,
         .....
 ```
 The default parameters are specified.
 
 #### Pooling
 
-```cpp     
+```c_sharp
     
-    class Pooling{
+    /// <summary>
+    ///  Pooling layer
+    /// </summary>
+    public class Pooling
+    {
 
-    public:
-            
-        uint32_t kernel = 2;              ///< Square Mask Size. Optional parameter (> 0) 
-        poolType pool = poolType::max;    ///< Operator Type. Optional parameter 
-        calcMode mode = calcMode::CPU;    ///< Сalculation mode. Optional parameter           
-        uint32_t gpuDeviceId = 0;         ///< GPU Id
-        bool gpuClearMem = false;         ///< Clear memory GPU. Optional parameter
+        public uint kernel = 2;              ///< Square Mask Size. Optional parameter (> 0) 
+        public pooling pool = new pooling(pooling.type.max);    ///< Operator Type. Optional parameter 
+        public calcMode mode = new calcMode(calcMode.type.CPU); ///< Сalculation mode. Optional parameter           
+        public uint gpuDeviceId = 0;         ///< GPU Id. Optional parameter
+        public bool gpuClearMem = false;     ///< Clear memory GPU. Optional parameter
 
-        Pooling(uint32_t kernel_ = 2,
-            poolType pool_ = poolType::max,
-            calcMode mode_ = calcMode::CPU,
         .... 
 ```
 The default parameters are specified.<br/> 
@@ -370,16 +366,19 @@ Depending on the network task being solved, supports the following types of erro
  * "regressionMSE" - regression of a function with least-squares estimation<br/>
  * "userLoss" - user operator<br/>
 
-```cpp     
+```c_sharp
    
-    class LossFunction{
+    /// <summary>
+    /// Error function calculation layer
+    /// </summary>
+    public class LossFunction{
+                   
+        public lossType loss;
 
-    public:
-           
-        lossType loss;
-
-        LossFunction(lossType loss_) : loss(loss_){};
-
+        public LossFunction(lossType.type loss_)
+        {
+            loss = new lossType(loss_);
+        }    
 ```
 #### Switch
 
@@ -387,25 +386,29 @@ Operator for transferring data to several nodes at once.<br/>
 In the process, you can change the way out - function net.updateNode().<br/>
 Data can only be received from one node.<br/>
 
-```cpp
+```c_sharp
     
-    class Switch{
+    /// <summary>
+    /// Operator for transferring data to several nodes at once.
+    /// Data can only be received from one node.
+    /// </summary>
+    public class Switch
+    {
 
-    public:
+        public string nextWay;   // next nodes through a space
 
-        std::string nextWay;
-       
-        Switch(const std::string& nextWay_) :nextWay(nextWay_){};
-
+        public Switch(string nextWay_)
+        {
+            nextWay = nextWay_;
+        }
 ```
 
 
 Example: 
 
-```cpp
-    namespace sn = SN_API;
-
-    sn::Net snet;
+```c_sharp
+   
+    Net snet;
     
     snet.addNode("Input", sn::Input(), "SW")
         .addNode("SW", sn::Switch(), "FC1 FC2")
@@ -421,19 +424,25 @@ Operator to block further calculation at the current location.<br/>
 In the process, you can change the way out - function net.updateNode().<br/>
 It is designed for the ability to dynamically disconnect the parallel branches of the network during operation.
 
-```cpp     
+```c_sharp
    
-    class Lock{
+    /// <summary>
+    /// Operator to block further calculation at the current location.
+    /// It is designed for the ability to dynamically disconnect the parallel
+    /// branches of the network during operation.
+    /// </summary>
+    public class Lock{
 
-    public:
-             
-        lockType lockTp;    ///< Blocking activity. Optional parameter
+        public lockType lockTp;    ///< Blocking activity. Optional parameter
 
-        Lock(lockType lockTp_) : lockTp(lockTp_){} 
+        public Lock(lockType.type lockTp_)
+        {
+           lockTp= new lockType(lockTp_);
+        }
 ```
 Example: 
 
-```cpp
+```c_sharp
     namespace sn = SN_API;
 
     sn::Net snet;
@@ -453,19 +462,26 @@ The operator is designed to combine the values of two layers.<br/>
 The consolidation can be performed by the following options: "summ", "diff", "mean".<br/>
 **The dimensions of the input layers must be the same.**
 
-```cpp    
+```c_sharp
 
-    class Summator{
+    /// <summary>
+    ///  The operator is designed to combine the values of two layers.
+    /// The consolidation can be performed by the following options: "summ", "diff", "mean".
+    /// The dimensions of the input layers must be the same.
+    /// </summary>
+    public class Summator{
+        
+        public summatorType summType;     
 
-    public:
-         
-        summatorType summType;
+        public Summator(summatorType.type summType_ = summatorType.type.summ)
+        {
+            summType = new summatorType(summType_);
+        }
 
-        Summator(summatorType summType_ = summatorType::summ) : summType(summType_){};
 ```
 Example: 
 
-```cpp
+```c_sharp
 namespace sn = SN_API;
 
     sn::Net snet;
@@ -480,32 +496,40 @@ namespace sn = SN_API;
 
 ROI clipping in each image of each channel.<br/>
 
-```cpp
- class Crop{
+```c_sharp
+    /// <summary>
+    /// ROI clipping in each image of each channel
+    /// </summary>
+    public class Crop{
+                
+        public rect rct;         // region of interest
 
-    public:
-        
-        rect rct;
+        public Crop(rect rct_){
+            rct = rct_;
+        }
 
-        Crop(const rect& rct_) : rct(rct_){};
 ```
 
 #### Concat
 
 The operator connects the channels with multiple layers.<br/>
 
-```cpp
- class Concat{
+```c_sharp
+    /// <summary>
+    ///  The operator connects the channels with multiple layers
+    /// </summary>
+    public class Concat{
+                      
+        public string sequence;    // prev nodes through a space
 
-    public:
-              
-        std::string sequence;
-
-        Concat(const std::string& sequence_) : sequence(sequence_){};
+        public Concat(string sequence_){
+            
+            sequence = sequence_;
+        } 
 ```
 Example: 
 
-```cpp
+```c_sharp
     namespace sn = SN_API;
 
     sn::Net snet;
@@ -528,19 +552,23 @@ Example:
 Change the number of channels.<br/>
 Works in conjunction with "Concat".<br/>
 
-```cpp
- class Resize{
-
-    public:
+```c_sharp
+    /// <summary>
+    ///  Change the number of channels
+    /// </summary>
+    public class Resize{
                
-        diap fwdDiap, bwdDiap;
+        public diap fwdDiap, bwdDiap;   // diap layer through a space
 
-        Resize(const diap& fwdDiap_, const diap& bwdDiap_) :
-            fwdDiap(fwdDiap_), bwdDiap(bwdDiap_){};
+        public Resize(diap fwdDiap_, diap bwdDiap_){
+
+            fwdDiap = fwdDiap_;
+            bwdDiap = bwdDiap_;
+        }
 ```
 Example: 
 
-```cpp
+```c_sharp
     namespace sn = SN_API;
 
     sn::Net snet;
@@ -562,19 +590,23 @@ Example:
 Custom layer.<br/>
 CallBack is set by the user, the 'net.addUserCBack' function
 
-```cpp     
- class UserLayer{
+```c_sharp
+    /// <summary>
+    /// Custom layer
+    /// </summary>
+    public class UserLayer{
+              
+        public string cbackName;
 
-    public:
-       
-        std::string cbackName;
-
-        UserLayer(const std::string& cbackName_) : cbackName(cbackName_){};
+        public UserLayer(string cbackName_)
+        {
+            cbackName = cbackName_;
+        }
 ```
 
 Example: 
 
-```cpp
+```c_sharp
     namespace sn = SN_API;
 
     sn::Net snet;
