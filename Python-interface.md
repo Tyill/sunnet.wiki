@@ -812,7 +812,8 @@ net.addNode("In", snOperator.Input(), "C1") \
 
 convOut = snOperator.Convolution(1, 0, snType.calcMode.CUDA)
 convOut.act = snType.active.sigmoid;
-net.addNode("C10", convOut, "Output");
+net.addNode("C10", convOut, "LS") \
+   .addNode('LS', snOperator.LossFunction(snType.lossType.binaryCrossEntropy), 'Output')
 
 # loadImg
 
