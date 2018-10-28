@@ -1002,7 +1002,9 @@ int main(int argc, char* argv[]){
 
     sn::Convolution convOut(1, 0, sn::calcMode::CUDA);
     convOut.act = sn::active::sigmoid;
-    snet.addNode("C10", convOut, "Output");
+    
+    snet.addNode("C10", convOut, "LS")
+        .addNode("LS", sn::LossFunction(sn::lossType::binaryCrossEntropy), "Output");
 
     
     string imgPath = "c://C++//skyNet//example//unet//images//";
