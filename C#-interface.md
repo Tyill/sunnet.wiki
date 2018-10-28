@@ -564,11 +564,11 @@ Example:
    
     snet.addNode("Input", new sn.Input(), "C1 C2")
 
-        .addNode("C1", new sn.Convolution(20, sn::calcMode.type.CPU), "R1")
-        .addNode("R1", new sn.Resize(sn.diap(0 20), sn.diap(0 20), "Conc")
+        .addNode("C1", new sn.Convolution(20, sn.calcMode.type.CPU), "R1")
+        .addNode("R1", new sn.Resize(new sn.diap(0 20), new sn.diap(0 20), "Conc")
 
         .addNode("C2", new sn.Convolution(20, sncalcMode.type.CPU), "R2")
-        .addNode("R2", new sn.Resize(sn.diap(0 20), sn.diap(20 40)), "Conc")
+        .addNode("R2", new sn.Resize(new sn.diap(0 20),new sn.diap(20 40)), "Conc")
 
         .addNode("Conc", new sn.Concat("R1 R2"), "LS")
         .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
@@ -601,16 +601,16 @@ Example:
 
     sn::Net snet;
     
-    snet.addNode("Input", sn::Input(), "C1 C2")
+    snet.addNode("Input", new sn.Input(), "C1 C2")
 
-        .addNode("C1", sn::Convolution(20, sn::calcMode::CPU), "R1")
-        .addNode("R1", sn::Resize(sn::diap(0 20), sn::diap(0 20), "Conc")
+        .addNode("C1", new sn.Convolution(20, sn.calcMode.type.CPU), "R1")
+        .addNode("R1", new sn.Resize(new sn.diap(0 20), new sn.diap(0 20), "Conc")
 
-        .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "R2")
-        .addNode("R2", sn::Resize(sn::diap(0 20), sn::diap(20 40)), "Conc")
+        .addNode("C2", new sn.Convolution(20, sn.calcMode.type.CPU), "R2")
+        .addNode("R2", new sn.Resize(new sn.diap(0 20), new sn.diap(20 40)), "Conc")
 
-        .addNode("Conc", sn::Concat("R1 R2"), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+        .addNode("Conc", new sn.Concat("R1 R2"), "LS")
+        .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
 ```
 
 #### UserLayer
@@ -619,157 +619,190 @@ not implemented
 
 #### MNIST
 ![](https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg)
-```cpp
+```c_sharp
 
-#include <string>
-#include <iostream>
-#include <sstream>
-#include <cstdlib>
-#include <map>
-#include <filesystem>
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Runtime.InteropServices;
+using System.Drawing;
+using System.IO;
+using sn = SN_API;
 
-#include "../cpp/snNet.h"
-#include "../cpp/snTensor.h"
-#include "../cpp/snOperator.h"
+namespace Test
+{
+    class Program
+    {
+        static bool loadImage(string imgPath, uint classCnt, List<List<string>> imgName, List<int> imgCntDir)
+        {           
+            for (int i = 0; i < classCnt; ++i){
 
-#include "Lib/OpenCV_3.3.0/opencv2/core/core_c.h"
-#include "Lib/OpenCV_3.3.0/opencv2/core/core.hpp"
-#include "Lib/OpenCV_3.3.0/opencv2/imgproc/imgproc_c.h"
-#include "Lib/OpenCV_3.3.0/opencv2/imgproc/imgproc.hpp"
-#include "Lib/OpenCV_3.3.0/opencv2/highgui/highgui_c.h"
-#include "Lib/OpenCV_3.3.0/opencv2/highgui/highgui.hpp"
+                string dir = imgPath + i.ToString() + "/";
+                if (!Directory.Exists(dir)) continue;
 
-using namespace std;
-namespace sn = SN_API;
-
-bool loadImage(string& imgPath, int classCnt, vector<vector<string>>& imgName, vector<int>& imgCntDir, map<string, cv::Mat>& images){
-
-    for (int i = 0; i < classCnt; ++i){
-
-        namespace fs = std::tr2::sys;
-
-        if (!fs::exists(fs::path(imgPath + to_string(i) + "/"))) continue;
-
-        fs::directory_iterator it(imgPath + to_string(i) + "/"); int cnt = 0;
-        while (it != fs::directory_iterator()){
-
-            fs::path p = it->path();
-            if (fs::is_regular_file(p) && (p.extension() == ".png")){
-
-                imgName[i].push_back(p.filename());
+                imgName.Add(new List<string>());
+                string[] files = Directory.GetFiles(dir);
+                foreach (string s in files)
+                {
+                    imgName[i].Add(s);
+                }
+                imgCntDir.Add(files.Count());
             }
-            ++it;
-            ++cnt;
+            bool ok = imgCntDir.Count == classCnt;
+            foreach (int cnt in imgCntDir)
+                if (cnt == 0) ok = false;
+            
+            return ok;
         }
 
-        imgCntDir[i] = cnt;
-    }
+        static void Main(string[] args)
+        {           
+            sn.Net snet = new sn.Net();
 
-    return true;
-}
+            string ver = snet.versionLib();
+            Console.WriteLine("Version snlib " + ver);
 
-int main(int argc, char* argv[]){
-       
-    sn::Net snet;
-        
-    snet.addNode("Input", sn::Input(), "C1")
-        .addNode("C1", sn::Convolution(15, sn::calcMode::CUDA), "C2")
-        .addNode("C2", sn::Convolution(15, sn::calcMode::CUDA), "P1")
-        .addNode("P1", sn::Pooling(sn::calcMode::CUDA), "FC1")
-        .addNode("FC1", sn::FullyConnected(128, sn::calcMode::CUDA), "FC2")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CUDA), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+            snet.addNode("Input", new sn.Input(), "C1")
+                .addNode("C1", new sn.Convolution(15, 0, sn.calcMode.type.CUDA), "C2")
+                .addNode("C2", new sn.Convolution(15, 0, sn.calcMode.type.CUDA), "P1")
+                .addNode("P1", new sn.Pooling(sn.calcMode.type.CUDA), "FC1")
+                .addNode("FC1", new sn.FullyConnected(128, sn.calcMode.type.CUDA), "FC2")
+                .addNode("FC2", new sn.FullyConnected(10, sn::calcMode.type.CUDA), "LS")
+                .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
 
-    string imgPath = "c://C++//skyNet//example//mnist//images//";
-    
-    int batchSz = 100, classCnt = 10, w = 28, h = 28; float lr = 0.001F;
-    vector<vector<string>> imgName(classCnt);
-    vector<int> imgCntDir(classCnt);
-    map<string, cv::Mat> images;
-       
-    if (!loadImage(imgPath, classCnt, imgName, imgCntDir, images)){
-        cout << "Error 'loadImage' path: " << imgPath << endl;
-        system("pause");
-        return -1;
-    }
+            string imgPath = "c://C++//skyNet//example//mnist//images//";
 
-    sn::Tensor inLayer(sn::snLSize(w, h, 1, batchSz));
-    sn::Tensor targetLayer(sn::snLSize(classCnt, 1, 1, batchSz));
-    sn::Tensor outLayer(sn::snLSize(classCnt, 1, 1, batchSz));
-       
-    size_t sum_metric = 0;
-    size_t num_inst = 0;
-    float accuratSumm = 0;
-    for (int k = 0; k < 1000; ++k){
+                      
+            uint batchSz = 100, classCnt = 10, w = 28, h = 28; float lr = 0.001F;
+            List<List<string>> imgName = new List<List<string>>();
+            List<int> imgCntDir = new List<int>(10);
+            Dictionary<string, Bitmap> images = new Dictionary<string, Bitmap>();
 
-        targetLayer.clear();
-       
-        srand(clock());
-                
-        for (int i = 0; i < batchSz; ++i){
-
-            // directory
-            int ndir = rand() % classCnt;
-            while (imgCntDir[ndir] == 0) ndir = rand() % classCnt;
-
-            // image
-            int nimg = rand() % imgCntDir[ndir];
-
-            // read
-            cv::Mat img; string nm = imgName[ndir][nimg];
-            if (images.find(nm) != images.end())
-                img = images[nm];
-            else{
-                img = cv::imread(imgPath + to_string(ndir) + "/" + nm, CV_LOAD_IMAGE_UNCHANGED);
-                images[nm] = img;
+            if (!loadImage(imgPath, classCnt, imgName, imgCntDir))
+            {
+                Console.WriteLine("Error 'loadImage' path: " + imgPath);
+                Console.ReadKey();
+                return;
             }
 
-            float* refData = inLayer.data() + i * w * h;
-           
-            double mean = cv::mean(img)[0];
-            size_t nr = img.rows, nc = img.cols;
-            for (size_t r = 0; r < nr; ++r){
-                uchar* pt = img.ptr<uchar>(r);
-                for (size_t c = 0; c < nc; ++c)
-                    refData[r * nc + c] = pt[c] - mean;
-            } 
+            string wpath = "c:/C++/w.dat";
+            if (snet.loadAllWeightFromFile(wpath))
+                Console.WriteLine("Load weight ok path: " + wpath);
+            else
+                Console.WriteLine("Load weight err path: " + wpath);
 
-            float* tarData = targetLayer.data() + classCnt * i;
+          
+            sn.Tensor inLayer = new sn.Tensor(new sn.snLSize(w, h, 1, batchSz));
+            sn.Tensor targetLayer = new sn.Tensor(new sn.snLSize(classCnt, 1, 1, batchSz));
+            sn.Tensor outLayer = new sn.Tensor(new sn.snLSize(classCnt, 1, 1, batchSz));
+                  
+            float accuratSumm = 0;
+            for (int k = 0; k < 1000; ++k){
 
-            tarData[ndir] = 1;
+                targetLayer.reset();
+                Random rnd = new Random();
+
+                for (int i = 0; i < batchSz; ++i)
+                {
+
+                    // directory                   
+                    int ndir = rnd.Next(0, (int)classCnt);
+                    while (imgCntDir[ndir] == 0) ndir = rnd.Next(0, (int)classCnt);
+
+                    // image
+                    int nimg = rnd.Next(0, imgCntDir[ndir]);
+
+                    // read
+                    Bitmap img;
+                    string fn = imgName[ndir][nimg];
+                    if (images.ContainsKey(fn))
+                        img = images[fn];
+                    else
+                    {
+                        img = new Bitmap(fn);
+                        images.Add(fn, img);
+                    }
+
+                    unsafe
+                    {
+                        float* refData = inLayer.data() + i * w * h;
+                        int nr = img.Height, nc = img.Width;
+                        System.Drawing.Imaging.BitmapData bmd = img.LockBits(new Rectangle(0, 0, img.Width, img.Height),
+                            System.Drawing.Imaging.ImageLockMode.ReadWrite, img.PixelFormat);
+                        IntPtr pt = bmd.Scan0;
+                        for (int r = 0; r < nr; ++r)
+                        {
+                            for (int c = 0; c < nc; ++c)
+                            {
+                                refData[r * nc + c] = Marshal.ReadByte(pt);
+                                pt += 4;
+                            }
+                        }
+                        img.UnlockBits(bmd);
+
+                        float* tarData = targetLayer.data() + classCnt * i;
+                        tarData[ndir] = 1;
+                    }
+                }
+
+                // training
+                float accurat = 0;
+                snet.training(lr, inLayer, outLayer, targetLayer, ref accurat);
+                                
+                // calc error
+                int accCnt = 0;
+                unsafe
+                {
+                    float* targetData = targetLayer.data();
+                    float* outData = outLayer.data();
+                    int bsz = (int)batchSz;
+                    for (int i = 0; i < bsz; ++i)
+                    {
+                        float* refOutput = outData + i * classCnt;
+                         
+                        float maxval = refOutput[0];
+                        int maxOutInx = 0;
+                        for (int j = 1; j < classCnt; ++j){
+                            if (refOutput[j] > maxval){
+                                maxval = refOutput[j];
+                                maxOutInx = j;
+                            }
+                        }
+
+                        float* refTarget = targetData + i * classCnt;
+                       
+                        maxval = refTarget[0];
+                        int maxTargInx = 0;
+                        for (int j = 1; j < classCnt; ++j){
+                            if (refTarget[j] > maxval){
+                                maxval = refTarget[j];
+                                maxTargInx = j;
+                            }
+                        }
+
+                        if (maxTargInx == maxOutInx)
+                            ++accCnt;
+                    }
+                }
+
+                accuratSumm += (float)accCnt / batchSz;
+
+                Console.WriteLine(k.ToString() + " accurate " + (accuratSumm / (k + 1)).ToString() + " " +
+                    snet.getLastErrorStr());        
+            }
+
+            if (snet.saveAllWeightToFile(wpath))
+                Console.WriteLine("Save weight ok path: " + wpath);
+            else
+                Console.WriteLine("Save weight err path: " + wpath);
+
+            Console.ReadKey();
+            return;           
         }
-
-        // training
-        float accurat = 0;
-        snet.training(lr,
-            inLayer,
-            outLayer,
-            targetLayer,
-            accurat);
-
-        // calc error
-        sn::snFloat* targetData = targetLayer.data();
-        sn::snFloat* outData = outLayer.data();
-        size_t accCnt = 0, bsz = batchSz;
-        for (int i = 0; i < bsz; ++i){
-
-            float* refTarget = targetData + i * classCnt;
-            float* refOutput = outData + i * classCnt;
-
-            int maxOutInx = distance(refOutput, max_element(refOutput, refOutput + classCnt)),
-                maxTargInx = distance(refTarget, max_element(refTarget, refTarget + classCnt));
-
-            if (maxTargInx == maxOutInx)
-                ++accCnt;
-        }
-              
-        accuratSumm += (accCnt * 1.F) / bsz;
-
-        cout << k << " accurate " << accuratSumm / k << " " << snet.getLastErrorStr() << endl;        
-    }
-    
-    system("pause");
-    return 0;
+    }              
+            
 }
 
 ```
@@ -777,168 +810,201 @@ int main(int argc, char* argv[]){
 
 #### CIFAR-10
 ![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.png)
-```cpp
+```c_sharp
 
-#include <string>
-#include <iostream>
-#include <sstream>
-#include <cstdlib>
-#include <map>
-#include <filesystem>
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Runtime.InteropServices;
+using System.Drawing;
+using System.IO;
+using sn = SN_API;
 
-#include "../cpp/snNet.h"
-#include "../cpp/snTensor.h"
-#include "../cpp/snOperator.h"
+namespace Test
+{
+    class Program
+    {
+        static bool loadImage(string imgPath, uint classCnt, List<List<string>> imgName, List<int> imgCntDir)
+        {           
+            for (int i = 0; i < classCnt; ++i){
 
-#include "Lib/OpenCV_3.3.0/opencv2/core/core_c.h"
-#include "Lib/OpenCV_3.3.0/opencv2/core/core.hpp"
-#include "Lib/OpenCV_3.3.0/opencv2/imgproc/imgproc_c.h"
-#include "Lib/OpenCV_3.3.0/opencv2/imgproc/imgproc.hpp"
-#include "Lib/OpenCV_3.3.0/opencv2/highgui/highgui_c.h"
-#include "Lib/OpenCV_3.3.0/opencv2/highgui/highgui.hpp"
+                string dir = imgPath + i.ToString() + "/";
+                if (!Directory.Exists(dir)) continue;
 
-using namespace std;
-namespace sn = SN_API;
-
-bool loadImage(string& imgPath, int classCnt, vector<vector<string>>& imgName, vector<int>& imgCntDir, map<string, cv::Mat>& images){
-
-    for (int i = 0; i < classCnt; ++i){
-
-        namespace fs = std::tr2::sys;
-
-        if (!fs::exists(fs::path(imgPath + to_string(i) + "/"))) continue;
-
-        fs::directory_iterator it(imgPath + to_string(i) + "/"); int cnt = 0;
-        while (it != fs::directory_iterator()){
-
-            fs::path p = it->path();
-            if (fs::is_regular_file(p) && (p.extension() == ".png")){
-
-                imgName[i].push_back(p.filename());
-            }
-            ++it;
-            ++cnt; if (cnt > 1000) break;
-        }
-
-        imgCntDir[i] = cnt;
-    }
-
-    return true;
-}
-
-int main(int argc, char* argv[]){
-       
-    sn::Net snet;   
-    snet.addNode("Input", sn::Input(), "C1")
-        .addNode("C1", sn::Convolution(15, -1, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "C2")
-        .addNode("C2", sn::Convolution(15, 0, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "P1")
-        .addNode("P1", sn::Pooling(sn::calcMode::CUDA), "C3")
-     
-        .addNode("C3", sn::Convolution(25, -1, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "C4")
-        .addNode("C4", sn::Convolution(25, 0, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "P2")
-        .addNode("P2", sn::Pooling(sn::calcMode::CUDA), "C5")
-     
-        .addNode("C5", sn::Convolution(40, -1, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "C6")
-        .addNode("C6", sn::Convolution(40, 0, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "P3")
-        .addNode("P3", sn::Pooling(sn::calcMode::CUDA), "FC1")
-    
-        .addNode("FC1", sn::FullyConnected(2048, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "FC2")
-        .addNode("FC2", sn::FullyConnected(128, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "FC3")
-        .addNode("FC3", sn::FullyConnected(10, sn::calcMode::CUDA), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
-
-    string imgPath = "c://C++//skyNet//example//cifar10//images//";
-    
-    int batchSz = 100, classCnt = 10, w = 28, h = 28, d = 3; float lr = 0.001F;
-    vector<vector<string>> imgName(classCnt);
-    vector<int> imgCntDir(classCnt);
-    map<string, cv::Mat> images;
-       
-    if (!loadImage(imgPath, classCnt, imgName, imgCntDir, images)){
-        cout << "Error 'loadImage' path: " << imgPath << endl;
-        system("pause");
-        return -1;
-    }
-
-    sn::Tensor inLayer(sn::snLSize(w, h, d, batchSz));
-    sn::Tensor targetLayer(sn::snLSize(classCnt, 1, 1, batchSz));
-    sn::Tensor outLayer(sn::snLSize(classCnt, 1, 1, batchSz));
-       
-    size_t sum_metric = 0;
-    size_t num_inst = 0;
-    float accuratSumm = 0;
-    for (int k = 0; k < 1000; ++k){
-
-        targetLayer.clear();
-       
-        srand(clock());
-                
-        for (int i = 0; i < batchSz; ++i){
-
-            // directory
-            int ndir = rand() % classCnt;
-            while (imgCntDir[ndir] == 0) ndir = rand() % classCnt;
-
-            // image
-            int nimg = rand() % imgCntDir[ndir];
-
-            // read
-            cv::Mat img; string nm = imgName[ndir][nimg];
-            if (images.find(nm) != images.end())
-                img = images[nm];
-            else{
-                img = cv::imread(imgPath + to_string(ndir) + "/" + nm, CV_LOAD_IMAGE_UNCHANGED);
-                images[nm] = img;
-            }
-
-            float* refData = inLayer.data() + i * w * h * d;
-           
-            size_t nr = img.rows, nc = img.cols;
-            for (size_t r = 0; r < nr; ++r){
-                uchar* pt = img.ptr<uchar>(r);
-                for (size_t c = 0; c < nc * 3; c += 3){
-                    refData[r * nc + c] = pt[c];
-                    refData[r * nc + c + 1] = pt[c + 1];
-                    refData[r * nc + c + 2] = pt[c + 2];
+                imgName.Add(new List<string>());
+                string[] files = Directory.GetFiles(dir);
+                foreach (string s in files)
+                {
+                    imgName[i].Add(s);
                 }
-            } 
-
-            float* tarData = targetLayer.data() + classCnt * i;
-
-            tarData[ndir] = 1;
+                imgCntDir.Add(files.Count());
+            }
+            bool ok = imgCntDir.Count == classCnt;
+            foreach (int cnt in imgCntDir)
+                if (cnt == 0) ok = false;
+            
+            return ok;
         }
 
-        // training
-        float accurat = 0;
-        snet.training(lr,
-            inLayer,
-            outLayer,
-            targetLayer,
-            accurat);
+        static void Main(string[] args)
+        {           
+            sn.Net snet = new sn.Net();
 
-        // calc error
-        sn::snFloat* targetData = targetLayer.data();
-        sn::snFloat* outData = outLayer.data();
-        size_t accCnt = 0, bsz = batchSz;
-        for (int i = 0; i < bsz; ++i){
+            string ver = snet.versionLib();
+            Console.WriteLine("Version snlib " + ver);
+                   
+            snet.addNode("Input", new sn.Input(), "C1")
+                .addNode("C1", new sn.Convolution(15, -1, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "C2")
+                .addNode("C2", new sn.Convolution(15, 0, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "P1")
+                .addNode("P1", new sn.Pooling(sn.calcMode.type.CUDA), "C3")
 
-            float* refTarget = targetData + i * classCnt;
-            float* refOutput = outData + i * classCnt;
+                .addNode("C3", new sn.Convolution(25, -1, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "C4")
+                .addNode("C4", new sn.Convolution(25, 0, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "P2")
+                .addNode("P2", new sn.Pooling(sn.calcMode.type.CUDA), "C5")
 
-            int maxOutInx = distance(refOutput, max_element(refOutput, refOutput + classCnt)),
-                maxTargInx = distance(refTarget, max_element(refTarget, refTarget + classCnt));
+                .addNode("C5", new sn.Convolution(25, -1, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "C6")
+                .addNode("C6", new sn.Convolution(25, 0, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "P3")
+                .addNode("P3", new sn.Pooling(sn.calcMode.type.CUDA), "FC1")
 
-            if (maxTargInx == maxOutInx)
-                ++accCnt;
+                .addNode("FC1", new sn.FullyConnected(2048, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "FC2")
+                .addNode("FC2", new sn.FullyConnected(128, sn::calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "FC3")
+                .addNode("FC3", new sn.FullyConnected(10, sn::calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "LS")
+                .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
+
+            string imgPath = "c://C++//skyNet//example//cifar10//images//";
+
+                      
+            uint batchSz = 100, classCnt = 10, w = 32, h = 32, d = 3; float lr = 0.001F;
+            List<List<string>> imgName = new List<List<string>>();
+            List<int> imgCntDir = new List<int>(10);
+            Dictionary<string, Bitmap> images = new Dictionary<string, Bitmap>();
+
+            if (!loadImage(imgPath, classCnt, imgName, imgCntDir))
+            {
+               Console.WriteLine("Error 'loadImage' path: " + imgPath);
+                Console.ReadKey();
+                return;
+            }
+
+            string wpath = "c:/C++/w.dat";
+          //  if (snet.loadAllWeightFromFile(wpath))
+           //     Console.WriteLine("Load weight ok path: " + wpath);
+           // else
+           //     Console.WriteLine("Load weight err path: " + wpath);
+
+          
+            sn.Tensor inLayer = new sn.Tensor(new sn.snLSize(w, h, 3, batchSz));
+            sn.Tensor targetLayer = new sn.Tensor(new sn.snLSize(classCnt, 1, 1, batchSz));
+            sn.Tensor outLayer = new sn.Tensor(new sn.snLSize(classCnt, 1, 1, batchSz));
+                  
+            float accuratSumm = 0;
+            for (int k = 0; k < 1000; ++k){
+
+                targetLayer.reset();
+                Random rnd = new Random();
+
+                for (int i = 0; i < batchSz; ++i)
+                {
+
+                    // directory                   
+                    int ndir = rnd.Next(0, (int)classCnt);
+                    while (imgCntDir[ndir] == 0) ndir = rnd.Next(0, (int)classCnt);
+
+                    // image
+                    int nimg = rnd.Next(0, imgCntDir[ndir]);
+
+                    // read
+                    Bitmap img;
+                    string fn = imgName[ndir][nimg];
+                    if (images.ContainsKey(fn))
+                        img = images[fn];
+                    else
+                    {
+                        img = new Bitmap(fn);
+                        images.Add(fn, img);
+                    }
+
+                    unsafe
+                    {
+                        float* refData = inLayer.data() + i * w * h * d;
+                        int nr = img.Height, nc = img.Width;
+                        System.Drawing.Imaging.BitmapData bmd = img.LockBits(new Rectangle(0, 0, img.Width, img.Height),
+                            System.Drawing.Imaging.ImageLockMode.ReadWrite, img.PixelFormat);
+                        IntPtr pt = bmd.Scan0;
+                        for (int r = 0; r < nr; ++r)
+                        {
+                            for (int c = 0; c < nc * 3; c += 3)
+                            {
+                                refData[r * nc + c] = Marshal.ReadByte(pt);
+                                refData[r * nc + c + 1] = Marshal.ReadByte(pt + 1);
+                                refData[r * nc + c + 2] = Marshal.ReadByte(pt + 2);
+                                pt += 3;
+                            }
+                        }
+                        img.UnlockBits(bmd);
+
+                        float* tarData = targetLayer.data() + classCnt * i;
+                        tarData[ndir] = 1;
+                    }
+                }
+
+                // training
+                float accurat = 0;
+                snet.training(lr, inLayer, outLayer, targetLayer, ref accurat);
+                                
+                // calc error
+                int accCnt = 0;
+                unsafe
+                {
+                    float* targetData = targetLayer.data();
+                    float* outData = outLayer.data();
+                    int bsz = (int)batchSz;
+                    for (int i = 0; i < bsz; ++i)
+                    {
+                        float* refOutput = outData + i * classCnt;
+                         
+                        float maxval = refOutput[0];
+                        int maxOutInx = 0;
+                        for (int j = 1; j < classCnt; ++j){
+                            if (refOutput[j] > maxval){
+                                maxval = refOutput[j];
+                                maxOutInx = j;
+                            }
+                        }
+
+                        float* refTarget = targetData + i * classCnt;
+                       
+                        maxval = refTarget[0];
+                        int maxTargInx = 0;
+                        for (int j = 1; j < classCnt; ++j){
+                            if (refTarget[j] > maxval){
+                                maxval = refTarget[j];
+                                maxTargInx = j;
+                            }
+                        }
+
+                        if (maxTargInx == maxOutInx)
+                            ++accCnt;
+                    }
+                }
+
+                accuratSumm += (float)accCnt / batchSz;
+
+                Console.WriteLine(k.ToString() + " accurate " + (accuratSumm / (k + 1)).ToString() + " " +
+                    snet.getLastErrorStr());        
+            }
+
+            if (snet.saveAllWeightToFile(wpath))
+                Console.WriteLine("Save weight ok path: " + wpath);
+            else
+                Console.WriteLine("Save weight err path: " + wpath);
+
+            Console.ReadKey();
+            return;           
         }
-              
-        accuratSumm += (accCnt * 1.F) / bsz;
-
-        cout << k << " accurate " << accuratSumm / k << " " << snet.getLastErrorStr() << endl;        
-    }
-       
-    system("pause");
-    return 0;
+    }       
 }
 ```
 
