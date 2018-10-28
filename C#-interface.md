@@ -1,5 +1,5 @@
 The interface is available [here](https://github.com/Tyill/skynet/tree/master/c_sharp). 
-# **on development stage**
+
  * [Create net](#create-net)
  * [Training net](#training-net)
  * [Architecture of net](#architecture-of-net)
@@ -35,27 +35,32 @@ Examples of use
 Creating a Network Architecture
 
 ```c_sharp
+         /// <summary>
         /// create net
-        /// @param[in] jnNet - network architecture in JSON
-        /// @param[in] weightPath - path to file with weight
-        Net(const std::string& jnNet = "", const std::string& weightPath = ""){
+        /// </summary>
+        /// <param name="jnNet"> network architecture in JSON </param>
+        /// <param name="weightPath"> path to file with weight </param>
+        public Net(string jnNet = "", string weightPath = ""){
         
-            if (!jnNet.empty())
-                createNet(jnNet);
+            if (jnNet.Length > 0)
+                createNetJN(jnNet);
 
-            if (net_ && !weightPath.empty())
+            if ((net_ != null) && (weightPath.Length > 0))
                 loadAllWeightFromFile(weightPath);            
-        };
+        }
 ```
 
 Example: 
 ```c_sharp
-    Net snet;
+    sn.Net snet = new sn.Net();
     
-    snet.addNode("Input", sn::Input(), "FC1")
-        .addNode("FC1", sn::FullyConnected(125, sn::calcMode::CPU), "FC2")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+    snet.addNode("Input", new sn.Input(), "C1")
+                .addNode("C1", new sn.Convolution(15, 0, sn.calcMode.type.CUDA), "C2")
+                .addNode("C2", new sn.Convolution(15, 0, sn.calcMode.type.CUDA), "P1")
+                .addNode("P1", new sn.Pooling(sn.calcMode.type.CUDA), "FC1")
+                .addNode("FC1", new sn.FullyConnected(128, sn.calcMode.type.CUDA), "FC2")
+                .addNode("FC2", new sn.FullyConnected(10, sn::calcMode.type.CUDA), "LS")
+                .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
 ```
 
 #### Training net
@@ -66,33 +71,39 @@ You can train a network in two ways:
 
 Let's see the first option.
 ```c_sharp
-        /// training action - cycle forward-backward
-        /// @param[in] lr - lerning rate
-        /// @param[in] inTns - in tensor
-        /// @param[inout] outTns - out tensor
-        /// @param[in] targetTns - target tensor
-        /// @param[inout] outAccurate - accurate error
-        /// @return true - ok
-        bool training(snFloat lr, Tensor& inTns, Tensor& outTns, Tensor& targetTns, snFloat& outAccurate){
+          /// <summary>
+        /// cycle forward-backward
+        /// </summary>
+        /// <param name="lr"> lerning rate</param>
+        /// <param name="inTns"> in tensor</param>
+        /// <param name="outTns"> out tensor</param>
+        /// <param name="targetTns"> target tensor</param>
+        /// <param name="outAccurate"> accurate error</param>
+        /// <returns> true - ok</returns>
+        public bool training(float lr, Tensor inTns, Tensor outTns, Tensor targetTns, ref float outAccurate)
+        {
 
-            if (!net_ && !createNet()) return false;
+            if ((net_ == null) && !createNet()) return false;
 
-            return snTraining(net_, lr, inTns.size(), inTns.data(), 
-                outTns.size(), outTns.data(),
-                targetTns.data(), &outAccurate);
+            float accurate = 0;
+
+            bool ok = snTraining(net_, lr, inTns.size(), inTns.data(), 
+                outTns.size(), outTns.data(), targetTns.data(), &accurate);
+
+            outAccurate = accurate;
+
+            return ok;
         }
 ```
 Example: 
 ```c_sharp
+        // training
         float accurat = 0;
-        snet.training(lr,
-            sn::Tensor(sn::snLSize(w, h, d, batchSz), inLayer),
-            sn::Tensor(sn::snLSize(w1, h1, d, batchSz), outLayer),
-            sn::Tensor(sn::snLSize(w1, h1, d, batchSz), targetLayer),
-            accurat);
+        snet.training(lr, inLayer, outLayer, targetLayer, ref accurat);
 
         accuratSumm += accurat;     
-        cout << k << " metrix " << accuratSumm / k << " " << snet.getLastErrorStr() << endl;
+        Console.WriteLine(k.ToString() + " accurate " + (accuratSumm / (k + 1)).ToString() + " " +
+                    snet.getLastErrorStr()); 
 ```
 The function takes a batch of input data and the target result.<br/>
 Returns the result and the evaluation by a batch.
@@ -115,19 +126,23 @@ Accurate is calculated as:
 #### Architecture of net
 Getting network structure in Json.
 ```c_sharp
+        /// <summary>
         /// architecture of net in json
-        /// @return jn arch
-        std::string getArchitecNetJN(){
+        /// </summary>
+        /// <returns> jn arch</returns>
+        public string getArchitecNetJN(){
 
-            if (!net_ && !createNet()) return "";
+            if ((net_ == null) && !createNet()) return "";
 
-            char* arch = nullptr;
-            snGetArchitecNet(net_, &arch);
-            
-            std::string ret = arch;
+            char* arch = null;
+            bool ok = snGetArchitecNet(net_, &arch);
 
-            snFreeResources(0, arch);
+            string ret = "";
+            if (ok){
+                ret = Marshal.PtrToStringAnsi((IntPtr)arch);
 
+                snFreeResources(null, arch);
+            }
             return ret;
         }
 ```
@@ -135,82 +150,105 @@ Getting network structure in Json.
 #### Save and load weight of layer
 
 ```c_sharp
+        /// <summary>
         /// save all weight's in file
-        /// @param[in] path - file path
-        /// @return true - ok
-        bool saveAllWeightToFile(const std::string& path){
+        /// </summary>
+        /// <param name="path"> file path</param>
+        /// <returns> true - ok</returns>
+        public bool saveAllWeightToFile(string path)
+        {
 
-            if (!net_) return false;
+            if (net_ == null) return false;
 
-            return snSaveAllWeightToFile(net_, path.c_str());
+            IntPtr cpath = Marshal.StringToHGlobalAnsi(path);
+
+            bool ok = snSaveAllWeightToFile(net_, cpath);
+
+            Marshal.FreeHGlobal(cpath);
+
+            return ok;
         }
 
+        /// <summary>
         /// load all weight's from file
-        /// @param[in] path - file path
-        /// @return true - ok
-        bool loadAllWeightFromFile(const std::string& path){
+        /// </summary>
+        /// <param name="path">file path</param>
+        /// <returns>true - ok</returns>
+        public bool loadAllWeightFromFile(string path){
 
-            if (!net_ && !createNet()) return false;
+            if ((net_ == null) && !createNet()) return false;
 
-            return snLoadAllWeightFromFile(net_, path.c_str());
+            IntPtr cpath = Marshal.StringToHGlobalAnsi(path);
+
+            bool ok = snLoadAllWeightFromFile(net_, cpath); 
+
+            Marshal.FreeHGlobal(cpath);
+
+            return ok;
         }
 ```
 
 #### Set and get params of layer
 
 ```c_sharp
+        /// <summary>
         /// add node (layer)
-        /// @param[in] name - name node in architecture of net
-        /// @param[in] nd - tensor node
-        /// @param[in] nextNodes - next nodes through a space
-        /// @return ref Net
-        template<typename T> 
-        Net& addNode(const std::string& name, T& nd, const std::string& nextNodes){
-                        
-            nodes_.push_back(node{ name, nd.name(), nd.getParamsJn(), nextNodes });
+        /// </summary>
+        /// <typeparam name="T"> operator type </typeparam>
+        /// <param name="name"> name node in architecture of net</param>
+        /// <param name="nd"> tensor node</param>
+        /// <param name="nextNodes"> next nodes through a space</param>
+        /// <returns>ref Net</returns>
+        public Net addNode<T>(string name, T nd, string nextNodes){
+
+            nodes_.Add(new node(name, ((IOperator)nd).name(), ((IOperator)nd).getParamsJn(), nextNodes));
             
-            return *this;
+            return this;
         }
 
+        /// <summary>
         /// update param node (layer)
-        /// @param[in] name - name node in architecture of net
-        /// @param[in] nd - tensor node
-        /// @return true - ok
-        template<typename T>
-        bool updateNode(const std::string& name, const T& nd){
+        /// </summary>
+        /// <typeparam name="T"> operator type</typeparam>
+        /// <param name="name"> name node in architecture of net</param>
+        /// <param name="nd"> tensor node</param>
+        /// <returns> true ok</returns>
+        public bool updateNode<T>(string name, T nd)
+        {
 
             bool ok = false;
-            if (net_)
-                ok = snSetParamNode(net_, name.c_str(), nd.getParamsJn());
-        .......
+            if (net_ != null){
+            .......
+        }
 
+        /// <summary>
         /// get output of node
-        /// @param[in] name - name node in architecture of net
-        /// @param[out] output - output tensor
-        /// @return true - ok
-        bool getOutputNode(const std::string& name, Tensor& output){
+        /// </summary>
+        /// <param name="name"> name node in architecture of net</param>
+        /// <param name="output"> output tensor</param>
+        /// <returns> true - ok</returns>
+        public bool getOutputNode(string name, ref Tensor output)
+        {
 
-            if (!net_) return false;
-        .......
-         
+            if (net_ == null) return false;
+            .......
+        }          
 ```
 
 #### Monitoring gradients and weights
 
-You can specify your own callback function, and insert your 'UserLayer' node after the node of interest.
-
 ```c_sharp
-        /// add user callback
-        /// @param[in] name - name userCBack in architecture of net
-        /// @param[in] cback - call back function
-        /// @param[in] udata - aux data
-        /// @return true - ok
-        bool addUserCBack(const std::string& name, snUserCBack cback, snUData udata){
+        /// <summary>
+        /// get weight of node
+        /// </summary>
+        /// <param name="name"> name node in architecture of net</param>
+        /// <param name="outWeight"> weight tensor</param>
+        /// <returns> true - ok</returns>
+        public bool getWeightNode(string name, ref Tensor outWeight)
+        {
 
-            if (net_)
-                snAddUserCallBack(net_, name.c_str(), cback, udata);
-            else
-                ucb_.push_back(uCBack{ name, cback, udata });
+            if (net_ == null) return false;
+            ...............
         }
 ```
 
@@ -221,7 +259,7 @@ The input node receives the user data, and transmits further along the chain.<br
    
     Net snet;
     
-    snet.addNode("Input", sn::Input(), "FC2")
+    snet.addNode("Input", new sn.Input(), "FC2")
   ....    
 ```
 
@@ -235,11 +273,11 @@ Example:
    
     Net snet;
     
-    snet.addNode("Input", sn::Input(), "FC1")
-        .addNode("FC1", sn::FullyConnected(125, sn::calcMode::CPU), "FC2")
+    snet.addNode("Input", new sn.Input(), "FC1")
+        .addNode("FC1", new sn.FullyConnected(125, sn.calcMode.type.CPU), "FC2")
         .
         .
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+        .addNode("LS", sn::LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
 ```
 
 #### FullyConnected
@@ -249,7 +287,7 @@ Example:
     /// <summary>
     ///  Fully connected layer
     /// </summary>
-    public class FullyConnected
+    public class FullyConnected : IOperator
     {
         public uint kernel;                                        ///< Number of hidden neurons. !Required parameter [0..)
         public active act = new active(active.type.relu);          ///< Activation function type. Optional parameter
@@ -263,7 +301,7 @@ Example:
         public weightInit wini = new weightInit(weightInit.type.he); ///< Type of initialization of weights. Optional parameter
         public float decayMomentDW = 0.9F;                         ///< Optimizer of weights moment change. Optional parameter [0..1.F]
         public float decayMomentWGr = 0.99F;                       ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
-        public float lmbRegular = 0.001F;                          ///< Optimizer of weights l2Norm. Optional parameter [0..1.F]
+        public float lmbRegular = 0.000F;                          ///< Optimizer of weights l2Norm. Optional parameter [0..1.F]
         public float batchNormLr = 0.001F;                         ///< Learning rate for batch norm coef. Optional parameter [0..)
         
         .... 
@@ -408,14 +446,12 @@ Example:
 
 ```c_sharp
    
-    Net snet;
-    
-    snet.addNode("Input", sn::Input(), "SW")
-        .addNode("SW", sn::Switch(), "FC1 FC2")
-        .addNode("FC1", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
-        .addNode("Sum", sn::Summator(), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+    snet.addNode("Input", new sn.Input(), "SW")
+        .addNode("SW", new sn.Switch(), "FC1 FC2")
+        .addNode("FC1", new sn.FullyConnected(10, sn.calcMode.type.CPU), "Sum")
+        .addNode("FC2", new sn.FullyConnected(10, sn.calcMode.type.CPU), "Sum")
+        .addNode("Sum", new sn.Summator(), "LS")
+        .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
 ```
 
 #### Lock
@@ -443,17 +479,14 @@ It is designed for the ability to dynamically disconnect the parallel branches o
 Example: 
 
 ```c_sharp
-    namespace sn = SN_API;
-
-    sn::Net snet;
-    
-    snet.addNode("Input", sn::Input(), "SW")
-        .addNode("SW", sn::Switch(), "FC1 FC2")
-        .addNode("FC1", sn::FullyConnected(10, sn::calcMode::CPU), "LC")
-        .addNode("LC", sn::Lock(sn::lockType::unlock), "Sum")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
-        .addNode("Sum", sn::Summator(), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+       
+    snet.addNode("Input", new sn.Input(), "SW")
+        .addNode("SW", new sn.Switch(), "FC1 FC2")
+        .addNode("FC1", new sn.FullyConnected(10, sn.calcMode.type.CPU), "LC")
+        .addNode("LC", new sn.Lock(sn.lockType.unlock), "Sum")
+        .addNode("FC2", new sn.FullyConnected(10, sn.calcMode.type.CPU), "Sum")
+        .addNode("Sum", new sn.Summator(), "LS")
+        .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
 ```
 
 #### Summator
@@ -483,14 +516,12 @@ Example:
 
 ```c_sharp
 namespace sn = SN_API;
-
-    sn::Net snet;
     
-    snet.addNode("Input", sn::Input(), "FC1 FC2")
-        .addNode("FC1", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
-        .addNode("Sum", sn::Summator(), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+    snet.addNode("Input", new sn.Input(), "FC1 FC2")
+        .addNode("FC1", new sn.FullyConnected(10, sn.calcMode.type.CPU), "Sum")
+        .addNode("FC2", new sn.FullyConnected(10, sn.calcMode.type.CPU), "Sum")
+        .addNode("Sum", new sn.Summator(), "LS")
+        .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
 ```
 #### Crop
 
@@ -530,20 +561,17 @@ The operator connects the channels with multiple layers.<br/>
 Example: 
 
 ```c_sharp
-    namespace sn = SN_API;
+   
+    snet.addNode("Input", new sn.Input(), "C1 C2")
 
-    sn::Net snet;
-    
-    snet.addNode("Input", sn::Input(), "C1 C2")
+        .addNode("C1", new sn.Convolution(20, sn::calcMode.type.CPU), "R1")
+        .addNode("R1", new sn.Resize(sn.diap(0 20), sn.diap(0 20), "Conc")
 
-        .addNode("C1", sn::Convolution(20, sn::calcMode::CPU), "R1")
-        .addNode("R1", sn::Resize(sn::diap(0 20), sn::diap(0 20), "Conc")
+        .addNode("C2", new sn.Convolution(20, sncalcMode.type.CPU), "R2")
+        .addNode("R2", new sn.Resize(sn.diap(0 20), sn.diap(20 40)), "Conc")
 
-        .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "R2")
-        .addNode("R2", sn::Resize(sn::diap(0 20), sn::diap(20 40)), "Conc")
-
-        .addNode("Conc", sn::Concat("R1 R2"), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+        .addNode("Conc", new sn.Concat("R1 R2"), "LS")
+        .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
 ```
 
 
@@ -586,39 +614,8 @@ Example:
 ```
 
 #### UserLayer
+not implemented
 
-Custom layer.<br/>
-CallBack is set by the user, the 'net.addUserCBack' function
-
-```c_sharp
-    /// <summary>
-    /// Custom layer
-    /// </summary>
-    public class UserLayer{
-              
-        public string cbackName;
-
-        public UserLayer(string cbackName_)
-        {
-            cbackName = cbackName_;
-        }
-```
-
-Example: 
-
-```c_sharp
-    namespace sn = SN_API;
-
-    sn::Net snet;
-
-    net.addUserCBack("myLayer", myLayer, 0);
-    
-    snet.addNode("Input", sn::Input(), "C1 C2")
-        .addNode("C1", sn::Convolution(20, sn::calcMode::CPU), "UL")
-        .addNode("UL", sn::UserLayer("myLayer"), "C2")
-        .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "LS")
-        .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
-```
 
 #### MNIST
 ![](https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg)
