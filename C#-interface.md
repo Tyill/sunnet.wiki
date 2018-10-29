@@ -34,7 +34,7 @@ Examples of use
 
 Creating a Network Architecture
 
-```c_sharp
+```csharp
          /// <summary>
         /// create net
         /// </summary>
