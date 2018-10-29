@@ -70,7 +70,7 @@ You can train a network in two ways:
 * and by the standard way: forwarding the function 'snForward', calculating your own error, passing back the function 'snBackward'.
 
 Let's see the first option.
-```c_sharp
+```csharp
           /// <summary>
         /// cycle forward-backward
         /// </summary>
@@ -96,7 +96,7 @@ Let's see the first option.
         }
 ```
 Example: 
-```c_sharp
+```csharp
         // training
         float accurat = 0;
         snet.training(lr, inLayer, outLayer, targetLayer, ref accurat);
@@ -125,7 +125,7 @@ Accurate is calculated as:
 
 #### Architecture of net
 Getting network structure in Json.
-```c_sharp
+```csharp
         /// <summary>
         /// architecture of net in json
         /// </summary>
@@ -149,7 +149,7 @@ Getting network structure in Json.
 
 #### Save and load weight of layer
 
-```c_sharp
+```csharp
         /// <summary>
         /// save all weight's in file
         /// </summary>
@@ -190,7 +190,7 @@ Getting network structure in Json.
 
 #### Set and get params of layer
 
-```c_sharp
+```csharp
         /// <summary>
         /// add node (layer)
         /// </summary>
@@ -237,7 +237,7 @@ Getting network structure in Json.
 
 #### Monitoring gradients and weights
 
-```c_sharp
+```csharp
         /// <summary>
         /// get weight of node
         /// </summary>
@@ -255,7 +255,7 @@ Getting network structure in Json.
 #### Input
 The input node receives the user data, and transmits further along the chain.<br/>
 
-```c_sharp
+```csharp
    
     Net snet;
     
@@ -269,7 +269,7 @@ The interface is not implemented as unnecessary.<br/>
 For the last node, the next one is set as "Output".
 
 Example: 
-```c_sharp
+```csharp
    
     Net snet;
     
@@ -282,7 +282,7 @@ Example:
 
 #### FullyConnected
 
-```c_sharp
+```csharp
    
     /// <summary>
     ///  Fully connected layer
@@ -311,7 +311,7 @@ The default parameters are specified.
 
 #### Convolution
 
-```c_sharp
+```csharp
    
     /// <summary>
     /// Convolution layer
@@ -344,7 +344,7 @@ The default parameters are specified.
 
 #### Deconvolution
 
-```c_sharp
+```csharp
    
    /// <summary>
     /// Deconvolution layer
@@ -376,7 +376,7 @@ The default parameters are specified.
 
 #### Pooling
 
-```c_sharp
+```csharp
     
     /// <summary>
     ///  Pooling layer
@@ -404,7 +404,7 @@ Depending on the network task being solved, supports the following types of erro
  * "regressionMSE" - regression of a function with least-squares estimation<br/>
  * "userLoss" - user operator<br/>
 
-```c_sharp
+```csharp
    
     /// <summary>
     /// Error function calculation layer
@@ -424,7 +424,7 @@ Operator for transferring data to several nodes at once.<br/>
 In the process, you can change the way out - function net.updateNode().<br/>
 Data can only be received from one node.<br/>
 
-```c_sharp
+```csharp
     
     /// <summary>
     /// Operator for transferring data to several nodes at once.
@@ -444,7 +444,7 @@ Data can only be received from one node.<br/>
 
 Example: 
 
-```c_sharp
+```csharp
    
     snet.addNode("Input", new sn.Input(), "SW")
         .addNode("SW", new sn.Switch(), "FC1 FC2")
@@ -460,7 +460,7 @@ Operator to block further calculation at the current location.<br/>
 In the process, you can change the way out - function net.updateNode().<br/>
 It is designed for the ability to dynamically disconnect the parallel branches of the network during operation.
 
-```c_sharp
+```csharp
    
     /// <summary>
     /// Operator to block further calculation at the current location.
@@ -478,7 +478,7 @@ It is designed for the ability to dynamically disconnect the parallel branches o
 ```
 Example: 
 
-```c_sharp
+```csharp
        
     snet.addNode("Input", new sn.Input(), "SW")
         .addNode("SW", new sn.Switch(), "FC1 FC2")
@@ -495,7 +495,7 @@ The operator is designed to combine the values of two layers.<br/>
 The consolidation can be performed by the following options: "summ", "diff", "mean".<br/>
 **The dimensions of the input layers must be the same.**
 
-```c_sharp
+```csharp
 
     /// <summary>
     ///  The operator is designed to combine the values of two layers.
@@ -514,7 +514,7 @@ The consolidation can be performed by the following options: "summ", "diff", "me
 ```
 Example: 
 
-```c_sharp
+```csharp
 namespace sn = SN_API;
     
     snet.addNode("Input", new sn.Input(), "FC1 FC2")
@@ -527,7 +527,7 @@ namespace sn = SN_API;
 
 ROI clipping in each image of each channel.<br/>
 
-```c_sharp
+```csharp
     /// <summary>
     /// ROI clipping in each image of each channel
     /// </summary>
@@ -545,7 +545,7 @@ ROI clipping in each image of each channel.<br/>
 
 The operator connects the channels with multiple layers.<br/>
 
-```c_sharp
+```csharp
     /// <summary>
     ///  The operator connects the channels with multiple layers
     /// </summary>
@@ -560,7 +560,7 @@ The operator connects the channels with multiple layers.<br/>
 ```
 Example: 
 
-```c_sharp
+```csharp
    
     snet.addNode("Input", new sn.Input(), "C1 C2")
 
@@ -580,7 +580,7 @@ Example:
 Change the number of channels.<br/>
 Works in conjunction with "Concat".<br/>
 
-```c_sharp
+```csharp
     /// <summary>
     ///  Change the number of channels
     /// </summary>
@@ -596,7 +596,7 @@ Works in conjunction with "Concat".<br/>
 ```
 Example: 
 
-```c_sharp
+```csharp
     namespace sn = SN_API;
 
     sn::Net snet;
@@ -619,7 +619,7 @@ not implemented
 
 #### MNIST
 ![](https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg)
-```c_sharp
+```csharp
 
 using System;
 using System.Collections.Generic;
@@ -810,7 +810,7 @@ namespace Test
 
 #### CIFAR-10
 ![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.png)
-```c_sharp
+```csharp
 
 using System;
 using System.Collections.Generic;
@@ -1011,7 +1011,7 @@ namespace Test
 
 #### UNET-tiny
 ![](https://github.com/Tyill/skynet/blob/master/example/unet/unet.png)
-```c_sharp
+```csharp
 
 using System;
 using System.Collections.Generic;
