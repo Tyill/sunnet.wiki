@@ -51,7 +51,7 @@ Creating a Network Architecture
 ```
 
 Example: 
-```c_sharp
+```csharp
     sn.Net snet = new sn.Net();
     
     snet.addNode("Input", new sn.Input(), "C1")
