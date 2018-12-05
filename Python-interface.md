@@ -403,15 +403,13 @@ Depending on the network task being solved, supports the following types of erro
  * "userLoss" - user operator<br/>
 
 ```python
- class Lock():
-  
+ class LossFunction():
+    '''Error function calculation layer'''
+
     _params = {
-        'state':lockType.unlock.value   # Blocking activity. Optional parameter
+        'loss': lossType.softMaxToCrossEntropy.value,
+        'cbackName': ''    # for user cback
     }
-
-    def __init__(self, lock):
-        self._params['state'] = lock.value
-
 ```
 #### Switch
 
