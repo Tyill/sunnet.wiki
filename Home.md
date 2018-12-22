@@ -107,6 +107,11 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C++](CPP-interface#resize)
 &nbsp; &nbsp; [C#](C%23-interface#resize)
 &nbsp; &nbsp; [Python](Python-interface#resize)
+   * BatchNorm
+&nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#batchnorm)
+&nbsp; &nbsp; [C++](CPP-interface#batchnorm)
+&nbsp; &nbsp; [C#](C%23-interface#batchnorm)
+&nbsp; &nbsp; [Python](Python-interface#batchnorm)
    * UserLayer
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#userlayer)
 &nbsp; &nbsp; [C++](CPP-interface#userlayer)
