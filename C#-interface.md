@@ -21,6 +21,7 @@ Operators
  * [Crop](#crop)
  * [Concat](#concat)
  * [Resize](#resize)
+ * [BatchNorm](#batchnorm)
  * [UserLayer](#userlayer)
 
 Examples of use 
@@ -611,6 +612,22 @@ Example:
 
         .addNode("Conc", new sn.Concat("R1 R2"), "LS")
         .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
+```
+
+#### BatchNorm
+
+```csharp
+    /// <summary>
+    /// Batch norm
+    /// </summary>
+    public class BatchNormLayer : IOperator
+    {
+        public batchNormType bnorm = new batchNormType(batchNormType.type.byChannels); ///< Type of batch norm. Optional parameter
+       
+        public BatchNormLayer(batchNormType bnorm_)
+        {
+            bnorm = bnorm_;
+        }
 ```
 
 #### UserLayer
