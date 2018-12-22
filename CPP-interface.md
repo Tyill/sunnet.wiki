@@ -21,6 +21,7 @@ Operators
  * [Crop](#crop)
  * [Concat](#concat)
  * [Resize](#resize)
+ * [BatchNorm](#batchnorm)
  * [UserLayer](#userlayer)
 
 Examples of use 
@@ -560,6 +561,21 @@ Example:
 
         .addNode("Conc", sn::Concat("R1 R2"), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+```
+
+#### BatchNorm
+
+```cpp
+    /*
+    Batch norm
+    */
+    class BatchNormLayer{
+
+    public:
+
+        batchNormType bnType;
+
+        BatchNormLayer(batchNormType bnType_) : bnType(bnType_){};
 ```
 
 #### UserLayer
