@@ -21,6 +21,7 @@ Operators
  * [Crop](#crop)
  * [Concat](#concat)
  * [Resize](#resize)
+ * [BatchNorm](#batchnorm)
  * [UserLayer](#userlayer)
 
 Examples of use 
@@ -764,6 +765,16 @@ stringstream ss;
         "\"PrevNode\":\"CT\""
         "},"
   "}"
+```
+
+#### BatchNorm
+
+```
+"OperatorName":"BatchNorm",
+"OperatorParams":{
+ "bnType: "postActive"     postActive/beforeActive for Convolution layer,
+                           byChannels/byLayer for BatchNorm layer
+}     
 ```
 
 #### UserLayer
