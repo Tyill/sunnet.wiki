@@ -21,6 +21,7 @@ Operators
  * [Crop](#crop)
  * [Concat](#concat)
  * [Resize](#resize)
+ * [BatchNorm](#batchnorm)
  * [UserLayer](#userlayer)
 
 Examples of use 
@@ -582,6 +583,19 @@ Example:
 
         .addNode('Conc', snOperator.Concat('R1 R2'), 'LS')
         .addNode('LS', snOperator.LossFunction(snType.lossType.softMaxToCrossEntropy), 'Output');
+```
+
+#### BatchNorm
+
+```python
+class BatchNormLayer():
+    '''
+    Batch norm
+    '''
+
+    _params = {
+        'bnType': batchNormType.byChannels.value,  # Type of batch norm. Optional parameter
+    }
 ```
 
 #### UserLayer
