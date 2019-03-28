@@ -21,6 +21,7 @@ Operators
  * [Crop](#crop)
  * [Concat](#concat)
  * [Resize](#resize)
+ * [Activation](#activation)
  * [BatchNorm](#batchnorm)
  * [UserLayer](#userlayer)
 
@@ -583,6 +584,26 @@ Example:
 
         .addNode('Conc', snOperator.Concat('R1 R2'), 'LS')
         .addNode('LS', snOperator.LossFunction(snType.lossType.softMaxToCrossEntropy), 'Output');
+```
+
+
+#### Activation
+
+Activation function operator.<br/>
+
+```python
+ 
+class Activation():
+    '''
+    The operator is activation function type.
+    '''
+
+    _params = {
+        'active': active.relu.value
+    }
+
+    def __init__(self, act=active.relu):
+        self._params['active'] = act.value
 ```
 
 #### BatchNorm
