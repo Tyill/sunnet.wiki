@@ -21,6 +21,7 @@ Operators
  * [Crop](#crop)
  * [Concat](#concat)
  * [Resize](#resize)
+ * [Activation](#activation)
  * [BatchNorm](#batchnorm)
  * [UserLayer](#userlayer)
 
@@ -612,6 +613,25 @@ Example:
 
         .addNode("Conc", new sn.Concat("R1 R2"), "LS")
         .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
+```
+
+#### Activation
+
+Activation function operator.<br/>
+
+```csharp
+    /// <summary>
+    /// Activation function
+    /// </summary>
+    public class Activation : IOperator
+    {
+
+        public active act = new active(active.type.relu);          ///< Activation function type. Optional parameter
+
+        public Activation(active act_)
+        {
+            act = act_;
+        }
 ```
 
 #### BatchNorm
