@@ -523,9 +523,10 @@ The default parameters are specified.
 "OperatorName":"Pooling",
 "OperatorParams":{
  "kernel":"2",           Square Mask Size. Optional parameter (> 0) 
+ "stride":"2",           Mask movement step. Optional parameter (> 0)
  "pool":"max",           Operator Type: "max" or "avg". Optional parameter 
  "mode":"CPU"            Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
- "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
+ "gpuClearMem:0"         Clear memory GPU. Optional parameter [0/1]
  }        
 ```
 The default parameters are specified.<br/> 
