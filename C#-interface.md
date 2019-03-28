@@ -387,6 +387,7 @@ The default parameters are specified.
     {
 
         public uint kernel = 2;              ///< Square Mask Size. Optional parameter (> 0) 
+        public uint stride = 2;              ///< Mask movement step. Optional parameter(> 0)
         public pooling pool = new pooling(pooling.type.max);    ///< Operator Type. Optional parameter 
         public calcMode mode = new calcMode(calcMode.type.CPU); ///< Сalculation mode. Optional parameter           
         public uint gpuDeviceId = 0;         ///< GPU Id. Optional parameter
