@@ -21,6 +21,7 @@ Operators
  * [Crop](#crop)
  * [Concat](#concat)
  * [Resize](#resize)
+ * [Activation](#activation)
  * [BatchNorm](#batchnorm)
  * [UserLayer](#userlayer)
 
@@ -561,6 +562,23 @@ Example:
 
         .addNode("Conc", sn::Concat("R1 R2"), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+```
+
+#### Activation
+
+Activation function operator.<br/>
+
+```cpp
+    /*
+    Activation function operator
+    */
+    class Activation{
+
+    public:
+
+        active act = active::relu;                 ///< Activation function type. Optional parameter
+
+        Activation(const active& act_) : act(act_){};
 ```
 
 #### BatchNorm
