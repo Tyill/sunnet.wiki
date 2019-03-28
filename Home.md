@@ -107,6 +107,11 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C++](CPP-interface#resize)
 &nbsp; &nbsp; [C#](C%23-interface#resize)
 &nbsp; &nbsp; [Python](Python-interface#resize)
+   * Activation
+&nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#activation)
+&nbsp; &nbsp; [C++](CPP-interface#activation)
+&nbsp; &nbsp; [C#](C%23-interface#activation)
+&nbsp; &nbsp; [Python](Python-interface#activation)
    * BatchNorm
 &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;[C native](C-native-interface#batchnorm)
 &nbsp; &nbsp; [C++](CPP-interface#batchnorm)
