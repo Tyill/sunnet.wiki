@@ -355,6 +355,7 @@ The default parameters are specified.
     public:
             
         uint32_t kernel = 2;              ///< Square Mask Size. Optional parameter (> 0) 
+        uint32_t stride = 2;              ///< Mask movement step. Optional parameter(> 0)
         poolType pool = poolType::max;    ///< Operator Type. Optional parameter 
         calcMode mode = calcMode::CPU;    ///< Сalculation mode. Optional parameter           
         uint32_t gpuDeviceId = 0;         ///< GPU Id
