@@ -21,6 +21,7 @@ Operators
  * [Crop](#crop)
  * [Concat](#concat)
  * [Resize](#resize)
+ * [Activation](#activation)
  * [BatchNorm](#batchnorm)
  * [UserLayer](#userlayer)
 
@@ -765,6 +766,17 @@ stringstream ss;
         "\"PrevNode\":\"CT\""
         "},"
   "}"
+```
+
+#### Activation
+
+Activation function operator.<br/>
+
+```
+"OperatorName":"Activation",
+"OperatorParams":{
+   "active":"relu"        Activation function type. Optional parameter: relu, sigmoid, leakyRelu, elu, none
+}     
 ```
 
 #### BatchNorm
