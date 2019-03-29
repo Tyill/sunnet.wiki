@@ -487,6 +487,7 @@ The default parameters are specified.
  "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
  "gpuDeviceId":"0"        GPU Id. Optional parameter 
  "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
+ "checkPadding:0"         Check correct padding and size of mask. Optional parameter [0/1]
  }        
 ```
 The default parameters are specified.
