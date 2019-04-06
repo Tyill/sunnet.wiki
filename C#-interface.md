@@ -291,7 +291,7 @@ Example:
     /// </summary>
     public class FullyConnected : IOperator
     {
-        public uint kernel;                                        ///< Number of hidden neurons. !Required parameter [0..)
+        public uint units;                                         ///< Number of out neurons. !Required parameter [0..)
         public active act = new active(active.type.relu);          ///< Activation function type. Optional parameter
         public optimizer opt = new optimizer(optimizer.type.adam); ///< Optimizer of weights. Optional parameter
         public float dropOut = 0.0f;                               ///< Random disconnection of neurons. Optional parameter [0..1.F]
@@ -300,6 +300,7 @@ Example:
         public uint gpuDeviceId = 0;                               ///< GPU Id. Optional parameter
         public bool gpuClearMem = false;                           ///< Clear memory GPU. Optional parameter
         public bool freeze = false;                                ///< Do not change weights. Optional parameter
+        public bool useBias= true;                                 ///< +bias. Optional parameter
         public weightInit wini = new weightInit(weightInit.type.he); ///< Type of initialization of weights. Optional parameter
         public float decayMomentDW = 0.9F;                         ///< Optimizer of weights moment change. Optional parameter [0..1.F]
         public float decayMomentWGr = 0.99F;                       ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
@@ -320,7 +321,7 @@ The default parameters are specified.
     /// </summary>
     public class Convolution{
                    
-        public uint kernel;                           ///< Number of output layers. !Required parameter [0..)
+        public uint filters;                          ///< Number of output layers. !Required parameter [0..)
         public active act = new active(active.type.relu);          ///< Activation function type. Optional parameter
         public optimizer opt = new optimizer(optimizer.type.adam); ///< Optimizer of weights. Optional parameter
         public float dropOut = 0.0f;                  ///< Random disconnection of neurons. Optional parameter [0..1.F]
@@ -334,6 +335,7 @@ The default parameters are specified.
         public uint gpuDeviceId = 0;                  ///< GPU Id. Optional parameter
         public bool gpuClearMem = false;              ///< Clear memory GPU. Optional parameter
         public bool freeze = false;                   ///< Do not change weights. Optional parameter
+        public bool useBias= true;                    ///< +bias. Optional parameter
         public weightInit wini = new weightInit(weightInit.type.he);   ///< Type of initialization of weights. Optional parameter
         public float decayMomentDW = 0.9F;            ///< Optimizer of weights moment change. Optional parameter [0..1.F]
         public float decayMomentWGr = 0.99F;          ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
