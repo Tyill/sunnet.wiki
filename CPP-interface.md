@@ -323,7 +323,7 @@ The default parameters are specified.
 
     public:
 
-        uint32_t kernel;                           ///< Number of output layers. !Required parameter [0..)
+        uint32_t filters;                          ///< Number of output layers. !Required parameter [0..)
         active act = active::relu;                 ///< Activation function type. Optional parameter
         optimizer opt = optimizer::adam;           ///< Optimizer of weights. Optional parameter
         snFloat dropOut = 0.0;                     ///< Random disconnection of neurons. Optional parameter [0..1.F]
@@ -341,7 +341,7 @@ The default parameters are specified.
         snFloat lmbRegular = 0.001;                ///< Optimizer of weights l2Norm. Optional parameter [0..1.F]
         snFloat batchNormLr = 0.001;               ///< Learning rate for batch norm coef. Optional parameter [0..)
         
-        Deconvolution(uint32_t kernel_,
+        Deconvolution(uint32_t filters_,
             active act_ = active::relu,
             optimizer opt_ = optimizer::adam,
         .....
