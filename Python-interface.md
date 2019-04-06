@@ -282,7 +282,7 @@ net.addNode('In', snOperator.Input(), 'C1') \
     '''Fully connected layer'''
 
     _params = {
-    'kernel' : '0',                          # Number of hidden neurons. !Required parameter [0..)
+    'units' : '0',                           # Number of out neurons. !Required parameter [0..)
     'active' : active.relu.value,            # Activation function type. Optional parameter
     'optimizer' : optimizer.adam.value,      # Optimizer of weights. Optional parameter
     'dropOut' : '0',                         # Random disconnection of neurons. Optional parameter [0..1.F]
@@ -291,6 +291,7 @@ net.addNode('In', snOperator.Input(), 'C1') \
     'gpuDeviceId' : '0',                     # GPU Id. Optional parameter
     'gpuClearMem' : '0',                     # Clear memory GPU. Optional parameter
     'freeze' :'0',                           # Do not change weights. Optional parameter
+    'useBias' :'1',                          # +bias. Optional parameter
     'weightInit' : weightInit.he.value,      # Type of initialization of weights. Optional parameter
     'decayMomentDW' : '0.9',                 # Optimizer of weights moment change. Optional parameter [0..1.F]
     'decayMomentWGr' : '0.99',               # Optimizer of weights moment change of prev. Optional parameter
@@ -299,7 +300,7 @@ net.addNode('In', snOperator.Input(), 'C1') \
     }
 
     def __init__(self,
-                 kernel,
+                 units,
                  act=active.relu,
         .... 
  }        
@@ -313,7 +314,7 @@ The default parameters are specified.
     '''Convolution layer'''
 
     _params = {
-    'kernel' : '0',                          # Number of output layers. !Required parameter [0..)
+    'filters' : '0',                         # Number of output layers. !Required parameter [0..)
     'fWidth': '3',                           # Width of mask. Optional parameter(> 0)
     'fHeight': '3',                          # Height of mask. Optional parameter(> 0)
     'padding': '0',                          # Padding around the edges. Optional parameter
@@ -327,6 +328,7 @@ The default parameters are specified.
     'gpuDeviceId' : '0',                     # GPU Id. Optional parameter
     'gpuClearMem' : '0',                     # Clear memory GPU. Optional parameter
     'freeze' :'0',                           # Do not change weights. Optional parameter
+    'useBias' :'1',                          # Do not change weights. Optional parameter
     'weightInit' : weightInit.he.value,      # Type of initialization of weights. Optional parameter
     'decayMomentDW' : '0.9',                 # Optimizer of weights moment change. Optional parameter [0..1.F]
     'decayMomentWGr' : '0.99',               # Optimizer of weights moment change of prev. Optional parameter
@@ -335,7 +337,7 @@ The default parameters are specified.
     }
 
     def __init__(self,
-                 kernel,
+                 filters,
                  act=active.relu,
         ....
 ```
