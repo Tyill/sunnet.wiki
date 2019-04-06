@@ -356,7 +356,7 @@ The default parameters are specified.
     public class Deconvolution
     {
 
-        public uint kernel;                           ///< Number of output layers. !Required parameter [0..)
+        public uint filters;                          ///< Number of output layers. !Required parameter [0..)
         public active act = new active(active.type.relu);          ///< Activation function type. Optional parameter
         public optimizer opt = new optimizer(optimizer.type.adam); ///< Optimizer of weights. Optional parameter
         public float dropOut = 0.0f;                  ///< Random disconnection of neurons. Optional parameter [0..1.F]
