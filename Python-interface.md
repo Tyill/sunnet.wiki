@@ -328,7 +328,7 @@ The default parameters are specified.
     'gpuDeviceId' : '0',                     # GPU Id. Optional parameter
     'gpuClearMem' : '0',                     # Clear memory GPU. Optional parameter
     'freeze' :'0',                           # Do not change weights. Optional parameter
-    'useBias' :'1',                          # Do not change weights. Optional parameter
+    'useBias' :'1',                          # +bias. Optional parameter
     'weightInit' : weightInit.he.value,      # Type of initialization of weights. Optional parameter
     'decayMomentDW' : '0.9',                 # Optimizer of weights moment change. Optional parameter [0..1.F]
     'decayMomentWGr' : '0.99',               # Optimizer of weights moment change of prev. Optional parameter
