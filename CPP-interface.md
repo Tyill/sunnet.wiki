@@ -265,7 +265,7 @@ Example:
         uint32_t gpuDeviceId = 0;                  ///< GPU Id
         bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
         bool freeze = false;                       ///< Do not change weights. Optional parameter
-        bool useBias = false;                      ///< +bias. Optional parameter
+        bool useBias = true;                       ///< +bias. Optional parameter
         weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
         snFloat decayMomentDW = 0.9;               ///< Optimizer of weights moment change. Optional parameter [0..1.F]
         snFloat decayMomentWGr = 0.99;             ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
@@ -302,7 +302,7 @@ The default parameters are specified.
         uint32_t gpuDeviceId = 0;                  ///< GPU Id
         bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
         bool freeze = false;                       ///< Do not change weights. Optional parameter
-        bool useBias= false;                       ///< +bias. Optional parameter
+        bool useBias= true;                        ///< +bias. Optional parameter
         weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
         snFloat decayMomentDW = 0.9;               ///< Optimizer of weights moment change. Optional parameter [0..1.F]
         snFloat decayMomentWGr = 0.99;             ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
