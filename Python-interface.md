@@ -350,7 +350,7 @@ The default parameters are specified.
     '''Deconvolution layer'''
 
     _params = {
-        'kernel': '0',                         # Number of output layers. !Required parameter [0..)
+        'filters': '0',                        # Number of output layers. !Required parameter [0..)
         'fWidth': '3',                         # Width of mask. Optional parameter(> 0)
         'fHeight': '3',                        # Height of mask. Optional parameter(> 0)
         'stride': '2',                         # Mask movement step. Optional parameter(> 0)
@@ -370,7 +370,7 @@ The default parameters are specified.
     }
 
     def __init__(self,
-                 kernel,
+                 filters,
                  act=active.relu,
         .....
 ```
