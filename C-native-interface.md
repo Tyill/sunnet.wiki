@@ -499,7 +499,7 @@ The default parameters are specified.
 ```     
 "OperatorName":"Deconvolution",
 "OperatorParams":{
- "kernel":"10",           Number of output layers. !Required parameter (> 0)     
+ "filters":"10",          Number of output layers. !Required parameter (> 0)     
  "fWidth":"3",            Width of mask. Optional parameter (> 0) 
  "fHeight":"3",           Height of mask. Optional parameter (> 0) 
  "stride":"1",            Mask movement step. Optional parameter (> 0)
