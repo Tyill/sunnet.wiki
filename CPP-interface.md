@@ -256,7 +256,7 @@ Example:
 
     public:
 
-        uint32_t kernel;                           ///< Number of hidden neurons. !Required parameter [0..)
+        uint32_t units;                            ///< Number of out neurons. !Required parameter [0..)
         active act = active::relu;                 ///< Activation function type. Optional parameter
         optimizer opt = optimizer::adam;           ///< Optimizer of weights. Optional parameter
         snFloat dropOut = 0.0;                     ///< Random disconnection of neurons. Optional parameter [0..1.F]
@@ -265,13 +265,14 @@ Example:
         uint32_t gpuDeviceId = 0;                  ///< GPU Id
         bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
         bool freeze = false;                       ///< Do not change weights. Optional parameter
+        bool useBias = false;                      ///< +bias. Optional parameter
         weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
         snFloat decayMomentDW = 0.9;               ///< Optimizer of weights moment change. Optional parameter [0..1.F]
         snFloat decayMomentWGr = 0.99;             ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
         snFloat lmbRegular = 0.001;                ///< Optimizer of weights l2Norm. Optional parameter [0..1.F]
         snFloat batchNormLr = 0.001;               ///< Learning rate for batch norm coef. Optional parameter [0..)
         
-        FullyConnected(uint32_t kernel_,                          
+        FullyConnected(uint32_t units_,                          
                        active act_ = active::relu,                
                        optimizer opt_ = optimizer::adam,    
         .... 
@@ -287,7 +288,7 @@ The default parameters are specified.
 
     public:
         
-        uint32_t kernel;                           ///< Number of output layers. !Required parameter [0..)
+        uint32_t filters;                          ///< Number of output layers. !Required parameter [0..)
         active act = active::relu;                 ///< Activation function type. Optional parameter
         optimizer opt = optimizer::adam;           ///< Optimizer of weights. Optional parameter
         snFloat dropOut = 0.0;                     ///< Random disconnection of neurons. Optional parameter [0..1.F]
@@ -301,6 +302,7 @@ The default parameters are specified.
         uint32_t gpuDeviceId = 0;                  ///< GPU Id
         bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
         bool freeze = false;                       ///< Do not change weights. Optional parameter
+        bool useBias= false;                       ///< +bias. Optional parameter
         weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
         snFloat decayMomentDW = 0.9;               ///< Optimizer of weights moment change. Optional parameter [0..1.F]
         snFloat decayMomentWGr = 0.99;             ///< Optimizer of weights moment change of prev. Optional parameter [0..1.F]
