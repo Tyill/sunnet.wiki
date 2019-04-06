@@ -445,7 +445,7 @@ Output nodes do not have additional parameters.<br/>
 ```     
 "OperatorName":"FullyConnected",
 "OperatorParams":{
- "kernel":"10",           Number of hidden neurons. !Required parameter (> 0)          
+ "units":"10",            Number of out neurons. !Required parameter (> 0)          
  "active":"relu",         Activation function type. Optional parameter
  "weightInit":"he",       Type of initialization of weights: "he", "lecun", "xavier" or "uniform". Optional parameter
  "batchNorm":"none",      Type of batch norm: "beforeActive", "postActive" or "none". Optional parameter
@@ -456,6 +456,7 @@ Output nodes do not have additional parameters.<br/>
  "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter  [0..1.F]
  "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
  "freeze":"0",            Do not change weights. Optional parameter [0/1]
+ "useBias":"1",           +bias. Optional parameter [0/1]
  "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
  "gpuDeviceId":"0"        GPU Id. Optional parameter
  "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
@@ -468,7 +469,7 @@ The default parameters are specified.
 ```     
 "OperatorName":"Convolution",
 "OperatorParams":{
- "kernel":"10",           Number of output layers. !Required parameter (> 0)     
+ "filters":"10",          Number of output layers. !Required parameter (> 0)     
  "fWidth":"3",            Width of mask. Optional parameter (> 0)   
  "fHeight":"3",           Height of mask. Optional parameter (> 0)   
  "padding:"0",            Padding around the edges. "-1" - the output layer will be the same size as the input. Optional parameter 
@@ -484,6 +485,7 @@ The default parameters are specified.
  "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter [0..1.F]
  "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
  "freeze":"0"             Do not change weights. Optional parameter [0/1]
+ "useBias":"1"            +bias. Optional parameter [0/1]
  "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
  "gpuDeviceId":"0"        GPU Id. Optional parameter 
  "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
