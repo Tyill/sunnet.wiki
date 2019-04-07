@@ -145,8 +145,8 @@ Getting network structure in Json.
 
 ```python
   def setWeightNode(self, nodeName: str, weight: numpy.ndarray) -> bool:
-        """
-        set weight of node
+        """ 
+        set weight of node ('channels first' [bsz,ch,h,w])
         :param nodeName: node name
         :param weight: set array weight
         :return: True ok
@@ -154,7 +154,7 @@ Getting network structure in Json.
 
   def getWeightNode(self, nodeName: str, weight: [numpy.ndarray]) -> bool:
         """
-         get Weight of Node
+         get Weight of Node ('channels first' [bsz,ch,h,w])
         :param nodeName: node name
         :param weight: out array weight as list[0]
         :return: True ok
