@@ -1124,7 +1124,7 @@ int main(int argc, char* argv[]){
 #### ResNet50
 ![](https://github.com/Tyill/skynet/blob/master/example/resnet50/resnet.png)
 
-full example [here](https://github.com/Tyill/skynet/tree/master/example/resnet50/cpp_example.cpp)
+network creation example [here](https://github.com/Tyill/skynet/tree/master/example/resnet50/cpp_example.cpp)
 
 ```cpp
 
