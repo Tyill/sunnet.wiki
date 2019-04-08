@@ -72,8 +72,8 @@ Let's see the first option.
 ```cpp
          /// training action - cycle forward-backward
         /// @param[in] lr - lerning rate
-        /// @param[in] inTns - in tensor
-        /// @param[inout] outTns - out tensor
+        /// @param[in] inTns - in tensor NCHW(bsz, ch, h, w)
+        /// @param[inout] outTns - out tensor NCHW(bsz, ch, h, w)
         /// @param[in] targetTns - target tensor
         /// @param[inout] outAccurate - accurate error
         /// @return true - ok
@@ -190,7 +190,7 @@ Getting network structure in Json.
 
         /// get output of node
         /// @param[in] name - name node in architecture of net
-        /// @param[out] output - output tensor
+        /// @param[out] output - output tensor NCHW(bsz, ch, h, w)
         /// @return true - ok
         bool getOutputNode(const std::string& name, Tensor& output){
 
