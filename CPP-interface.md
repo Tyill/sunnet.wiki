@@ -29,6 +29,7 @@ Examples of use
  * [MNIST](#mnist)
  * [CIFAR-10](#cifar-10)
  * [UNET-tiny](#unet-tiny)
+ * [ResNet50](#resnet50)
 
 ***
 
@@ -1118,4 +1119,119 @@ int main(int argc, char* argv[]){
     system("pause");
     return 0;
 }
+```
+
+#### ResNet50
+![](https://github.com/Tyill/skynet/blob/master/example/resnet50/resnet.png)
+
+full example [here](https://github.com/Tyill/skynet/tree/master/example/resnet50/cpp_example.cpp)
+
+```cpp
+
+#include <string>
+#include <iostream>
+#include <sstream>
+#include <cstdlib>
+#include <map>
+#include <filesystem>
+
+#include "../cpp/snNet.h"
+#include "../cpp/snTensor.h"
+#include "../cpp/snOperator.h"
+
+#include "Lib/OpenCV_3.3.0/opencv2/core/core_c.h"
+#include "Lib/OpenCV_3.3.0/opencv2/core/core.hpp"
+#include "Lib/OpenCV_3.3.0/opencv2/imgproc/imgproc_c.h"
+#include "Lib/OpenCV_3.3.0/opencv2/imgproc/imgproc.hpp"
+#include "Lib/OpenCV_3.3.0/opencv2/highgui/highgui_c.h"
+#include "Lib/OpenCV_3.3.0/opencv2/highgui/highgui.hpp"
+
+using namespace std;
+namespace sn = SN_API;
+
+int main(int argc, char* argv[]){
+       
+    // using python for create file 'resNet50Struct.json' and 'resNet50Weights.dat' as: 
+    // CMD: cd c:\cpp\other\skyNet\example\resnet50\
+    // CMD: python createNet.py  
+    string archPath = "c:/cpp/other/skyNet/example/resnet50/resNet50Struct.json",
+           weightPath = "c:/cpp/other/skyNet/example/resnet50/resNet50Weights.dat";
+
+    std::ifstream ifs;
+    ifs.open(archPath, std::ifstream::in);
+
+    if (!ifs.good()){
+        cout << "error open file : " + archPath << endl;
+        return false;
+    }
+
+    int cp = ifs.tellg();
+    ifs.seekg(0, ifs.end);
+    size_t length = ifs.tellg();
+    ifs.seekg(cp, ifs.beg);
+
+    string jnArch; jnArch.resize(length);
+    ifs.read((char*)jnArch.data(), length);
+    
+    // Create net
+    sn::Net snet(jnArch, weightPath);
+    
+    if (!snet.getLastErrorStr().empty()){
+        cout << "error create net: " << snet.getLastErrorStr() << endl;
+        system("pause");
+        return -1;
+    }
+    
+    string imgPath = "c:/cpp/other/skyNet/example/resnet50/images/elephant.jpg";
+    
+    int classCnt = 1000, w = 224, h = 224;
+  
+    sn::Tensor inLayer(sn::snLSize(w, h, 3, 1));
+    sn::Tensor outLayer(sn::snLSize(classCnt, 1, 1, 1));
+  
+    cv::Mat img = cv::imread(imgPath, CV_LOAD_IMAGE_UNCHANGED);
+
+    if ((img.cols != w) || (img.rows != h))
+       cv::resize(img, img, cv::Size(w, h));
+
+    vector<cv::Mat> channels(3);
+    split(img, channels);    // BGR order 
+
+    float* refData = inLayer.data();
+      
+    // B
+    for (size_t r = 0; r < h; ++r){
+        uchar* pt = channels[0].ptr<uchar>(r);
+        for (size_t c = 0; c < w; ++c)
+            refData[r * w + c] = pt[c];
+    } 
+
+    // G
+    refData += h * w;
+    for (size_t r = 0; r < h; ++r){
+        uchar* pt = channels[1].ptr<uchar>(r);
+        for (size_t c = 0; c < w; ++c)
+            refData[r * w + c] = pt[c];
+    }
+
+    // R
+    refData += h * w;   
+    for (size_t r = 0; r < h; ++r){
+        uchar* pt = channels[2].ptr<uchar>(r);
+        for (size_t c = 0; c < w; ++c)
+            refData[r * w + c] = pt[c];
+    }
+
+    snet.forward(false, inLayer, outLayer);
+
+    float* refOutput = outLayer.data();
+
+    int maxInx = distance(refOutput, max_element(refOutput, refOutput + classCnt));
+
+    cout << "inx " << maxInx << " accurate " << refOutput[maxInx] << snet.getLastErrorStr() << endl;
+      
+    system("pause");
+    return 0;
+}
+
 ```
