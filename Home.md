@@ -143,8 +143,8 @@ The calculation can be carried out on the CPU and GPU.
    * ResNet50 (with weights from TF)
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C++](CPP-interface#resnet50)
 &nbsp; &nbsp; [C#](C%23-interface#resnet50)
-&nbsp; &nbsp; [Python](Python-interface#resnet50) 
-
+&nbsp; &nbsp; [Python](Python-interface#resnet50) <br/>
+DON'T WORK ON cuDNN
 
 ***
 
