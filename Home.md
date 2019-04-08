@@ -141,7 +141,7 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [Python](Python-interface#unet-tiny) 
 
    * ResNet50 (with weights from TF)
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C++](CPP-interface#resnet50)
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C++](CPP-interface#resnet50)
 &nbsp; &nbsp; [C#](C%23-interface#resnet50)
 &nbsp; &nbsp; [Python](Python-interface#resnet50) 
 
