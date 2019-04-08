@@ -86,8 +86,8 @@ Let's see the first option.
         """
         Training net - cycle fwd<->bwd with calc error
         :param lr: lerning rate
-        :param inTns: in tensor
-        :param outTns: out tensor
+        :param inTns: in tensor NCHW(bsz, ch, h, w)
+        :param outTns: out tensor NCHW(bsz, ch, h, w)
         :param trgTns: target tensor
         :param outAccurate: accurate
         :return: True ok
@@ -149,7 +149,7 @@ Getting network structure in Json.
         """ 
         set weight of node ('channels first' [bsz,ch,h,w])
         :param nodeName: node name
-        :param weight: set array weight
+        :param weight: set array weight NCHW(bsz, ch, h, w)
         :return: True ok
         """
 
@@ -157,7 +157,7 @@ Getting network structure in Json.
         """
          get Weight of Node ('channels first' [bsz,ch,h,w])
         :param nodeName: node name
-        :param weight: out array weight as list[0]
+        :param weight: out array weight NCHW(bsz, ch, h, w) as list[0] 
         :return: True ok
         """
 
@@ -200,7 +200,7 @@ Getting network structure in Json.
         """
          get Output of Node
         :param nodeName: node name
-        :param output: out array as list[0]
+        :param output: out array NCHW(bsz, ch, h, w) as list[0]
         :return: True ok
         """
 ```
