@@ -77,8 +77,8 @@ Let's see the first option.
         /// cycle forward-backward
         /// </summary>
         /// <param name="lr"> lerning rate</param>
-        /// <param name="inTns"> in tensor</param>
-        /// <param name="outTns"> out tensor</param>
+        /// <param name="inTns"> in tensor NCHW(bsz, ch, h, w)</param>
+        /// <param name="outTns"> out tensor NCHW(bsz, ch, h, w)</param>
         /// <param name="targetTns"> target tensor</param>
         /// <param name="outAccurate"> accurate error</param>
         /// <returns> true - ok</returns>
@@ -227,7 +227,7 @@ Getting network structure in Json.
         /// get output of node
         /// </summary>
         /// <param name="name"> name node in architecture of net</param>
-        /// <param name="output"> output tensor</param>
+        /// <param name="output"> output tensor NCHW(bsz, ch, h, w)</param>
         /// <returns> true - ok</returns>
         public bool getOutputNode(string name, ref Tensor output)
         {
@@ -244,7 +244,7 @@ Getting network structure in Json.
         /// get weight of node
         /// </summary>
         /// <param name="name"> name node in architecture of net</param>
-        /// <param name="outWeight"> weight tensor</param>
+        /// <param name="outWeight"> weight tensor NCHW(bsz, ch, h, w)</param>
         /// <returns> true - ok</returns>
         public bool getWeightNode(string name, ref Tensor outWeight)
         {
