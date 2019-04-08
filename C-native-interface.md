@@ -161,7 +161,7 @@ Let's see the first option.
         /// @param[in] skyNet - object net
         /// @param[in] lr - learning rate
         /// @param[in] isz - input layer size
-        /// @param[in] iLayer - input layer        
+        /// @param[in] iLayer - input layer NCHW(bsz, ch, h, w)        
         /// @param[in] osz - size of target and result. Sets for verification
         /// @param[out] outData - result, the size must match the markup. The memory is allocated by the user
         /// @param[in] targetData - target, the size must match the markup. The memory is allocated by the user
@@ -211,7 +211,7 @@ SKYNET_API bool snGetArchitecNet(skyNet,
         /// @param[in] skyNet - object net
         /// @param[in] nodeName - name node
         /// @param[out] wsz - output size
-        /// @param[out] wData - output data. First pass NULL, then pass it to the same 
+        /// @param[out] wData - output data NCHW(bsz, ch, h, w). First pass NULL, then pass it to the same 
         /// @return true - ok
         SKYNET_API bool snGetWeightNode(skyNet,
                                         const char* nodeName,
@@ -222,7 +222,7 @@ SKYNET_API bool snGetArchitecNet(skyNet,
         /// @param[in] skyNet - object net
         /// @param[in] nodeName - name node
         /// @param[in] wsz - size
-        /// @param[in] wData - weight        
+        /// @param[in] wData - weight NCHW(bsz, ch, h, w)        
         /// @return true - ok
         SKYNET_API bool snSetWeightNode(skyNet,
                                         const char* nodeName,
