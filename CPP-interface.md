@@ -1162,13 +1162,13 @@ int main(int argc, char* argv[]){
 
     if (!ifs.good()){
         cout << "error open file : " + archPath << endl;
+        system("pause");
         return false;
     }
-
-    int cp = ifs.tellg();
+   
     ifs.seekg(0, ifs.end);
     size_t length = ifs.tellg();
-    ifs.seekg(cp, ifs.beg);
+    ifs.seekg(0, ifs.beg);
 
     string jnArch; jnArch.resize(length);
     ifs.read((char*)jnArch.data(), length);
