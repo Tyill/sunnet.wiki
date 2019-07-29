@@ -288,9 +288,7 @@ net.addNode('In', snOperator.Input(), 'C1') \
     'optimizer' : optimizer.adam.value,      # Optimizer of weights. Optional parameter
     'dropOut' : '0',                         # Random disconnection of neurons. Optional parameter [0..1.F]
     'batchNorm' : batchNormType.none.value,  # Type of batch norm. Optional parameter
-    'mode' : calcMode.CPU.value,             # Сalculation mode. Optional parameter
     'gpuDeviceId' : '0',                     # GPU Id. Optional parameter
-    'gpuClearMem' : '0',                     # Clear memory GPU. Optional parameter
     'freeze' :'0',                           # Do not change weights. Optional parameter
     'useBias' :'1',                          # +bias. Optional parameter
     'weightInit' : weightInit.he.value,      # Type of initialization of weights. Optional parameter
@@ -325,9 +323,7 @@ The default parameters are specified.
     'optimizer' : optimizer.adam.value,      # Optimizer of weights. Optional parameter
     'dropOut' : '0',                         # Random disconnection of neurons. Optional parameter [0..1.F]
     'batchNorm' : batchNormType.none.value,  # Type of batch norm. Optional parameter
-    'mode' : calcMode.CPU.value,             # Сalculation mode. Optional parameter
     'gpuDeviceId' : '0',                     # GPU Id. Optional parameter
-    'gpuClearMem' : '0',                     # Clear memory GPU. Optional parameter
     'freeze' :'0',                           # Do not change weights. Optional parameter
     'useBias' :'1',                          # +bias. Optional parameter
     'weightInit' : weightInit.he.value,      # Type of initialization of weights. Optional parameter
@@ -359,9 +355,7 @@ The default parameters are specified.
         'optimizer': optimizer.adam.value,     # Optimizer of weights. Optional parameter
         'dropOut': '0',                        # Random disconnection of neurons. Optional parameter [0..1.F]
         'batchNorm': batchNormType.none.value, # Type of batch norm. Optional parameter
-        'mode': calcMode.CPU.value,            # Сalculation mode. Optional parameter
         'gpuDeviceId': '0',                    # GPU Id. Optional parameter
-        'gpuClearMem': '0',                    # Clear memory GPU. Optional parameter
         'freeze': '0',                         # Do not change weights. Optional parameter
         'weightInit': weightInit.he.value,     # Type of initialization of weights. Optional parameter
         'decayMomentDW': '0.9',                # Optimizer of weights moment change. Optional parameter [0..1.F]
@@ -387,10 +381,8 @@ The default parameters are specified.
         'kernel': '2',              # Square Mask Size. Optional parameter (> 0)
         'stride': '2',              # Mask movement step. Optional parameter(> 0)
         'pool': poolType.max.value, # Operator Type. Optional parameter
-        'mode': calcMode.CPU.value, # Сalculation mode. Optional parameter
         'gpuDeviceId': '0',         # GPU Id. Optional parameter
-        'gpuClearMem': '0',         # Clear memory GPU. Optional parameter
-    }
+   }
 
     def __init__(self,
                  kernel = 2,
@@ -580,10 +572,10 @@ Example:
      net = snNet.Net()
      net.addNode('In', snOperator.Input(), 'C1 C2')
 
-        .addNode('C1', snOperator.Convolution(20, snType.calcMode::CPU), 'R1')
+        .addNode('C1', snOperator.Convolution(20), 'R1')
         .addNode('R1', snOperator.Resize(snType.diap(0 20), snType.diap(0 20), 'Conc')
 
-        .addNode('C2', snOperator.Convolution(20, snType.calcMode.CPU), 'R2')
+        .addNode('C2', snOperator.Convolution(20), 'R2')
         .addNode('R2', snOperator.Resize(snType.diap(0 20), snType.diap(20 40)), 'Conc')
 
         .addNode('Conc', snOperator.Concat('R1 R2'), 'LS')
@@ -667,33 +659,36 @@ net.addUserCallBack('myLayer', myLayer)
 ![](https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg)
 ```python
 
+
+import os
+
 from libskynet import*
 import numpy as np
 import imageio
 import random
 import ctypes
 import datetime
-import os
+
 
 # create net
 net = snNet.Net()
 net.addNode('In', snOperator.Input(), 'C1') \
-   .addNode('C1', snOperator.Convolution(15, snType.calcMode.CUDA), 'C2') \
-   .addNode('C2', snOperator.Convolution(25, snType.calcMode.CUDA), 'P1') \
-   .addNode('P1', snOperator.Pooling(snType.calcMode.CUDA), 'F1') \
-   .addNode('F1', snOperator.FullyConnected(256, snType.calcMode.CUDA), 'F2') \
-   .addNode('F2', snOperator.FullyConnected(10, snType.calcMode.CUDA), 'LS') \
+   .addNode('C1', snOperator.Convolution(15, (3, 3)), 'C2') \
+   .addNode('C2', snOperator.Convolution(25, (3, 3)), 'P1') \
+   .addNode('P1', snOperator.Pooling(snType.poolType.max), 'F1') \
+   .addNode('F1', snOperator.FullyConnected(256), 'F2') \
+   .addNode('F2', snOperator.FullyConnected(10), 'LS') \
    .addNode('LS', snOperator.LossFunction(snType.lossType.softMaxToCrossEntropy), 'Output')
 
 # load of weight
-if (net.loadAllWeightFromFile('c:/C++/w.dat')):
-    print('weight is load')
-else:
-    print('error load weight')
+#if (net.loadAllWeightFromFile('c:/cpp/w.dat')):
+ #   print('weight is load')
+#else:
+#    print('error load weight')
 
 # loadImg
 imgList = []
-pathImg = 'c:/C++/skyNet/example/mnist/images/'
+pathImg = 'c:\\cpp\\other\\skyNet\\example\\mnist\\images\\'
 for i in range(10):
    imgList.append(os.listdir(pathImg + str(i)))
 
@@ -703,6 +698,7 @@ accuratSumm = 0.
 inLayer = np.zeros((bsz, 1, 28, 28), ctypes.c_float)
 outLayer = np.zeros((bsz, 1, 1, 10), ctypes.c_float)
 targLayer = np.zeros((bsz, 1, 1, 10), ctypes.c_float)
+imgMem = {}
 
 # cycle lern
 for n in range(1000):
@@ -712,7 +708,13 @@ for n in range(1000):
     for i in range(bsz):
         ndir = random.randint(0, 10 - 1)
         nimg = random.randint(0, len(imgList[ndir]) - 1)
-        inLayer[i][0] = imageio.imread(pathImg + str(ndir) + '/' + imgList[ndir][nimg])
+
+        nm = pathImg + str(ndir) + '/' + imgList[ndir][nimg]
+        if (nm in imgMem):
+            inLayer[i][0] = imgMem[nm]
+        else:
+            inLayer[i][0] = imageio.imread(nm)
+            imgMem[nm] = inLayer[i][0].copy()
 
         targLayer[i][0][0][ndir] = 1.
 
@@ -730,7 +732,7 @@ for n in range(1000):
     print(datetime.datetime.now().strftime('%H:%M:%S'), n, "accurate", accuratSumm / (n + 1))
 
 # save weight
-if (net.saveAllWeightToFile('c:/C++/w.dat')):
+if (net.saveAllWeightToFile('c:/cpp/w.dat')):
     print('weight is save')
 else:
     print('error save weight')
@@ -740,39 +742,42 @@ else:
 #### CIFAR-10
 ![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.png)
 ```python
+
+
+import os
+
 from libskynet import*
 import numpy as np
 import imageio
 import random
 import ctypes
 import datetime
-import os
 
 # create net
 net = snNet.Net()
 net.addNode('In', snOperator.Input(), 'C1') \
-   .addNode('C1', snOperator.Convolution(15, -1, snType.calcMode.CUDA, snType.batchNormType.beforeActive), 'C2') \
-   .addNode('C2', snOperator.Convolution(15, 0, snType.calcMode.CUDA, snType.batchNormType.beforeActive), 'P1') \
-   .addNode('P1', snOperator.Pooling(snType.calcMode.CUDA), 'C3') \
-   .addNode('C3', snOperator.Convolution(25, -1, snType.calcMode.CUDA, snType.batchNormType.beforeActive), 'C4') \
-   .addNode('C4', snOperator.Convolution(25, 0, snType.calcMode.CUDA, snType.batchNormType.beforeActive), 'P2') \
-   .addNode('P2', snOperator.Pooling(snType.calcMode.CUDA), 'C5') \
-   .addNode('C5', snOperator.Convolution(40, -1, snType.calcMode.CUDA, snType.batchNormType.beforeActive), 'C6') \
-   .addNode('C6', snOperator.Convolution(40, 0, snType.calcMode.CUDA, snType.batchNormType.beforeActive), 'P3') \
-   .addNode('P3', snOperator.Pooling(snType.calcMode.CUDA), 'F1') \
-   .addNode('F1', snOperator.FullyConnected(2048, snType.calcMode.CUDA, snType.batchNormType.beforeActive), 'F2') \
-   .addNode('F2', snOperator.FullyConnected(128, snType.calcMode.CUDA, snType.batchNormType.beforeActive), 'F3') \
-   .addNode('F3', snOperator.FullyConnected(10, snType.calcMode.CUDA), 'LS') \
+   .addNode('C1', snOperator.Convolution(15, (3, 3), -1, 1, snType.batchNormType.beforeActive), 'C2') \
+   .addNode('C2', snOperator.Convolution(15, (3, 3), 0, 1, snType.batchNormType.beforeActive), 'P1') \
+   .addNode('P1', snOperator.Pooling(snType.poolType.max), 'C3') \
+   .addNode('C3', snOperator.Convolution(25, (3, 3), -1, 1, snType.batchNormType.beforeActive), 'C4') \
+   .addNode('C4', snOperator.Convolution(25, (3, 3), 0, 1, snType.batchNormType.beforeActive), 'P2') \
+   .addNode('P2', snOperator.Pooling(snType.poolType.max), 'C5') \
+   .addNode('C5', snOperator.Convolution(40, (3, 3), -1, 1, snType.batchNormType.beforeActive), 'C6') \
+   .addNode('C6', snOperator.Convolution(40, (3, 3), 0, 1, snType.batchNormType.beforeActive), 'P3') \
+   .addNode('P3', snOperator.Pooling(snType.poolType.max), 'F1') \
+   .addNode('F1', snOperator.FullyConnected(2048), 'F2') \
+   .addNode('F2', snOperator.FullyConnected(128), 'F3') \
+   .addNode('F3', snOperator.FullyConnected(10), 'LS') \
    .addNode('LS', snOperator.LossFunction(snType.lossType.softMaxToCrossEntropy), 'Output')
 
 # loadImg
 imgList = []
-pathImg = 'c:/C++/skyNet/example/cifar10/images/'
+pathImg = 'c:/cpp/other/skyNet/example/cifar10/images/'
 for i in range(10):
    imgList.append(os.listdir(pathImg + str(i)))
 
 bsz = 100
-lr = 0.001
+lr = 0.0001
 accuratSumm = 0.
 inLayer = np.zeros((bsz, 3, 32, 32), ctypes.c_float)
 outLayer = np.zeros((bsz, 1, 1, 10), ctypes.c_float)
@@ -802,62 +807,66 @@ for n in range(1000):
     accuratSumm += acc[0]/bsz
 
     print(datetime.datetime.now().strftime('%H:%M:%S'), n, "accurate", accuratSumm / (n + 1))
+
 ```
 
 #### UNET-tiny
 ![](https://github.com/Tyill/skynet/blob/master/example/unet/unet.png)
 ```python
+
+
+import os
+
 from libskynet import*
 import numpy as np
 import imageio
 import random
 import ctypes
 import datetime
-import os
 
 
 # create net
 net = snNet.Net()
 net.addNode("In", snOperator.Input(), "C1") \
-   .addNode("C1", snOperator.Convolution(10, -1, snType.calcMode.CUDA), "C2") \
-   .addNode("C2",snOperator.Convolution(10, 0, snType.calcMode.CUDA), "P1 Crop1") \
+   .addNode("C1", snOperator.Convolution(10, (3, 3), -1), "C2") \
+   .addNode("C2",snOperator.Convolution(10,(3, 3), 0), "P1 Crop1") \
    .addNode("Crop1", snOperator.Crop(snType.rect(0, 0, 487, 487)), "Rsz1") \
    .addNode("Rsz1", snOperator.Resize(snType.diap(0, 10), snType.diap(0, 10)), "Conc1") \
-   .addNode("P1", snOperator.Pooling(snType.calcMode.CUDA), "C3") \
+   .addNode("P1", snOperator.Pooling(), "C3") \
    \
-   .addNode("C3", snOperator.Convolution(10, -1, snType.calcMode.CUDA), "C4") \
-   .addNode("C4", snOperator.Convolution(10, 0, snType.calcMode.CUDA), "P2 Crop2") \
+   .addNode("C3", snOperator.Convolution(10,(3, 3), -1), "C4") \
+   .addNode("C4", snOperator.Convolution(10,(3, 3), 0), "P2 Crop2") \
    .addNode("Crop2", snOperator.Crop(snType.rect(0, 0, 247, 247)), "Rsz2") \
    .addNode("Rsz2", snOperator.Resize(snType.diap(0, 10), snType.diap(0, 10)), "Conc2") \
-   .addNode("P2", snOperator.Pooling(snType.calcMode.CUDA), "C5") \
+   .addNode("P2", snOperator.Pooling(), "C5") \
    \
-   .addNode("C5", snOperator.Convolution(10, 0, snType.calcMode.CUDA), "C6") \
-   .addNode("C6", snOperator.Convolution(10, 0, snType.calcMode.CUDA), "DC1") \
-   .addNode("DC1", snOperator.Deconvolution(10, snType.calcMode.CUDA), "Rsz3") \
+   .addNode("C5", snOperator.Convolution(10,(3, 3), 0), "C6") \
+   .addNode("C6", snOperator.Convolution(10,(3, 3), 0), "DC1") \
+   .addNode("DC1", snOperator.Deconvolution(10), "Rsz3") \
    .addNode("Rsz3", snOperator.Resize(snType.diap(0, 10), snType.diap(10, 20)), "Conc2") \
    \
    .addNode("Conc2", snOperator.Concat("Rsz2 Rsz3"), "C7") \
    \
-   .addNode("C7", snOperator.Convolution(10, 0, snType.calcMode.CUDA), "C8") \
-   .addNode("C8", snOperator.Convolution(10, 0, snType.calcMode.CUDA), "DC2") \
-   .addNode("DC2", snOperator.Deconvolution(10, snType.calcMode.CUDA), "Rsz4") \
+   .addNode("C7", snOperator.Convolution(10,(3, 3), 0), "C8") \
+   .addNode("C8", snOperator.Convolution(10,(3, 3), 0), "DC2") \
+   .addNode("DC2", snOperator.Deconvolution(10), "Rsz4") \
    .addNode("Rsz4", snOperator.Resize(snType.diap(0, 10), snType.diap(10, 20)), "Conc1") \
    \
    .addNode("Conc1", snOperator.Concat("Rsz1 Rsz4"), "C9") \
    \
-   .addNode("C9", snOperator.Convolution(10, 0, snType.calcMode.CUDA), "C10")
+   .addNode("C9", snOperator.Convolution(10,(3, 3), 0), "C10")
 
-convOut = snOperator.Convolution(1, 0, snType.calcMode.CUDA)
+convOut = snOperator.Convolution(1, (3, 3), 0)
 convOut.act = snType.active.sigmoid;
 net.addNode("C10", convOut, "LS") \
    .addNode('LS', snOperator.LossFunction(snType.lossType.binaryCrossEntropy), 'Output')
 
 # loadImg
 
-pathImg = 'c:/C++/skyNet/example/unet/images/'
+pathImg = 'c:/cpp/other/skyNet/example/unet/images/'
 imgList = os.listdir(pathImg)
 
-pathLabel= 'c:/C++/skyNet/example/unet/labels/'
+pathLabel= 'c:/cpp/other/skyNet/example/unet/labels/'
 labelsList = os.listdir(pathLabel)
 
 bsz = 5
@@ -891,6 +900,7 @@ for n in range(1000):
 ![](https://github.com/Tyill/skynet/blob/master/example/resnet50/resnet.png)
 ```python
 
+
 from libskynet import*
 import numpy as np
 from keras.preprocessing import image
@@ -919,43 +929,16 @@ x = np.moveaxis(x, -1, 1)
 
 outAr = np.zeros((1, 1, 1, 1000), ctypes.c_float)
 
-net.forward(False, x.copy(), outAr)
+import time
 
-mx = np.argmax(outAr[0])
+for i in range(100):
+ ct = time.time()
+ net.forward(False, x.copy(), outAr)
+ print(time.time() - ct)
 
-# for check: c:\cpp\other\skyNet\example\resnet50\imagenet_class_index.json
-   
-print('Predicted:', mx, 'val', outAr[0][0][0][mx])
+ mx = np.argmax(outAr[0])
 
-for j in range(1000):
-    print(j, ' val ', outAr[0][0][0][j])
-
-#################################
-
-# Compare with TF
-#from keras.applications.resnet50 import ResNet50
-#from keras.applications.resnet50 import preprocess_input, decode_predictions
-#
-#model = ResNet50(weights='imagenet')
-#
-#
-# img = image.load_img(img_path, target_size=(224, 224))
-#x = image.img_to_array(img)
-#x = np.expand_dims(x, axis=0)
-#x = preprocess_input(x)
-#
-#preds = model.predict(x)
-#decode the results into a list of tuples (class, description, probability)
-#(one such list for each sample in the batch)
-
-#mx = np.argmax(preds[0])
-
-#print('Predicted:', mx, 'val', preds[0][mx])
-
-#print('Predicted:', decode_predictions(preds, top=3)[0])
-#Predicted: [(u'n02504013', u'Indian_elephant', 0.82658225), (u'n01871265', u'tusker', 0.1122357), (u'n02504458', u'African_elephant', 0.061040461)]
-
-#for j in range(1000):
-#    print(j, ' val ', preds[0][j])
+ # for check: c:\cpp\other\skyNet\example\resnet50\imagenet_class_index.json
+ print('Predicted:', mx, 'val', outAr[0][0][0][mx])
 
 ```
