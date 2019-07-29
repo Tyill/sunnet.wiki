@@ -457,9 +457,7 @@ Output nodes do not have additional parameters.<br/>
  "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
  "freeze":"0",            Do not change weights. Optional parameter [0/1]
  "useBias":"1",           +bias. Optional parameter [0/1]
- "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
  "gpuDeviceId":"0"        GPU Id. Optional parameter
- "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
  }        
 ```
 The default parameters are specified.
@@ -486,9 +484,7 @@ The default parameters are specified.
  "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
  "freeze":"0"             Do not change weights. Optional parameter [0/1]
  "useBias":"1"            +bias. Optional parameter [0/1]
- "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
  "gpuDeviceId":"0"        GPU Id. Optional parameter 
- "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
  "checkPadding:0"         Check correct padding and size of mask. Optional parameter [0/1]
  }        
 ```
@@ -513,9 +509,7 @@ The default parameters are specified.
  "lmbRegular":"0.001",    Optimizer of weights l2Norm. Optional parameter [0..1.F]
  "dropOut":"0.0",         Random disconnection of neurons. Optional parameter [0..1.F]
  "freeze":"0"             Do not change weights. Optional parameter [0/1]
- "mode":"CPU"             Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
  "gpuDeviceId":"0"        GPU Id. Optional parameter
- "gpuClearMem:0"          Clear memory GPU. Optional parameter [0/1]
  }        
 ```
 The default parameters are specified.
@@ -528,9 +522,7 @@ The default parameters are specified.
  "kernel":"2",           Square Mask Size. Optional parameter (> 0) 
  "stride":"2",           Mask movement step. Optional parameter (> 0)
  "pool":"max",           Operator Type: "max" or "avg". Optional parameter 
- "mode":"CPU"            Сalculation mode: "CPU", "CUDA" or "OpenCL"(for the future). Optional parameter
- "gpuClearMem:0"         Clear memory GPU. Optional parameter [0/1]
- }        
+}        
 ```
 The default parameters are specified.<br/> 
 If the mask does not completely enter the image, the image automatically extends around the edges.
@@ -787,10 +779,7 @@ Activation function operator.<br/>
 
 ```
 "OperatorName":"BatchNorm",
-"OperatorParams":{
- "bnType: "postActive"     postActive/beforeActive for Convolution layer,
-                           byChannels/byLayer for BatchNorm layer
-}     
+"OperatorParams":{}     
 ```
 
 #### UserLayer
@@ -873,35 +862,34 @@ int main(int argc, char* argv[])
         "\"NodeName\":\"C1\","
         "\"NextNodes\":\"C2\","
         "\"OperatorName\":\"Convolution\","
-        "\"OperatorParams\":{\"filters\":\"15\",\"mode\":\"CUDA\"}"
+        "\"OperatorParams\":{\"filters\":\"15\"}"
         "},"
 
         "{"
         "\"NodeName\":\"C2\","
         "\"NextNodes\":\"P1\","
         "\"OperatorName\":\"Convolution\","
-        "\"OperatorParams\":{\"filters\":\"15\",\"mode\":\"CUDA\"}"
+        "\"OperatorParams\":{\"filters\":\"15\"}"
         "},"
 
         "{"
         "\"NodeName\":\"P1\","
         "\"NextNodes\":\"FC1\","
-        "\"OperatorName\":\"Pooling\","
-        "\"OperatorParams\":{\"mode\":\"CUDA\"}"
+        "\"OperatorName\":\"Pooling\"       
         "},"
 
         "{"
         "\"NodeName\":\"FC1\","
         "\"NextNodes\":\"FC2\","
         "\"OperatorName\":\"FullyConnected\","
-        "\"OperatorParams\":{\"units\":\"128\",\"mode\":\"CUDA\"}"
+        "\"OperatorParams\":{\"units\":\"128\"}"
         "},"
 
         "{"
         "\"NodeName\":\"FC2\","
         "\"NextNodes\":\"LS\","
         "\"OperatorName\":\"FullyConnected\","
-        "\"OperatorParams\":{\"units\":\"10\",\"mode\":\"CUDA\"}"
+        "\"OperatorParams\":{\"units\":\"10\"}"
         "},"
 
         "{"
@@ -926,7 +914,7 @@ int main(int argc, char* argv[])
         return -1;
     }
 
-    string imgPath = "c:\\C++\\skyNet\\example\\mnist\\images\\";
+    string imgPath = "c:\\cpp\\skyNet\\example\\mnist\\images\\";
   
     int batchSz = 100, classCnt = 10, w = 28, h = 28; float lr = 0.001F;
     vector<vector<string>> imgName(classCnt);
