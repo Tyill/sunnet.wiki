@@ -297,9 +297,7 @@ Example:
         public optimizer opt = new optimizer(optimizer.type.adam); ///< Optimizer of weights. Optional parameter
         public float dropOut = 0.0f;                               ///< Random disconnection of neurons. Optional parameter [0..1.F]
         public batchNormType bnorm = new batchNormType(batchNormType.type.none); ///< Type of batch norm. Optional parameter
-        public calcMode mode = new calcMode(calcMode.type.CPU);    ///< Сalculation mode. Optional parameter           
         public uint gpuDeviceId = 0;                               ///< GPU Id. Optional parameter
-        public bool gpuClearMem = false;                           ///< Clear memory GPU. Optional parameter
         public bool freeze = false;                                ///< Do not change weights. Optional parameter
         public bool useBias= true;                                 ///< +bias. Optional parameter
         public weightInit wini = new weightInit(weightInit.type.he); ///< Type of initialization of weights. Optional parameter
@@ -332,9 +330,7 @@ The default parameters are specified.
         public int padding = 0;                       ///< Padding around the edges. Optional parameter
         public uint stride = 1;                       ///< Mask movement step. Optional parameter(> 0)
         public uint dilate = 1;                       ///< Expansion mask. Optional parameter(> 0)
-        public calcMode mode = new calcMode(calcMode.type.CPU);        ///< Сalculation mode. Optional parameter           
         public uint gpuDeviceId = 0;                  ///< GPU Id. Optional parameter
-        public bool gpuClearMem = false;              ///< Clear memory GPU. Optional parameter
         public bool freeze = false;                   ///< Do not change weights. Optional parameter
         public bool useBias= true;                    ///< +bias. Optional parameter
         public weightInit wini = new weightInit(weightInit.type.he);   ///< Type of initialization of weights. Optional parameter
@@ -365,9 +361,7 @@ The default parameters are specified.
         public uint fWidth = 3;                       ///< Width of mask. Optional parameter(> 0)
         public uint fHeight = 3;                      ///< Height of mask. Optional parameter(> 0)
         public uint stride = 1;                       ///< Mask movement step. Optional parameter(> 0)
-        public calcMode mode = new calcMode(calcMode.type.CPU);        ///< Сalculation mode. Optional parameter           
         public uint gpuDeviceId = 0;                  ///< GPU Id. Optional parameter
-        public bool gpuClearMem = false;              ///< Clear memory GPU. Optional parameter
         public bool freeze = false;                   ///< Do not change weights. Optional parameter
         public weightInit wini = new weightInit(weightInit.type.he);   ///< Type of initialization of weights. Optional parameter
         public float decayMomentDW = 0.9F;            ///< Optimizer of weights moment change. Optional parameter [0..1.F]
@@ -392,10 +386,8 @@ The default parameters are specified.
         public uint kernel = 2;              ///< Square Mask Size. Optional parameter (> 0) 
         public uint stride = 2;              ///< Mask movement step. Optional parameter(> 0)
         public pooling pool = new pooling(pooling.type.max);    ///< Operator Type. Optional parameter 
-        public calcMode mode = new calcMode(calcMode.type.CPU); ///< Сalculation mode. Optional parameter           
         public uint gpuDeviceId = 0;         ///< GPU Id. Optional parameter
-        public bool gpuClearMem = false;     ///< Clear memory GPU. Optional parameter
-
+      
         .... 
 ```
 The default parameters are specified.<br/> 
@@ -646,12 +638,9 @@ Activation function operator.<br/>
     /// </summary>
     public class BatchNormLayer : IOperator
     {
-        public batchNormType bnorm = new batchNormType(batchNormType.type.byChannels); ///< Type of batch norm. Optional parameter
+        public batchNormType bnorm = new batchNormType(); 
        
-        public BatchNormLayer(batchNormType bnorm_)
-        {
-            bnorm = bnorm_;
-        }
+        public BatchNormLayer(){}
 ```
 
 #### UserLayer
@@ -706,14 +695,14 @@ namespace Test
             Console.WriteLine("Version snlib " + ver);
 
             snet.addNode("Input", new sn.Input(), "C1")
-                .addNode("C1", new sn.Convolution(15, 0, sn.calcMode.type.CUDA), "C2")
-                .addNode("C2", new sn.Convolution(15, 0, sn.calcMode.type.CUDA), "P1")
-                .addNode("P1", new sn.Pooling(sn.calcMode.type.CUDA), "FC1")
-                .addNode("FC1", new sn.FullyConnected(128, sn.calcMode.type.CUDA), "FC2")
-                .addNode("FC2", new sn.FullyConnected(10, sn::calcMode.type.CUDA), "LS")
+                .addNode("C1", new sn.Convolution(15, 0), "C2")
+                .addNode("C2", new sn.Convolution(15, 0), "P1")
+                .addNode("P1", new sn.Pooling(), "FC1")
+                .addNode("FC1", new sn.FullyConnected(128), "FC2")
+                .addNode("FC2", new sn.FullyConnected(10), "LS")
                 .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
 
-            string imgPath = "c://C++//skyNet//example//mnist//images//";
+            string imgPath = "c://cpp//skyNet//example//mnist//images//";
 
                       
             uint batchSz = 100, classCnt = 10, w = 28, h = 28; float lr = 0.001F;
@@ -728,7 +717,7 @@ namespace Test
                 return;
             }
 
-            string wpath = "c:/C++/w.dat";
+            string wpath = "c:/cpp/w.dat";
             if (snet.loadAllWeightFromFile(wpath))
                 Console.WriteLine("Load weight ok path: " + wpath);
             else
@@ -842,16 +831,9 @@ namespace Test
             Console.ReadKey();
             return;           
         }
-    }              
-            
+    }       
 }
-
 ```
-
-
-#### CIFAR-10
-![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.png)
-```csharp
 
 using System;
 using System.Collections.Generic;
@@ -895,26 +877,26 @@ namespace Test
 
             string ver = snet.versionLib();
             Console.WriteLine("Version snlib " + ver);
-                   
+        
             snet.addNode("Input", new sn.Input(), "C1")
-                .addNode("C1", new sn.Convolution(15, -1, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "C2")
-                .addNode("C2", new sn.Convolution(15, 0, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "P1")
-                .addNode("P1", new sn.Pooling(sn.calcMode.type.CUDA), "C3")
+                .addNode("C1", new sn.Convolution(15, -1, sn.batchNormType.type.beforeActive), "C2")
+                .addNode("C2", new sn.Convolution(15, 0, sn.batchNormType.type.beforeActive), "P1")
+                .addNode("P1", new sn.Pooling(), "C3")
 
-                .addNode("C3", new sn.Convolution(25, -1, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "C4")
-                .addNode("C4", new sn.Convolution(25, 0, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "P2")
-                .addNode("P2", new sn.Pooling(sn.calcMode.type.CUDA), "C5")
+                .addNode("C3", new sn.Convolution(25, -1, sn.batchNormType.type.beforeActive), "C4")
+                .addNode("C4", new sn.Convolution(25, 0, sn.batchNormType.type.beforeActive), "P2")
+                .addNode("P2", new sn.Pooling(), "C5")
 
-                .addNode("C5", new sn.Convolution(25, -1, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "C6")
-                .addNode("C6", new sn.Convolution(25, 0, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "P3")
-                .addNode("P3", new sn.Pooling(sn.calcMode.type.CUDA), "FC1")
+                .addNode("C5", new sn.Convolution(25, -1, sn.batchNormType.type.beforeActive), "C6")
+                .addNode("C6", new sn.Convolution(25, 0, sn.batchNormType.type.beforeActive), "P3")
+                .addNode("P3", new sn.Pooling(), "FC1")
 
-                .addNode("FC1", new sn.FullyConnected(2048, sn.calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "FC2")
-                .addNode("FC2", new sn.FullyConnected(128, sn::calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "FC3")
-                .addNode("FC3", new sn.FullyConnected(10, sn::calcMode.type.CUDA, sn.batchNormType.type.beforeActive), "LS")
+                .addNode("FC1", new sn.FullyConnected(2048), "FC2")
+                .addNode("FC2", new sn.FullyConnected(128), "FC3")
+                .addNode("FC3", new sn.FullyConnected(10), "LS")
                 .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
 
-            string imgPath = "c://C++//skyNet//example//cifar10//images//";
+            string imgPath = "c://cpp//skyNet//example//cifar10//images//";
 
                       
             uint batchSz = 100, classCnt = 10, w = 32, h = 32, d = 3; float lr = 0.001F;
@@ -929,7 +911,7 @@ namespace Test
                 return;
             }
 
-            string wpath = "c:/C++/w.dat";
+            string wpath = "c:/cpp/w.dat";
           //  if (snet.loadAllWeightFromFile(wpath))
            //     Console.WriteLine("Load weight ok path: " + wpath);
            // else
@@ -1045,8 +1027,10 @@ namespace Test
             Console.ReadKey();
             return;           
         }
-    }       
+    }              
+            
 }
+
 ```
 
 
@@ -1069,10 +1053,10 @@ namespace Test
     class Program
     {
         static bool loadImage(string imgPath, List<string> imgName)
-        {           
-           
+        {
+
             string dir = imgPath;
-               
+
             string[] files = Directory.GetFiles(dir);
             foreach (string s in files)
             {
@@ -1082,54 +1066,54 @@ namespace Test
         }
 
         static void Main(string[] args)
-        {           
+        {
             sn.Net snet = new sn.Net();
 
             string ver = snet.versionLib();
             Console.WriteLine("Version snlib " + ver);
-                   
+
             snet.addNode("In", new sn.Input(), "C1")
-                .addNode("C1", new sn.Convolution(10, -1, sn::calcMode.type.CUDA), "C2")
-                .addNode("C2", new sn.Convolution(10, 0, sn::calcMode.type.CUDA), "P1 Crop1")
+                .addNode("C1", new sn.Convolution(10, -1), "C2")
+                .addNode("C2", new sn.Convolution(10, 0), "P1 Crop1")
                 .addNode("Crop1", new sn.Crop(new sn.rect(0, 0, 487, 487)), "Rsz1")
                 .addNode("Rsz1", new sn.Resize(new sn.diap(0, 10), new sn.diap(0, 10)), "Conc1")
-                .addNode("P1", new sn.Pooling(sn.calcMode.type.CUDA), "C3")
-               
-                .addNode("C3", new sn.Convolution(10, -1, sn::calcMode.type.CUDA), "C4")
-                .addNode("C4", new sn.Convolution(10, 0, sn::calcMode.type.CUDA), "P2 Crop2")
+                .addNode("P1", new sn.Pooling(), "C3")
+
+                .addNode("C3", new sn.Convolution(10, -1), "C4")
+                .addNode("C4", new sn.Convolution(10, 0), "P2 Crop2")
                 .addNode("Crop2", new sn.Crop(new sn.rect(0, 0, 247, 247)), "Rsz2")
                 .addNode("Rsz2", new sn.Resize(new sn.diap(0, 10), new sn.diap(0, 10)), "Conc2")
-                .addNode("P2", new sn.Pooling(sn.calcMode.type.CUDA), "C5")
-               
-                .addNode("C5", new sn.Convolution(10, 0, sn.calcMode.type.CUDA), "C6")
-                .addNode("C6", new sn.Convolution(10, 0, sn.calcMode.type.CUDA), "DC1")
-                .addNode("DC1", new sn.Deconvolution(10, sn.calcMode.type.CUDA), "Rsz3")
+                .addNode("P2", new sn.Pooling(), "C5")
+
+                .addNode("C5", new sn.Convolution(10, 0), "C6")
+                .addNode("C6", new sn.Convolution(10, 0), "DC1")
+                .addNode("DC1", new sn.Deconvolution(10, 0), "Rsz3")
                 .addNode("Rsz3", new sn.Resize(new sn.diap(0, 10), new sn.diap(10, 20)), "Conc2")
-               
+
                 .addNode("Conc2", new sn.Concat("Rsz2 Rsz3"), "C7")
-               
-                .addNode("C7", new sn.Convolution(10, 0, sn.calcMode.type.CUDA), "C8")
-                .addNode("C8", new sn.Convolution(10, 0, sn.calcMode.type.CUDA), "DC2")
-                .addNode("DC2", new sn.Deconvolution(10, sn.calcMode.type.CUDA), "Rsz4")
+
+                .addNode("C7", new sn.Convolution(10, 0), "C8")
+                .addNode("C8", new sn.Convolution(10, 0), "DC2")
+                .addNode("DC2", new sn.Deconvolution(10, 0), "Rsz4")
                 .addNode("Rsz4", new sn.Resize(new sn.diap(0, 10), new sn.diap(10, 20)), "Conc1")
-               
+
                 .addNode("Conc1", new sn.Concat("Rsz1 Rsz4"), "C9")
 
-                .addNode("C9", new sn.Convolution(10, 0, sn.calcMode.type.CUDA), "C10");
-            
-            sn.Convolution convOut = new sn.Convolution(1, 0, sn.calcMode.type.CUDA);
+                .addNode("C9", new sn.Convolution(10, 0), "C10");
+
+            sn.Convolution convOut = new sn.Convolution(1, 0);
             convOut.act = new sn.active(sn.active.type.sigmoid);
             snet.addNode("C10", convOut, "LS")
                 .addNode("LS", new sn.LossFunction(sn.lossType.type.binaryCrossEntropy), "Output");
+                       
+            string imgPath = "c://cpp//other//skyNet//example//unet//images//";
+            string targPath = "c://cpp//other//skyNet//example//unet//labels//";
 
-            string imgPath = "c://C++//skyNet//example//unet//images//";
-            string targPath = "c://C++//skyNet//example//unet//labels//";
 
-                      
             uint batchSz = 3, w = 512, h = 512, wo = 483, ho = 483; float lr = 0.001F;
             List<string> imgName = new List<string>();
             List<string> targName = new List<string>();
-           
+
             if (!loadImage(imgPath, imgName) ||
                 !loadImage(targPath, targName))
             {
@@ -1138,58 +1122,59 @@ namespace Test
                 return;
             }
 
-            string wpath = "c:/C++/w.dat";
-          //  if (snet.loadAllWeightFromFile(wpath))
-           //     Console.WriteLine("Load weight ok path: " + wpath);
-           // else
-           //     Console.WriteLine("Load weight err path: " + wpath);
+            string wpath = "c:/cpp/w.dat";
+            //  if (snet.loadAllWeightFromFile(wpath))
+            //     Console.WriteLine("Load weight ok path: " + wpath);
+            // else
+            //     Console.WriteLine("Load weight err path: " + wpath);
 
-          
+
             sn.Tensor inLayer = new sn.Tensor(new sn.snLSize(w, h, 1, batchSz));
             sn.Tensor targetLayer = new sn.Tensor(new sn.snLSize(wo, ho, 1, batchSz));
             sn.Tensor outLayer = new sn.Tensor(new sn.snLSize(wo, ho, 1, batchSz));
-                  
+
             float accuratSumm = 0;
-            for (int k = 0; k < 1000; ++k){
+            for (int k = 0; k < 1000; ++k)
+            {
 
                 targetLayer.reset();
                 Random rnd = new Random();
 
                 for (int i = 0; i < batchSz; ++i)
-                {                   
+                {
                     // image
                     int nimg = rnd.Next(0, imgName.Count);
 
                     // read
-                    Bitmap img = new Bitmap(imgName[nimg]);                   
+                    Bitmap img = new Bitmap(imgName[nimg]);
                     unsafe
                     {
-                        float* refData = inLayer.data() + i * w * h;                    
+                        float* refData = inLayer.data() + i * w * h;
                         int nr = img.Height, nc = img.Width;
                         System.Drawing.Imaging.BitmapData bmd = img.LockBits(new Rectangle(0, 0, img.Width, img.Height),
                             System.Drawing.Imaging.ImageLockMode.ReadWrite, img.PixelFormat);
-                      
-                        IntPtr ptData = bmd.Scan0;                       
+
+                        IntPtr ptData = bmd.Scan0;
                         for (int r = 0; r < nr; ++r)
                         {
                             for (int c = 0; c < nc; ++c)
                             {
                                 refData[r * nc + c] = Marshal.ReadByte(ptData);
-                               
-                                ptData += 4;                               
+
+                                ptData += 4;
                             }
                         }
                         img.UnlockBits(bmd);
 
-                       
+
                         Bitmap imgTrg = new Bitmap(new Bitmap(targName[nimg]), new Size((int)wo, (int)ho));
                         nr = imgTrg.Height; nc = imgTrg.Width;
 
                         float* targData = targetLayer.data() + i * wo * ho;
-                                                
+
                         System.Drawing.Imaging.BitmapData bmdTrg = imgTrg.LockBits(new Rectangle(0, 0, nc, nr),
                         System.Drawing.Imaging.ImageLockMode.ReadWrite, imgTrg.PixelFormat);
-                       
+
                         IntPtr ptTrg = bmdTrg.Scan0;
                         for (int r = 0; r < nr; ++r)
                         {
@@ -1201,19 +1186,19 @@ namespace Test
                             }
                         }
                         imgTrg.UnlockBits(bmdTrg);
-                                            
+
                     }
                 }
 
                 // training
                 float accurat = 0;
                 snet.training(lr, inLayer, outLayer, targetLayer, ref accurat);
-                               
+
                 // calc error              
                 accuratSumm += accurat;
 
                 Console.WriteLine(k.ToString() + " accurate " + (accuratSumm / (k + 1)).ToString() + " " +
-                    snet.getLastErrorStr());        
+                    snet.getLastErrorStr());
             }
 
             if (snet.saveAllWeightToFile(wpath))
@@ -1222,10 +1207,10 @@ namespace Test
                 Console.WriteLine("Save weight err path: " + wpath);
 
             Console.ReadKey();
-            return;           
+            return;
         }
-    }              
-            
+    }
+
 }
 ```
 
@@ -1243,6 +1228,7 @@ using System.Runtime.InteropServices;
 using System.Drawing;
 using System.IO;
 using sn = SN_API;
+using SN_API;
 
 namespace Test
 {
@@ -1341,8 +1327,8 @@ namespace Test
                 }
              }
 
-           // for check: c:\cpp\other\skyNet\example\resnet50\imagenet_class_index.json
-   
+            // for check: c:\cpp\other\skyNet\example\resnet50\imagenet_class_index.json
+                
             Console.WriteLine("inx " + maxOutInx.ToString() + " accurate " + maxval.ToString() + " " + snet.getLastErrorStr());
             Console.ReadKey();
             return;
