@@ -837,7 +837,7 @@ namespace Test
 ```
 
 #### CIFAR-10
-![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.jpg)
+![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.png)
 ```csharp
 
 
