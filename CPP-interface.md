@@ -58,8 +58,8 @@ Example:
     sn::Net snet;
     
     snet.addNode("Input", sn::Input(), "FC1")
-        .addNode("FC1", sn::FullyConnected(125, sn::calcMode::CPU), "FC2")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "LS")
+        .addNode("FC1", sn::FullyConnected(125), "FC2")
+        .addNode("FC2", sn::FullyConnected(10), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 ```
 
@@ -243,7 +243,7 @@ Example:
     sn::Net snet;
     
     snet.addNode("Input", sn::Input(), "FC1")
-        .addNode("FC1", sn::FullyConnected(125, sn::calcMode::CPU), "FC2")
+        .addNode("FC1", sn::FullyConnected(125), "FC2")
         .
         .
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
@@ -262,9 +262,7 @@ Example:
         optimizer opt = optimizer::adam;           ///< Optimizer of weights. Optional parameter
         snFloat dropOut = 0.0;                     ///< Random disconnection of neurons. Optional parameter [0..1.F]
         batchNormType bnorm = batchNormType::none; ///< Type of batch norm. Optional parameter
-        calcMode mode = calcMode::CPU;             ///< Сalculation mode. Optional parameter           
         uint32_t gpuDeviceId = 0;                  ///< GPU Id
-        bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
         bool freeze = false;                       ///< Do not change weights. Optional parameter
         bool useBias = true;                       ///< +bias. Optional parameter
         weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
@@ -299,9 +297,7 @@ The default parameters are specified.
         uint32_t padding = 0;                      ///< Padding around the edges. Optional parameter
         uint32_t stride = 1;                       ///< Mask movement step. Optional parameter(> 0)
         uint32_t dilate = 1;                       ///< Expansion mask (> 0). Optional parameter(> 0)
-        calcMode mode = calcMode::CPU;             ///< Сalculation mode. Optional parameter           
         uint32_t gpuDeviceId = 0;                  ///< GPU Id
-        bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
         bool freeze = false;                       ///< Do not change weights. Optional parameter
         bool useBias= true;                        ///< +bias. Optional parameter
         weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
@@ -332,9 +328,7 @@ The default parameters are specified.
         uint32_t fWidth = 3;                       ///< Width of mask. Optional parameter(> 0)
         uint32_t fHeight = 3;                      ///< Height of mask. Optional parameter(> 0)
         uint32_t stride = 2;                       ///< Mask movement step. Optional parameter(> 0)
-        calcMode mode = calcMode::CPU;             ///< Сalculation mode. Optional parameter           
         uint32_t gpuDeviceId = 0;                  ///< GPU Id
-        bool gpuClearMem = false;                  ///< Clear memory GPU. Optional parameter
         bool freeze = false;                       ///< Do not change weights. Optional parameter
         weightInit wini = weightInit::he;          ///< Type of initialization of weights. Optional parameter
         snFloat decayMomentDW = 0.9;               ///< Optimizer of weights moment change. Optional parameter [0..1.F]
@@ -360,13 +354,10 @@ The default parameters are specified.
         uint32_t kernel = 2;              ///< Square Mask Size. Optional parameter (> 0) 
         uint32_t stride = 2;              ///< Mask movement step. Optional parameter(> 0)
         poolType pool = poolType::max;    ///< Operator Type. Optional parameter 
-        calcMode mode = calcMode::CPU;    ///< Сalculation mode. Optional parameter           
         uint32_t gpuDeviceId = 0;         ///< GPU Id
-        bool gpuClearMem = false;         ///< Clear memory GPU. Optional parameter
-
+      
         Pooling(uint32_t kernel_ = 2,
-            poolType pool_ = poolType::max,
-            calcMode mode_ = calcMode::CPU,
+            poolType pool_ = poolType::max          
         .... 
 ```
 The default parameters are specified.<br/> 
@@ -420,8 +411,8 @@ Example:
     
     snet.addNode("Input", sn::Input(), "SW")
         .addNode("SW", sn::Switch(), "FC1 FC2")
-        .addNode("FC1", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
+        .addNode("FC1", sn::FullyConnected(10), "Sum")
+        .addNode("FC2", sn::FullyConnected(10), "Sum")
         .addNode("Sum", sn::Summator(), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 ```
@@ -451,9 +442,9 @@ Example:
     
     snet.addNode("Input", sn::Input(), "SW")
         .addNode("SW", sn::Switch(), "FC1 FC2")
-        .addNode("FC1", sn::FullyConnected(10, sn::calcMode::CPU), "LC")
+        .addNode("FC1", sn::FullyConnected(10), "LC")
         .addNode("LC", sn::Lock(sn::lockType::unlock), "Sum")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
+        .addNode("FC2", sn::FullyConnected(10), "Sum")
         .addNode("Sum", sn::Summator(), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 ```
@@ -482,8 +473,8 @@ namespace sn = SN_API;
     sn::Net snet;
     
     snet.addNode("Input", sn::Input(), "FC1 FC2")
-        .addNode("FC1", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CPU), "Sum")
+        .addNode("FC1", sn::FullyConnected(10), "Sum")
+        .addNode("FC2", sn::FullyConnected(10), "Sum")
         .addNode("Sum", sn::Summator(), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 ```
@@ -523,10 +514,10 @@ Example:
     
     snet.addNode("Input", sn::Input(), "C1 C2")
 
-        .addNode("C1", sn::Convolution(20, sn::calcMode::CPU), "R1")
+        .addNode("C1", sn::Convolution(20), "R1")
         .addNode("R1", sn::Resize(sn::diap(0 20), sn::diap(0 20), "Conc")
 
-        .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "R2")
+        .addNode("C2", sn::Convolution(20), "R2")
         .addNode("R2", sn::Resize(sn::diap(0 20), sn::diap(20 40)), "Conc")
 
         .addNode("Conc", sn::Concat("R1 R2"), "LS")
@@ -558,10 +549,10 @@ Example:
     
     snet.addNode("Input", sn::Input(), "C1 C2")
 
-        .addNode("C1", sn::Convolution(20, sn::calcMode::CPU), "R1")
+        .addNode("C1", sn::Convolution(20), "R1")
         .addNode("R1", sn::Resize(sn::diap(0 20), sn::diap(0 20), "Conc")
 
-        .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "R2")
+        .addNode("C2", sn::Convolution(20), "R2")
         .addNode("R2", sn::Resize(sn::diap(0 20), sn::diap(20 40)), "Conc")
 
         .addNode("Conc", sn::Concat("R1 R2"), "LS")
@@ -595,9 +586,7 @@ Activation function operator.<br/>
 
     public:
 
-        batchNormType bnType;
-
-        BatchNormLayer(batchNormType bnType_) : bnType(bnType_){};
+        BatchNormLayer(){};
 ```
 
 #### UserLayer
@@ -625,15 +614,16 @@ Example:
     net.addUserCBack("myLayer", myLayer, 0);
     
     snet.addNode("Input", sn::Input(), "C1 C2")
-        .addNode("C1", sn::Convolution(20, sn::calcMode::CPU), "UL")
+        .addNode("C1", sn::Convolution(20), "UL")
         .addNode("UL", sn::UserLayer("myLayer"), "C2")
-        .addNode("C2", sn::Convolution(20, sn::calcMode::CPU), "LS")
+        .addNode("C2", sn::Convolution(20), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 ```
 
 #### MNIST
 ![](https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg)
 ```cpp
+
 
 #include <string>
 #include <iostream>
@@ -687,14 +677,14 @@ int main(int argc, char* argv[]){
     sn::Net snet;
         
     snet.addNode("Input", sn::Input(), "C1")
-        .addNode("C1", sn::Convolution(15, sn::calcMode::CUDA), "C2")
-        .addNode("C2", sn::Convolution(15, sn::calcMode::CUDA), "P1")
-        .addNode("P1", sn::Pooling(sn::calcMode::CUDA), "FC1")
-        .addNode("FC1", sn::FullyConnected(128, sn::calcMode::CUDA), "FC2")
-        .addNode("FC2", sn::FullyConnected(10, sn::calcMode::CUDA), "LS")
+        .addNode("C1", sn::Convolution(15, 3, 0, 1, sn::batchNormType::none, sn::active::relu), "C2")
+        .addNode("C2", sn::Convolution(15, 3, 0, 1, sn::batchNormType::none, sn::active::relu), "P1")
+        .addNode("P1", sn::Pooling(), "FC1")
+        .addNode("FC1", sn::FullyConnected(128, sn::batchNormType::none), "FC2")
+        .addNode("FC2", sn::FullyConnected(10), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 
-    string imgPath = "c://C++//skyNet//example//mnist//images//";
+    string imgPath = "c://cpp//other//skyNet//example//mnist//images//";
     
     int batchSz = 100, classCnt = 10, w = 28, h = 28; float lr = 0.001F;
     vector<vector<string>> imgName(classCnt);
@@ -707,6 +697,9 @@ int main(int argc, char* argv[]){
         return -1;
     }
 
+    //snet.loadAllWeightFromFile("c:\\cpp\\w.dat");
+
+
     sn::Tensor inLayer(sn::snLSize(w, h, 1, batchSz));
     sn::Tensor targetLayer(sn::snLSize(classCnt, 1, 1, batchSz));
     sn::Tensor outLayer(sn::snLSize(classCnt, 1, 1, batchSz));
@@ -714,7 +707,7 @@ int main(int argc, char* argv[]){
     size_t sum_metric = 0;
     size_t num_inst = 0;
     float accuratSumm = 0;
-    for (int k = 0; k < 1000; ++k){
+    for (int k = 0; k < 10; ++k){
 
         targetLayer.clear();
        
@@ -760,7 +753,7 @@ int main(int argc, char* argv[]){
             outLayer,
             targetLayer,
             accurat);
-
+     
         // calc error
         sn::snFloat* targetData = targetLayer.data();
         sn::snFloat* outData = outLayer.data();
@@ -782,6 +775,8 @@ int main(int argc, char* argv[]){
         cout << k << " accurate " << accuratSumm / k << " " << snet.getLastErrorStr() << endl;        
     }
     
+    snet.saveAllWeightToFile("c:\\cpp\\w.dat");
+
     system("pause");
     return 0;
 }
@@ -792,6 +787,7 @@ int main(int argc, char* argv[]){
 #### CIFAR-10
 ![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.png)
 ```cpp
+
 
 #include <string>
 #include <iostream>
@@ -844,24 +840,24 @@ int main(int argc, char* argv[]){
        
     sn::Net snet;   
     snet.addNode("Input", sn::Input(), "C1")
-        .addNode("C1", sn::Convolution(15, -1, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "C2")
-        .addNode("C2", sn::Convolution(15, 0, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "P1")
-        .addNode("P1", sn::Pooling(sn::calcMode::CUDA), "C3")
+        .addNode("C1", sn::Convolution(15, 3, -1, 1,  sn::batchNormType::beforeActive), "C2")
+        .addNode("C2", sn::Convolution(15, 3, 0, 1, sn::batchNormType::beforeActive), "P1")
+        .addNode("P1", sn::Pooling(), "C3")
      
-        .addNode("C3", sn::Convolution(25, -1, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "C4")
-        .addNode("C4", sn::Convolution(25, 0, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "P2")
-        .addNode("P2", sn::Pooling(sn::calcMode::CUDA), "C5")
+        .addNode("C3", sn::Convolution(25, 3, -1, 1, sn::batchNormType::beforeActive), "C4")
+        .addNode("C4", sn::Convolution(25, 3, 0, 1, sn::batchNormType::beforeActive), "P2")
+        .addNode("P2", sn::Pooling(), "C5")
      
-        .addNode("C5", sn::Convolution(40, -1, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "C6")
-        .addNode("C6", sn::Convolution(40, 0, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "P3")
-        .addNode("P3", sn::Pooling(sn::calcMode::CUDA), "FC1")
+        .addNode("C5", sn::Convolution(40, 3, -1, 1, sn::batchNormType::beforeActive), "C6")
+        .addNode("C6", sn::Convolution(40, 3, 0, 1, sn::batchNormType::beforeActive), "P3")
+        .addNode("P3", sn::Pooling(), "FC1")
     
-        .addNode("FC1", sn::FullyConnected(2048, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "FC2")
-        .addNode("FC2", sn::FullyConnected(128, sn::calcMode::CUDA, sn::batchNormType::beforeActive), "FC3")
-        .addNode("FC3", sn::FullyConnected(10, sn::calcMode::CUDA), "LS")
+        .addNode("FC1", sn::FullyConnected(2048, sn::batchNormType::beforeActive), "FC2")
+        .addNode("FC2", sn::FullyConnected(128, sn::batchNormType::beforeActive), "FC3")
+        .addNode("FC3", sn::FullyConnected(10), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 
-    string imgPath = "c://C++//skyNet//example//cifar10//images//";
+    string imgPath = "c://cpp//other//skyNet//example//cifar10//images//";
     
     int batchSz = 100, classCnt = 10, w = 28, h = 28, d = 3; float lr = 0.001F;
     vector<vector<string>> imgName(classCnt);
@@ -954,12 +950,14 @@ int main(int argc, char* argv[]){
     system("pause");
     return 0;
 }
+
 ```
 
 
 #### UNET-tiny
 ![](https://github.com/Tyill/skynet/blob/master/example/unet/unet.png)
 ```cpp
+
 
 #include <string>
 #include <iostream>
@@ -997,7 +995,7 @@ bool loadImage(string& imgPath, int classCnt, vector<string>& imgName, int& imgC
             imgName.push_back(p.filename());
         }
         ++it;
-        ++cnt; if (cnt > 1000) break;
+        ++cnt;
     }
 
     imgCntDir = cnt;
@@ -1010,43 +1008,41 @@ int main(int argc, char* argv[]){
     sn::Net snet;   
  
     snet.addNode("In", sn::Input(), "C1")
-        .addNode("C1", sn::Convolution(10, -1, sn::calcMode::CUDA), "C2")
-        .addNode("C2", sn::Convolution(10, 0, sn::calcMode::CUDA), "P1 Crop1")
+        .addNode("C1", sn::Convolution(10, -1), "C2")
+        .addNode("C2", sn::Convolution(10, 0), "P1 Crop1")
         .addNode("Crop1", sn::Crop(sn::rect(0, 0, 487, 487)), "Rsz1")
         .addNode("Rsz1", sn::Resize(sn::diap(0, 10), sn::diap(0, 10)), "Conc1")
-        .addNode("P1", sn::Pooling(sn::calcMode::CUDA), "C3")
+        .addNode("P1", sn::Pooling(), "C3")
 
-        .addNode("C3", sn::Convolution(10, -1, sn::calcMode::CUDA), "C4")
-        .addNode("C4", sn::Convolution(10, 0, sn::calcMode::CUDA), "P2 Crop2")
+        .addNode("C3", sn::Convolution(10, -1), "C4")
+        .addNode("C4", sn::Convolution(10, 0), "P2 Crop2")
         .addNode("Crop2", sn::Crop(sn::rect(0, 0, 247, 247)), "Rsz2")
         .addNode("Rsz2", sn::Resize(sn::diap(0, 10), sn::diap(0, 10)), "Conc2")
-        .addNode("P2", sn::Pooling(sn::calcMode::CUDA), "C5")
+        .addNode("P2", sn::Pooling(), "C5")
 
-        .addNode("C5", sn::Convolution(10, 0, sn::calcMode::CUDA), "C6")
-        .addNode("C6", sn::Convolution(10, 0, sn::calcMode::CUDA), "DC1")
-        .addNode("DC1", sn::Deconvolution(10, sn::calcMode::CUDA), "Rsz3")
+        .addNode("C5", sn::Convolution(10, 0), "C6")
+        .addNode("C6", sn::Convolution(10, 0), "DC1")
+        .addNode("DC1", sn::Deconvolution(10, sn::active::relu), "Rsz3")
         .addNode("Rsz3", sn::Resize(sn::diap(0, 10), sn::diap(10, 20)), "Conc2")
 
         .addNode("Conc2", sn::Concat("Rsz2 Rsz3"), "C7")
 
-        .addNode("C7", sn::Convolution(10, 0, sn::calcMode::CUDA), "C8")
-        .addNode("C8", sn::Convolution(10, 0, sn::calcMode::CUDA), "DC2")
-        .addNode("DC2", sn::Deconvolution(10, sn::calcMode::CUDA), "Rsz4")
+        .addNode("C7", sn::Convolution(10, 0), "C8")
+        .addNode("C8", sn::Convolution(10, 0), "DC2")
+        .addNode("DC2", sn::Deconvolution(10, sn::active::relu), "Rsz4")
         .addNode("Rsz4", sn::Resize(sn::diap(0, 10), sn::diap(10, 20)), "Conc1")
 
         .addNode("Conc1", sn::Concat("Rsz1 Rsz4"), "C9")
 
-        .addNode("C9", sn::Convolution(10, 0, sn::calcMode::CUDA), "C10");
+        .addNode("C9", sn::Convolution(10, 0), "C10");
 
-    sn::Convolution convOut(1, 0, sn::calcMode::CUDA);
+    sn::Convolution convOut(1, 0);
     convOut.act = sn::active::sigmoid;
-    
     snet.addNode("C10", convOut, "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::binaryCrossEntropy), "Output");
-
     
-    string imgPath = "c://C++//skyNet//example//unet//images//";
-    string labelPath = "c://C++//skyNet//example//unet//labels//";
+    string imgPath = "c://cpp//other//skyNet//example//unet//images//";
+    string labelPath = "c://cpp//other//skyNet//example//unet//labels//";
 
     int batchSz = 10, w = 512, h = 512, wo = 483, ho = 483; float lr = 0.001F;
     vector<string> imgName;
@@ -1119,6 +1115,7 @@ int main(int argc, char* argv[]){
     system("pause");
     return 0;
 }
+
 ```
 
 #### ResNet50
@@ -1128,6 +1125,7 @@ network creation example [here](https://github.com/Tyill/skynet/tree/master/exam
 
 ```cpp
 
+
 #include <string>
 #include <iostream>
 #include <sstream>
@@ -1135,6 +1133,8 @@ network creation example [here](https://github.com/Tyill/skynet/tree/master/exam
 #include <map>
 #include <filesystem>
 
+
+#include <omp.h>
 #include "../cpp/snNet.h"
 #include "../cpp/snTensor.h"
 #include "../cpp/snOperator.h"
@@ -1149,35 +1149,76 @@ network creation example [here](https://github.com/Tyill/skynet/tree/master/exam
 using namespace std;
 namespace sn = SN_API;
 
+
+void idntBlock(sn::Net& net, vector<uint32_t>&& filters, uint32_t kernelSize, string oprName, string nextOprName){
+    
+    net.addNode(oprName + "2a", sn::Convolution(filters[0], 1, 0, 1, sn::batchNormType::beforeActive, sn::active::relu), oprName + "2b")
+       .addNode(oprName + "2b", sn::Convolution(filters[1], kernelSize, -1, 1, sn::batchNormType::beforeActive, sn::active::relu), oprName + "2c")
+       .addNode(oprName + "2c", sn::Convolution(filters[2], 1, 0, 1, sn::batchNormType::beforeActive, sn::active::none), oprName + "Sum");
+
+    net.addNode(oprName + "Sum", sn::Summator(sn::summatorType::summ), oprName + "Act")
+       .addNode(oprName + "Act", sn::Activation(sn::active::relu), nextOprName);
+}
+
+void convBlock(sn::Net& net, vector<uint32_t>&& filters, uint32_t kernelSize, uint32_t stride, string oprName, string nextOprName){
+
+    net.addNode(oprName + "2a", sn::Convolution(filters[0], 1, 0, stride, sn::batchNormType::beforeActive, sn::active::relu), oprName + "2b")
+       .addNode(oprName + "2b", sn::Convolution(filters[1], kernelSize, -1, 1, sn::batchNormType::beforeActive, sn::active::relu), oprName + "2c")
+       .addNode(oprName + "2c", sn::Convolution(filters[2], 1, 0, 1, sn::batchNormType::beforeActive, sn::active::none), oprName + "Sum");
+
+    // shortcut
+    net.addNode(oprName + "1", sn::Convolution(filters[2], 1, 0, stride, sn::batchNormType::beforeActive, sn::active::none), oprName + "Sum");
+
+    // summator
+    net.addNode(oprName + "Sum", sn::Summator(sn::summatorType::summ), oprName + "Act")
+       .addNode(oprName + "Act", sn::Activation(sn::active::relu), nextOprName);
+}
+
+sn::Net createNet(){
+
+    auto net = sn::Net();
+
+    net.addNode("In", sn::Input(), "conv1")
+       .addNode("conv1", sn::Convolution(64, 7, 3, 2, sn::batchNormType::beforeActive, sn::active::none), "pool1_pad")
+       .addNode("pool1_pad", sn::Pooling(3, 2, sn::poolType::max), "res2a_branch1 res2a_branch2a");
+    
+    convBlock(net, vector<uint32_t>{ 64, 64, 256 }, 3, 1, "res2a_branch", "res2b_branch2a res2b_branchSum");
+    idntBlock(net, vector<uint32_t>{ 64, 64, 256 }, 3, "res2b_branch", "res2c_branch2a res2c_branchSum");
+    idntBlock(net, vector<uint32_t>{ 64, 64, 256}, 3, "res2c_branch", "res3a_branch1 res3a_branch2a");
+
+    convBlock(net, vector<uint32_t>{ 128, 128, 512 }, 3, 2, "res3a_branch", "res3b_branch2a res3b_branchSum");
+    idntBlock(net, vector<uint32_t>{ 128, 128, 512 }, 3, "res3b_branch", "res3c_branch2a res3c_branchSum");
+    idntBlock(net, vector<uint32_t>{ 128, 128, 512 }, 3, "res3c_branch", "res3d_branch2a res3d_branchSum");
+    idntBlock(net, vector<uint32_t>{ 128, 128, 512 }, 3, "res3d_branch", "res4a_branch1 res4a_branch2a");
+
+    convBlock(net, vector<uint32_t>{ 256, 256, 1024 }, 3, 2, "res4a_branch", "res4b_branch2a res4b_branchSum");
+    idntBlock(net, vector<uint32_t>{ 256, 256, 1024 }, 3, "res4b_branch", "res4c_branch2a res4c_branchSum");
+    idntBlock(net, vector<uint32_t>{ 256, 256, 1024 }, 3, "res4c_branch", "res4d_branch2a res4d_branchSum");
+    idntBlock(net, vector<uint32_t>{ 256, 256, 1024 }, 3, "res4d_branch", "res4e_branch2a res4e_branchSum");
+    idntBlock(net, vector<uint32_t>{ 256, 256, 1024 }, 3, "res4e_branch", "res4f_branch2a res4f_branchSum");
+    idntBlock(net, vector<uint32_t>{ 256, 256, 1024 }, 3, "res4f_branch", "res5a_branch1 res5a_branch2a");
+
+    convBlock(net, vector<uint32_t>{ 512, 512, 2048 }, 3, 2, "res5a_branch", "res5b_branch2a res5b_branchSum");
+    idntBlock(net, vector<uint32_t>{ 512, 512, 2048 }, 3, "res5b_branch", "res5c_branch2a res5c_branchSum");
+    idntBlock(net, vector<uint32_t>{ 512, 512, 2048 }, 3, "res5c_branch", "avg_pool");
+
+    net.addNode("avg_pool", sn::Pooling(7, 7, sn::poolType::avg), "fc1000")
+       .addNode("fc1000", sn::FullyConnected(1000, sn::active::none), "LS")
+       .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
+
+    return net;
+}
+
 int main(int argc, char* argv[]){
        
-    // using python for create file 'resNet50Struct.json' and 'resNet50Weights.dat' as: 
+    sn::Net snet = createNet();
+  
+    // using python for create file 'resNet50Weights.dat' as: 
     // CMD: cd c:\cpp\other\skyNet\example\resnet50\
     // CMD: python createNet.py  
-    string archPath = "c:/cpp/other/skyNet/example/resnet50/resNet50Struct.json",
-           weightPath = "c:/cpp/other/skyNet/example/resnet50/resNet50Weights.dat";
-
-    std::ifstream ifs;
-    ifs.open(archPath, std::ifstream::in);
-
-    if (!ifs.good()){
-        cout << "error open file : " + archPath << endl;
-        system("pause");
-        return false;
-    }
-   
-    ifs.seekg(0, ifs.end);
-    size_t length = ifs.tellg();
-    ifs.seekg(0, ifs.beg);
-
-    string jnArch; jnArch.resize(length);
-    ifs.read((char*)jnArch.data(), length);
     
-    // Create net
-    sn::Net snet(jnArch, weightPath);
-    
-    if (!snet.getLastErrorStr().empty()){
-        cout << "error create net: " << snet.getLastErrorStr() << endl;
+    if (!snet.loadAllWeightFromFile("c:/cpp/other/skyNet/example/resnet50/resNet50Weights.dat")){
+        cout << "error loadAllWeightFromFile: " << snet.getLastErrorStr() << endl;
         system("pause");
         return -1;
     }
@@ -1222,16 +1263,21 @@ int main(int argc, char* argv[]){
             refData[r * w + c] = pt[c];
     }
 
-    snet.forward(false, inLayer, outLayer);
 
-    float* refOutput = outLayer.data();
+    for (int i = 0; i < 100; ++i){
+        double ctm = omp_get_wtime();        
+        snet.forward(false, inLayer, outLayer);
+        cout << std::to_string(omp_get_wtime() - ctm) << endl;
+    
+        float* refOutput = outLayer.data();
 
-    int maxInx = distance(refOutput, max_element(refOutput, refOutput + classCnt));
+        int maxInx = distance(refOutput, max_element(refOutput, refOutput + classCnt));
 
-    // for check: c:\cpp\other\skyNet\example\resnet50\imagenet_class_index.json
-   
-    cout << "inx " << maxInx << " accurate " << refOutput[maxInx] << snet.getLastErrorStr() << endl;
-      
+        // for check: c:\cpp\other\skyNet\example\resnet50\imagenet_class_index.json
+    
+        cout << "inx " << maxInx << " accurate " << refOutput[maxInx] << snet.getLastErrorStr() << endl;
+    }
+
     system("pause");
     return 0;
 }
