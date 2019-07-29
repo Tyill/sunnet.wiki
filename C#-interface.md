@@ -833,6 +833,7 @@ namespace Test
         }
     }       
 }
+
 ```
 
 using System;
@@ -1212,8 +1213,8 @@ namespace Test
     }
 
 }
-```
 
+```
 
 #### ResNet50
 ![](https://github.com/Tyill/skynet/blob/master/example/resnet50/resnet.png)
