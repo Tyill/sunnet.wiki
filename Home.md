@@ -145,6 +145,10 @@ The calculation can be carried out on the CPU and GPU.
 &nbsp; &nbsp; [C#](C%23-interface#resnet50)
 &nbsp; &nbsp; [Python](Python-interface#resnet50)
 
+   * AutoEncoder
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [C++](CPP-interface#autoencoder)
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; [Python](Python-interface#autoencoder) 
+
 ***
 
 #### Library architecture
