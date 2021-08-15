@@ -41,7 +41,7 @@ Creating a Network Architecture
  /// @param[in] statusCBack - callback state. Not necessary  
  /// @param[in] udata - user data. Not necessary
  /// @return object net
- SKYNET_API skyNet snCreateNet(const char* jnNet,
+ SUNNET_API sunnet snCreateNet(const char* jnNet,
                                char* out_err /*sz 256*/,
                                snStatusCBack = nullptr,  
                                snUData = nullptr);
@@ -158,7 +158,7 @@ You can train a network in two ways:
 Let's see the first option.
 ```cpp
         /// training - a cycle forward-back with auto-correction of weights
-        /// @param[in] skyNet - object net
+        /// @param[in] sunnet - object net
         /// @param[in] lr - learning rate
         /// @param[in] isz - input layer size
         /// @param[in] iLayer - input layer NCHW(bsz, ch, h, w)        
@@ -167,7 +167,7 @@ Let's see the first option.
         /// @param[in] targetData - target, the size must match the markup. The memory is allocated by the user
         /// @param[out] outAccurate - current accuracy
         /// @return true - ok
-        SKYNET_API bool snTraining(skyNet, 
+        SUNNET_API bool snTraining(sunnet, 
                                    snFloat lr,
                                    snLSize isz,
                                    const snFloat* iLayer,  
@@ -197,10 +197,10 @@ Accurate is calculated as:
 Getting network structure in Json.
 ```cpp
 /// get architecture of net
-/// @param[in] skyNet - object net
+/// @param[in] sunnet - object net
 /// @param[out] jnNet - architecture of net in JSON
 /// @return true - ok
-SKYNET_API bool snGetArchitecNet(skyNet,
+SUNNET_API bool snGetArchitecNet(sunnet,
     char** jnNet);
 ```
 
@@ -208,23 +208,23 @@ SKYNET_API bool snGetArchitecNet(skyNet,
 
 ```cpp
         /// get weight of node
-        /// @param[in] skyNet - object net
+        /// @param[in] sunnet - object net
         /// @param[in] nodeName - name node
         /// @param[out] wsz - output size
         /// @param[out] wData - output data NCHW(bsz, ch, h, w). First pass NULL, then pass it to the same 
         /// @return true - ok
-        SKYNET_API bool snGetWeightNode(skyNet,
+        SUNNET_API bool snGetWeightNode(sunnet,
                                         const char* nodeName,
                                         snLSize* wsz,
                                         snFloat** wData);
 
         /// set weight of node
-        /// @param[in] skyNet - object net
+        /// @param[in] sunnet - object net
         /// @param[in] nodeName - name node
         /// @param[in] wsz - size
         /// @param[in] wData - weight NCHW(bsz, ch, h, w)        
         /// @return true - ok
-        SKYNET_API bool snSetWeightNode(skyNet,
+        SUNNET_API bool snSetWeightNode(sunnet,
                                         const char* nodeName,
                                         snLSize wsz,
                                         const snFloat* wData);
@@ -235,16 +235,16 @@ Before work, you can load the trained weights, use the 'snSetWeightNode' functio
 
 ```cpp
         /// save all weight's (and bnorm if exist) to file
-        /// @param[in] skyNet - object net
+        /// @param[in] sunnet - object net
         /// @param[in] filePath - path to file
         /// @return true - ok
-        SKYNET_API bool snSaveAllWeightToFile(skyNet, const char* filePath);
+        SUNNET_API bool snSaveAllWeightToFile(sunnet, const char* filePath);
 
         /// load all weight's (and bnorm if exist) from file
-        /// @param[in] skyNet - object net
+        /// @param[in] sunnet - object net
         /// @param[in] filePath - path to file
         /// @return true - ok
-        SKYNET_API bool snLoadAllWeightFromFile(skyNet, const char* filePath);
+        SUNNET_API bool snLoadAllWeightFromFile(sunnet, const char* filePath);
 ```
 Also you can save \ load all weights to disk. The functions 'snSaveAllWeightToFile' and 'snLoadAllWeightToFile'
 
@@ -252,11 +252,11 @@ Also you can save \ load all weights to disk. The functions 'snSaveAllWeightToFi
 
 ```cpp
         /// set params of node
-        /// @param[in] skyNet - object net
+        /// @param[in] sunnet - object net
         /// @param[in] nodeName - name node
         /// @param[in] jnParam - params of node in JSON. 
         /// @return true - ok
-        SKYNET_API bool snSetParamNode(skyNet,
+        SUNNET_API bool snSetParamNode(sunnet,
                                        const char* nodeName,
                                        const char* jnParam);
 ```
@@ -264,11 +264,11 @@ You can specify some parameters of the nodes after creating the network. To do t
 
 ```cpp
        /// get params of node
-        /// @param[in] skyNet - object net
+        /// @param[in] sunnet - object net
         /// @param[in] nodeName - name node
         /// @param[out] jnParam - params of node in JSON. The memory is allocated by the user 
         /// @return true - ok
-        SKYNET_API bool snGetParamNode(skyNet,
+        SUNNET_API bool snGetParamNode(sunnet,
                                        const char* nodeName,
                                        char* jnParam /*minsz 256*/);
 ```
@@ -303,12 +303,12 @@ You can also specify your own callback function, and insert your 'UserLayer' nod
                                    snUData ud);
 
         /// add user callBack for 'userLayer' node
-        /// @param[in] skyNet - object net
+        /// @param[in] sunnet - object net
         /// @param[in] cbName - name callBack
         /// @param[in] snUserCBack - callBack
         /// @param[in] snUData - user data
         /// @return true - ok
-        SKYNET_API bool snAddUserCallBack(skyNet, const char* cbName, snUserCBack, snUData = nullptr);
+        SUNNET_API bool snAddUserCallBack(sunnet, const char* cbName, snUserCBack, snUData = nullptr);
 ```
 Example:
 
@@ -389,12 +389,12 @@ Additional input nodes are specified in the 'Nodes' section.
 
 ```cpp
     /// set input node (relevant for additional inputs)
-    /// @param[in] skyNet - object net
+    /// @param[in] sunnet - object net
     /// @param[in] nodeName - name node
     /// @param[in] isz - data size
     /// @param[in] inData - data       
     /// @return true - ok
-    SKYNET_API bool snSetInputNode(skyNet,
+    SUNNET_API bool snSetInputNode(sunnet,
                                     const char* nodeName,
                                     snLSize isz,
                                     const snFloat* inData);
@@ -426,12 +426,12 @@ Additional output nodes are specified in the 'Nodes' section.
 
 ```cpp
     /// get output node (relevant for additional inputs)
-    /// @param[in] skyNet - object net
+    /// @param[in] sunnet - object net
     /// @param[in] nodeName - name node
     /// @param[out] osz - data size
     /// @param[out] outData - data. First pass NULL, then pass it to the same 
     /// @return true - ok
-    SKYNET_API bool snGetOutputNode(skyNet,
+    SUNNET_API bool snGetOutputNode(sunnet,
                                     const char* nodeName,
                                     snLSize* osz,
                                     snFloat** outData);
@@ -795,7 +795,7 @@ CallBack is set by the user, the "snAddUserCallBack" function
 ```
 
 #### MNIST
-![](https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg)
+![](https://github.com/Tyill/sunnet/blob/master/example/mnist/mnist.jpg)
 ```cpp
 
 #include <string>
@@ -805,7 +805,7 @@ CallBack is set by the user, the "snAddUserCallBack" function
 #include <map>
 #include <filesystem>
 
-#include "../skynet/skyNet.h"
+#include "../sunnet/sunnet.h"
 
 #include "Lib/OpenCV_3.3.0/opencv2/core/core_c.h"
 #include "Lib/OpenCV_3.3.0/opencv2/core/core.hpp"
@@ -914,7 +914,7 @@ int main(int argc, char* argv[])
         return -1;
     }
 
-    string imgPath = "c:\\cpp\\skyNet\\example\\mnist\\images\\";
+    string imgPath = "c:\\cpp\\sunnet\\example\\mnist\\images\\";
   
     int batchSz = 100, classCnt = 10, w = 28, h = 28; float lr = 0.001F;
     vector<vector<string>> imgName(classCnt);
