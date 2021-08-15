@@ -1,4 +1,4 @@
-The interface is available [here](https://github.com/Tyill/skynet/tree/master/c_sharp). 
+The interface is available [here](https://github.com/Tyill/sunnet/tree/master/c_sharp). 
 
  * [Create net](#create-net)
  * [Training net](#training-net)
@@ -648,7 +648,7 @@ not implemented
 
 
 #### MNIST
-![](https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg)
+![](https://github.com/Tyill/sunnet/blob/master/example/mnist/mnist.jpg)
 ```csharp
 
 using System;
@@ -702,7 +702,7 @@ namespace Test
                 .addNode("FC2", new sn.FullyConnected(10), "LS")
                 .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
 
-            string imgPath = "c://cpp//skyNet//example//mnist//images//";
+            string imgPath = "c://cpp//sunnet//example//mnist//images//";
 
                       
             uint batchSz = 100, classCnt = 10, w = 28, h = 28; float lr = 0.001F;
@@ -837,7 +837,7 @@ namespace Test
 ```
 
 #### CIFAR-10
-![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.png)
+![](https://github.com/Tyill/sunnet/blob/master/example/cifar10/cifar10.png)
 ```csharp
 
 
@@ -902,7 +902,7 @@ namespace Test
                 .addNode("FC3", new sn.FullyConnected(10), "LS")
                 .addNode("LS", new sn.LossFunction(sn.lossType.type.softMaxToCrossEntropy), "Output");
 
-            string imgPath = "c://cpp//skyNet//example//cifar10//images//";
+            string imgPath = "c://cpp//sunnet//example//cifar10//images//";
 
                       
             uint batchSz = 100, classCnt = 10, w = 32, h = 32, d = 3; float lr = 0.001F;
@@ -1041,7 +1041,7 @@ namespace Test
 ```
 
 #### UNET-tiny
-![](https://github.com/Tyill/skynet/blob/master/example/unet/unet.png)
+![](https://github.com/Tyill/sunnet/blob/master/example/unet/unet.png)
 ```csharp
 
 using System;
@@ -1112,8 +1112,8 @@ namespace Test
             snet.addNode("C10", convOut, "LS")
                 .addNode("LS", new sn.LossFunction(sn.lossType.type.binaryCrossEntropy), "Output");
                        
-            string imgPath = "c://cpp//other//skyNet//example//unet//images//";
-            string targPath = "c://cpp//other//skyNet//example//unet//labels//";
+            string imgPath = "c://cpp//other//sunnet//example//unet//images//";
+            string targPath = "c://cpp//other//sunnet//example//unet//labels//";
 
 
             uint batchSz = 3, w = 512, h = 512, wo = 483, ho = 483; float lr = 0.001F;
@@ -1221,7 +1221,7 @@ namespace Test
 ```
 
 #### ResNet50
-![](https://github.com/Tyill/skynet/blob/master/example/resnet50/resnet.png)
+![](https://github.com/Tyill/sunnet/blob/master/example/resnet50/resnet.png)
 ```csharp
 
 using System;
@@ -1244,12 +1244,12 @@ namespace Test
         {          
                       
             // using python for create file 'resNet50Weights.dat' as: 
-            // CMD: cd c:\cpp\other\skyNet\example\resnet50\
+            // CMD: cd c:\cpp\other\sunnet\example\resnet50\
             // CMD: python createNet.py  
 
-            string arch = File.ReadAllText(@"c:\cpp\other\skyNet\example\resnet50\resNet50Struct.json", Encoding.UTF8);
+            string arch = File.ReadAllText(@"c:\cpp\other\sunnet\example\resnet50\resNet50Struct.json", Encoding.UTF8);
 
-            sn.Net snet = new sn.Net(arch, @"c:\cpp\other\skyNet\example\resnet50\resNet50Weights.dat");
+            sn.Net snet = new sn.Net(arch, @"c:\cpp\other\sunnet\example\resnet50\resNet50Weights.dat");
 
             if (snet.getLastErrorStr().Count() > 0)
             {
@@ -1258,7 +1258,7 @@ namespace Test
                 return;
             }
 
-            string imgPath = @"c:\cpp\other\skyNet\example\resnet50\images\elephant.jpg";
+            string imgPath = @"c:\cpp\other\sunnet\example\resnet50\images\elephant.jpg";
                                   
             int classCnt = 1000, w = 224, h = 224;
 
@@ -1332,7 +1332,7 @@ namespace Test
                 }
              }
 
-            // for check: c:\cpp\other\skyNet\example\resnet50\imagenet_class_index.json
+            // for check: c:\cpp\other\sunnet\example\resnet50\imagenet_class_index.json
                 
             Console.WriteLine("inx " + maxOutInx.ToString() + " accurate " + maxval.ToString() + " " + snet.getLastErrorStr());
             Console.ReadKey();
