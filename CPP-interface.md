@@ -1,4 +1,4 @@
-The interface is available [here](https://github.com/Tyill/skynet/tree/master/cpp). 
+The interface is available [here](https://github.com/Tyill/sunnet/tree/master/cpp). 
 
  * [Create net](#create-net)
  * [Training net](#training-net)
@@ -622,7 +622,7 @@ Example:
 ```
 
 #### MNIST
-![](https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg)
+![](https://github.com/Tyill/sunnet/blob/master/example/mnist/mnist.jpg)
 ```cpp
 
 
@@ -685,7 +685,7 @@ int main(int argc, char* argv[]){
         .addNode("FC2", sn::FullyConnected(10), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 
-    string imgPath = "c://cpp//other//skyNet//example//mnist//images//";
+    string imgPath = "c://cpp//other//sunnet//example//mnist//images//";
     
     int batchSz = 100, classCnt = 10, w = 28, h = 28; float lr = 0.001F;
     vector<vector<string>> imgName(classCnt);
@@ -786,7 +786,7 @@ int main(int argc, char* argv[]){
 
 
 #### CIFAR-10
-![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.png)
+![](https://github.com/Tyill/sunnet/blob/master/example/cifar10/cifar10.png)
 ```cpp
 
 
@@ -858,7 +858,7 @@ int main(int argc, char* argv[]){
         .addNode("FC3", sn::FullyConnected(10), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::softMaxToCrossEntropy), "Output");
 
-    string imgPath = "c://cpp//other//skyNet//example//cifar10//images//";
+    string imgPath = "c://cpp//other//sunnet//example//cifar10//images//";
     
     int batchSz = 100, classCnt = 10, w = 28, h = 28, d = 3; float lr = 0.001F;
     vector<vector<string>> imgName(classCnt);
@@ -956,7 +956,7 @@ int main(int argc, char* argv[]){
 
 
 #### UNET-tiny
-![](https://github.com/Tyill/skynet/blob/master/example/unet/unet.png)
+![](https://github.com/Tyill/sunnet/blob/master/example/unet/unet.png)
 ```cpp
 
 
@@ -1042,8 +1042,8 @@ int main(int argc, char* argv[]){
     snet.addNode("C10", convOut, "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::binaryCrossEntropy), "Output");
     
-    string imgPath = "c://cpp//other//skyNet//example//unet//images//";
-    string labelPath = "c://cpp//other//skyNet//example//unet//labels//";
+    string imgPath = "c://cpp//other//sunnet//example//unet//images//";
+    string labelPath = "c://cpp//other//sunnet//example//unet//labels//";
 
     int batchSz = 10, w = 512, h = 512, wo = 483, ho = 483; float lr = 0.001F;
     vector<string> imgName;
@@ -1120,9 +1120,9 @@ int main(int argc, char* argv[]){
 ```
 
 #### ResNet50
-![](https://github.com/Tyill/skynet/blob/master/example/resnet50/resnet.png)
+![](https://github.com/Tyill/sunnet/blob/master/example/resnet50/resnet.png)
 
-network creation example [here](https://github.com/Tyill/skynet/tree/master/example/resnet50/cpp_example.cpp)
+network creation example [here](https://github.com/Tyill/sunnet/tree/master/example/resnet50/cpp_example.cpp)
 
 ```cpp
 
@@ -1215,16 +1215,16 @@ int main(int argc, char* argv[]){
     sn::Net snet = createNet();
   
     // using python for create file 'resNet50Weights.dat' as: 
-    // CMD: cd c:\cpp\other\skyNet\example\resnet50\
+    // CMD: cd c:\cpp\other\sunnet\example\resnet50\
     // CMD: python createNet.py  
     
-    if (!snet.loadAllWeightFromFile("c:/cpp/other/skyNet/example/resnet50/resNet50Weights.dat")){
+    if (!snet.loadAllWeightFromFile("c:/cpp/other/sunnet/example/resnet50/resNet50Weights.dat")){
         cout << "error loadAllWeightFromFile: " << snet.getLastErrorStr() << endl;
         system("pause");
         return -1;
     }
     
-    string imgPath = "c:/cpp/other/skyNet/example/resnet50/images/elephant.jpg";
+    string imgPath = "c:/cpp/other/sunnet/example/resnet50/images/elephant.jpg";
     
     int classCnt = 1000, w = 224, h = 224;
   
@@ -1274,7 +1274,7 @@ int main(int argc, char* argv[]){
 
         int maxInx = distance(refOutput, max_element(refOutput, refOutput + classCnt));
 
-        // for check: c:\cpp\other\skyNet\example\resnet50\imagenet_class_index.json
+        // for check: c:\cpp\other\sunnet\example\resnet50\imagenet_class_index.json
     
         cout << "inx " << maxInx << " accurate " << refOutput[maxInx] << snet.getLastErrorStr() << endl;
     }
@@ -1287,7 +1287,7 @@ int main(int argc, char* argv[]){
 
 
 #### AutoEncoder
-![](https://github.com/Tyill/skynet/blob/master/example/autoEncoder/autoencoder.jpg)
+![](https://github.com/Tyill/sunnet/blob/master/example/autoEncoder/autoencoder.jpg)
 ```cpp
 
 
@@ -1351,7 +1351,7 @@ int main(int argc, char* argv[]){
         .addNode("FC6", sn::FullyConnected(784, sn::active::sigmoid), "LS")
         .addNode("LS", sn::LossFunction(sn::lossType::binaryCrossEntropy), "Output");
 
-    string imgPath = "c://cpp//skyNet//example//autoEncoder//images//";
+    string imgPath = "c://cpp//sunnet//example//autoEncoder//images//";
 
     int classCnt = 5, batchSz = 100, w = 28, h = 28;
     float lr = 0.001F;
