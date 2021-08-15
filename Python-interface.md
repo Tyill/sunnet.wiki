@@ -1,4 +1,4 @@
-The interface is available [here](https://github.com/Tyill/skynet/tree/master/python/libskynet).
+The interface is available [here](https://github.com/Tyill/sunnet/tree/master/python/libsunnet).
 
  * [Create net](#create-net)
  * [Training net](#training-net)
@@ -657,13 +657,13 @@ net.addNode('In', snOperator.Input(), 'C1') \
 net.addUserCallBack('myLayer', myLayer)
 ```
 #### MNIST
-![](https://github.com/Tyill/skynet/blob/master/example/mnist/mnist.jpg)
+![](https://github.com/Tyill/sunnet/blob/master/example/mnist/mnist.jpg)
 ```python
 
 
 import os
 
-from libskynet import*
+from libsunnet import*
 import numpy as np
 import imageio
 import random
@@ -689,7 +689,7 @@ net.addNode('In', snOperator.Input(), 'C1') \
 
 # loadImg
 imgList = []
-pathImg = 'c:\\cpp\\other\\skyNet\\example\\mnist\\images\\'
+pathImg = 'c:\\cpp\\other\\sunnet\\example\\mnist\\images\\'
 for i in range(10):
    imgList.append(os.listdir(pathImg + str(i)))
 
@@ -741,13 +741,13 @@ else:
 ```
 
 #### CIFAR-10
-![](https://github.com/Tyill/skynet/blob/master/example/cifar10/cifar10.png)
+![](https://github.com/Tyill/sunnet/blob/master/example/cifar10/cifar10.png)
 ```python
 
 
 import os
 
-from libskynet import*
+from libsunnet import*
 import numpy as np
 import imageio
 import random
@@ -773,7 +773,7 @@ net.addNode('In', snOperator.Input(), 'C1') \
 
 # loadImg
 imgList = []
-pathImg = 'c:/cpp/other/skyNet/example/cifar10/images/'
+pathImg = 'c:/cpp/other/sunnet/example/cifar10/images/'
 for i in range(10):
    imgList.append(os.listdir(pathImg + str(i)))
 
@@ -812,13 +812,13 @@ for n in range(1000):
 ```
 
 #### UNET-tiny
-![](https://github.com/Tyill/skynet/blob/master/example/unet/unet.png)
+![](https://github.com/Tyill/sunnet/blob/master/example/unet/unet.png)
 ```python
 
 
 import os
 
-from libskynet import*
+from libsunnet import*
 import numpy as np
 import imageio
 import random
@@ -864,10 +864,10 @@ net.addNode("C10", convOut, "LS") \
 
 # loadImg
 
-pathImg = 'c:/cpp/other/skyNet/example/unet/images/'
+pathImg = 'c:/cpp/other/sunnet/example/unet/images/'
 imgList = os.listdir(pathImg)
 
-pathLabel= 'c:/cpp/other/skyNet/example/unet/labels/'
+pathLabel= 'c:/cpp/other/sunnet/example/unet/labels/'
 labelsList = os.listdir(pathLabel)
 
 bsz = 5
@@ -898,11 +898,11 @@ for n in range(1000):
 ```
 
 #### ResNet50
-![](https://github.com/Tyill/skynet/blob/master/example/resnet50/resnet.png)
+![](https://github.com/Tyill/sunnet/blob/master/example/resnet50/resnet.png)
 ```python
 
 
-from libskynet import*
+from libsunnet import*
 import numpy as np
 from keras.preprocessing import image
 from keras.applications.resnet50 import preprocess_input
@@ -920,7 +920,7 @@ if (not snResNet50.setWeights(net, weightTF)):
 
 #################################
 
-img_path = 'c:\\cpp\\other\\skyNet\\example\\resnet50\\images\\elephant.jpg'
+img_path = 'c:\\cpp\\other\\sunnet\\example\\resnet50\\images\\elephant.jpg'
 img = image.load_img(img_path, target_size=(224, 224))
 x = image.img_to_array(img)
 x = np.expand_dims(x, axis=0)
@@ -939,19 +939,19 @@ for i in range(100):
 
  mx = np.argmax(outAr[0])
 
- # for check: c:\cpp\other\skyNet\example\resnet50\imagenet_class_index.json
+ # for check: c:\cpp\other\sunnet\example\resnet50\imagenet_class_index.json
  print('Predicted:', mx, 'val', outAr[0][0][0][mx])
 
 ```
 
 #### AutoEncoder
-![](https://github.com/Tyill/skynet/blob/master/example/autoEncoder/autoencoder.jpg)
+![](https://github.com/Tyill/sunnet/blob/master/example/autoEncoder/autoencoder.jpg)
 ```python
 
 
 import os
 
-from libskynet import*
+from libsunnet import*
 import numpy as np
 import imageio
 import random
@@ -978,7 +978,7 @@ net.addNode('In', snOperator.Input(), 'FC1') \
 
 # loadImg
 imgList = []
-pathImg = 'c:\\cpp\\skyNet\\example\\autoEncoder\\images\\'
+pathImg = 'c:\\cpp\\sunnet\\example\\autoEncoder\\images\\'
 for i in range(10):
    imgList.append(os.listdir(pathImg + str(i)))
 
